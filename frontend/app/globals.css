@@ -2,44 +2,79 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Page Style CSS custom properties – set dynamically from Directus page_style
- * collection via inline style on <html>. These are the fallback defaults that
- * match the existing design when no page_style is configured.
+ * ─── Page Style tokens ────────────────────────────────────────────────────────
+ * These CSS custom properties are the single source of truth for brand colour
+ * throughout the site. The defaults below are the warm-editorial fallback
+ * palette; Directus `page_style` overrides them at runtime via inline style
+ * in `app/layout.tsx`.
+ *
+ *   --ps-primary        main brand accent (CTA background, badges, links)
+ *   --ps-primary-dark   hover/active state of primary
+ *   --ps-primary-soft   very light tint (section backgrounds)
+ *   --ps-primary-muted  light tint (chips, pills)
+ *   --ps-primary-text   accessible dark text on soft/muted backgrounds
+ *   --ps-secondary      secondary surface colour (rarely used directly)
+ *   --ps-accent         decorative accent
+ *   --ps-bg             page background
+ *   --ps-text           primary text colour
+ *   --ps-nav-bg         navbar background
+ *   --ps-footer-bg      footer background
+ *   --ps-base-font-size body font-size in px
  */
 :root {
-  --ps-primary:      #eb5e28;
-  --ps-primary-dark: #c44e20;
-  /* Soft tints — auto-computed in JS, fallbacks here match the orange palette */
-  --ps-primary-soft: #fff8f4;   /* brand-50:  very light tint for backgrounds */
-  --ps-primary-muted:#ffe8db;   /* brand-100: light tint for chips/badges */
-  --ps-primary-text: #9a3210;   /* brand-800: dark text on light tint */
-  --ps-secondary:    #fff8f4;
-  --ps-accent:       #c44e20;
-  --ps-bg:           #ffffff;
-  --ps-text:         #111827;
-  --ps-nav-bg:       #ffffff;
-  --ps-footer-bg:    #0a0a0a;
+  --ps-primary:      #b65d3c;   /* warm terracotta */
+  --ps-primary-dark: #8c4324;
+  --ps-primary-soft: #fbf5ee;   /* cream, used for section backgrounds */
+  --ps-primary-muted:#f0e2d0;   /* soft sand, used for chips */
+  --ps-primary-text: #5a2a12;   /* dark sienna, for text on muted backgrounds */
+  --ps-secondary:    #f6ebdc;
+  --ps-accent:       #8c4324;
+  --ps-bg:           #faf6f0;   /* warm off-white page background */
+  --ps-text:         #2b241f;   /* near-black with a brown undertone */
+  --ps-nav-bg:       #faf6f0;
+  --ps-footer-bg:    #221b15;   /* deep warm brown */
   --ps-base-font-size: 16px;
+
+  /*
+   * Typography stacks. next/font injects `--font-inter` / `--font-amatic`
+   * on <body>; the fallback inside `var()` keeps the declaration valid at
+   * :root scope (otherwise the whole rule would be "invalid at computed
+   * value time" and silently drop).
+   */
+  --font-sans-stack:    var(--font-inter,  "Inter"),     system-ui,
+                        -apple-system, "Segoe UI", sans-serif;
+  --font-display-stack: var(--font-amatic, "Amatic SC"), "Caveat",
+                        "Comic Sans MS", cursive;
 }
 
 /*
- * 60-30-10 palette (warm orange)
- * 60% - white / gray neutrals
- * 30% - brand-50…200 soft peach surfaces
- * 10% - brand-700 #eb5e28 accents (CTA, active chip, logo)
- * Footer - neutral-950 (dark grey/black), orange only on hover accents
+ * ─── Brand ramp (Tailwind v4 @theme) ──────────────────────────────────────────
+ * Used by Tailwind utility classes (bg-brand-500, text-brand-700, …). Also
+ * referenced sparingly in component styles. Palette is a warm terracotta
+ * scale that pairs with the cream page background.
  */
 @theme {
-  --color-brand-50:  #fff8f4;
-  --color-brand-100: #fdecd8;
-  --color-brand-200: #f5d4b8;
-  --color-brand-300: #e8b896;
-  --color-brand-400: #e89462;
-  --color-brand-500: #eb5e28;
-  --color-brand-600: #c85a28;
-  --color-brand-700: #eb5e28;
-  --color-brand-800: #c44e20;
-  --color-brand-900: #9a3d18;
+  --color-brand-50:  #fbf5ee;
+  --color-brand-100: #f6ebdc;
+  --color-brand-200: #ecd4b8;
+  --color-brand-300: #e0b891;
+  --color-brand-400: #cf8f63;
+  --color-brand-500: #b65d3c;
+  --color-brand-600: #9a4a2e;
+  --color-brand-700: #7f3a24;
+  --color-brand-800: #5a2a12;
+  --color-brand-900: #3a1b0b;
+
+  /*
+   * Override Tailwind's font utilities so `font-sans`, `font-serif`, and the
+   * custom `font-display` alias all map to our brand stack. Without this
+   * override Tailwind's default `font-serif` utility (ui-serif, Georgia, …)
+   * silently wins over anything we set in `@layer base`, because v4 emits
+   * utility classes at a higher cascade level than the base layer.
+   */
+  --font-sans:    var(--font-sans-stack);
+  --font-serif:   var(--font-display-stack);
+  --font-display: var(--font-display-stack);
 }
 
 @layer base {
@@ -48,118 +83,161 @@
   }
   body {
     @apply antialiased;
-    background-color: var(--ps-bg, #ffffff);
-    color: var(--ps-text, #111827);
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--ps-bg, #faf6f0);
+    color: var(--ps-text, #2b241f);
+    font-family: var(--font-sans-stack);
     font-size: var(--ps-base-font-size, 16px);
-    line-height: 1.6;
+    line-height: 1.65;
+    font-feature-settings: "ss01", "ss02";
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-amatic-sc), sans-serif;
+    font-family: var(--font-display-stack);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    color: var(--ps-text, #2b241f);
   }
+  /* Amatic SC renders narrow and tall; bump each heading up one step so the
+     optical size matches Inter body copy at the same semantic level. */
+  h1 { @apply text-5xl md:text-6xl; }
+  h2 { @apply text-4xl; }
+  h3 { @apply text-2xl; }
+
+  /* Legacy class name kept so existing `font-serif` usages keep working. */
+  .font-serif   { font-family: var(--font-display-stack); font-weight: 700; letter-spacing: 0.01em; }
+  .font-display { font-family: var(--font-display-stack); font-weight: 700; letter-spacing: 0.01em; }
+  .font-sans    { font-family: var(--font-sans-stack); }
+
+  /* Give large blocks of prose a slightly tighter measure for readability. */
+  p { max-width: 68ch; }
 }
 
+/*
+ * ─── Component layer ──────────────────────────────────────────────────────────
+ * Small opinionated building blocks shared across pages. Keeping them here
+ * (instead of duplicating Tailwind combinations in every file) lets the whole
+ * site share a consistent visual language and makes a global restyle cheap.
+ */
 @layer components {
-  /* Primary button — uses CMS brand colour via --ps-primary */
+  /* ── Buttons ── */
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
-    background-color: var(--ps-primary, #eb5e28);
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: var(--ps-primary, #b65d3c);
+    box-shadow: 0 1px 2px rgba(60, 30, 15, 0.08);
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--ps-primary-dark, var(--ps-accent, #c44e20));
-    filter: brightness(0.92);
+    background-color: var(--ps-primary-dark, var(--ps-accent, #8c4324));
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50;
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition;
+    background-color: transparent;
+    color: var(--ps-text, #2b241f);
+    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 20%, transparent);
   }
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 8%, transparent);
+    border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 40%, transparent);
+  }
+
+  /* ── Badges ── */
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
   }
-  .badge-available {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-green-100 text-green-800;
-  }
-  .badge-inTreatment {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-blue-100 text-blue-800;
-  }
-  .badge-adopted {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-gray-100 text-gray-600;
-  }
+  .badge-available   { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-emerald-100 text-emerald-800; }
+  .badge-inTreatment { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-sky-100 text-sky-800; }
+  .badge-virtual     { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-amber-100 text-amber-800; }
+  .badge-adopted     { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-stone-200 text-stone-700; }
+  .badge-rainbow     { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-stone-200 text-stone-700; }
+
+  /* ── Cards & surfaces ── */
   .card {
-    @apply rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 overflow-hidden transition hover:shadow-md hover:-translate-y-0.5;
+    @apply rounded-2xl overflow-hidden transition;
+    background-color: color-mix(in srgb, var(--ps-bg, #faf6f0) 60%, #fff);
+    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 8%, transparent);
+  }
+  .card:hover {
+    border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 25%, transparent);
+    box-shadow: 0 8px 24px -16px rgba(60, 30, 15, 0.25);
   }
   .section {
-    @apply py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
+    @apply py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto;
   }
   .prose-content {
-    @apply prose prose-gray max-w-none prose-a:no-underline hover:prose-a:underline;
+    @apply prose max-w-none prose-a:no-underline hover:prose-a:underline;
   }
-  .prose-content a {
-    color: var(--ps-primary, #c85a28);
+  .prose-content :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-display-stack);
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
-  .prose-content a:hover {
-    color: var(--ps-primary-dark, var(--ps-accent, #c44e20));
-  }
+  .prose-content a       { color: var(--ps-primary, #b65d3c); }
+  .prose-content a:hover { color: var(--ps-primary-dark, var(--ps-accent, #8c4324)); }
+
+  /* ── Form controls ── */
   .input {
-    @apply w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:outline-none bg-white;
+    @apply w-full rounded-full px-5 py-2.5 text-sm transition;
+    background-color: color-mix(in srgb, var(--ps-bg, #faf6f0) 60%, #fff);
+    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 15%, transparent);
+    color: var(--ps-text, #2b241f);
   }
   .input:focus {
     outline: none;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ps-primary, #eb5e28) 30%, transparent);
+    border-color: var(--ps-primary, #b65d3c);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary, #b65d3c) 20%, transparent);
   }
-  /* Accent text links */
+
+  /* ── Links ── */
   .link-accent {
     @apply font-medium transition;
-    color: var(--ps-primary, #c85a28);
+    color: var(--ps-primary, #b65d3c);
   }
-  .link-accent:hover {
-    color: var(--ps-primary-dark, var(--ps-accent, #c44e20));
-  }
+  .link-accent:hover { color: var(--ps-primary-dark, var(--ps-accent, #8c4324)); }
 
-  /* Navbar — transparent glass effect; overridden by custom nav colour from CMS */
+  /* ── Navbar ── */
   .nav-header {
-    background-color: var(--ps-nav-bg, rgba(255,255,255,0.95));
+    background-color: color-mix(in srgb, var(--ps-nav-bg, #faf6f0) 92%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent);
   }
-
-  /* Active nav link — soft tint of primary colour */
   .nav-active {
-    color: var(--ps-primary, #eb5e28);
-    background-color: var(--ps-primary-soft, #fff8f4);
+    color: var(--ps-primary, #b65d3c);
+    background-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 10%, transparent);
   }
 
-  /* Footer links hover — CSS-only, no JS needed */
+  /* ── Footer link hover (CSS-only, no JS) ── */
   .footer-link:hover {
-    color: var(--ps-primary, #eb5e28) !important;
+    color: var(--ps-primary, #b65d3c) !important;
   }
 
-  /* Document list row hover — CSS-only */
+  /* ── Document list row hover ── */
   .doc-list-row:hover {
-    background-color: var(--ps-primary-soft, #fff8f4);
-  }
-
-  .forever-home-marquee {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  }
-
-  .forever-home-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: forever-home-marquee var(--forever-home-duration, 45s) linear infinite;
-    will-change: transform;
-  }
-
-  .forever-home-marquee:hover .forever-home-marquee-track {
-    animation-play-state: paused;
+    background-color: var(--ps-primary-soft, #fbf5ee);
   }
 }
 
+/*
+ * ─── Forever-home marquee ─────────────────────────────────────────────────────
+ * Horizontal scrolling strip used on the homepage to teaser forever-home
+ * photos. Respect reduced-motion preferences.
+ */
+.forever-home-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.forever-home-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: forever-home-marquee var(--forever-home-duration, 45s) linear infinite;
+  will-change: transform;
+}
+
+.forever-home-marquee:hover .forever-home-marquee-track {
+  animation-play-state: paused;
+}
+
 @keyframes forever-home-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(var(--forever-home-shift, -50%));
-  }
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--forever-home-shift, -50%)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,7 +245,6 @@
     overflow-x: auto;
     mask-image: none;
   }
-
   .forever-home-marquee-track {
     animation: none;
   }

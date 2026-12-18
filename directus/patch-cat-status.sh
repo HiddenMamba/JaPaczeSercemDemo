@@ -30,7 +30,7 @@ if [ -z "$TOKEN" ]; then
 fi
 echo "✅ Authenticated"
 
-CHOICES='{"choices":[{"text":"Dostępny","value":"available"},{"text":"W trakcie leczenia","value":"inTreatment"},{"text":"Adoptowany","value":"adopted"},{"text":"Za tęczowym mostem","value":"rainbow"}]}'
+CHOICES='{"choices":[{"text":"Dostępny","value":"available"},{"text":"W trakcie leczenia","value":"inTreatment"},{"text":"Adopcja wirtualna","value":"virtual"},{"text":"Adoptowany","value":"adopted"},{"text":"Za tęczowym mostem","value":"rainbow"}]}'
 
 RESULT=$(curl -s -X PATCH "$DIRECTUS_URL/fields/cats/status" \
   -H "Authorization: Bearer $TOKEN" \

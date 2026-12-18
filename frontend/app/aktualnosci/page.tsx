@@ -9,8 +9,8 @@ export default async function AktualnosciPage() {
 
   return (
     <div className="section">
-      <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-gray-900 mb-2">Aktualności</h1>
+      <div className="mb-10 border-b border-black/10 pb-4">
+        <h1 className="font-serif text-4xl mb-2">Aktualności</h1>
         <p className="text-gray-500">Historie, aktualizacje i ogłoszenia z fundacji.</p>
       </div>
       {articles.length === 0 ? (

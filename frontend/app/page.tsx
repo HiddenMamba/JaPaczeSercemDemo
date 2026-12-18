@@ -31,41 +31,42 @@ export default async function HomePage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{ background: "linear-gradient(135deg, var(--ps-primary-soft,#fff8f4) 0%, #ffffff 50%, var(--ps-primary-soft,#fff8f4) 100%)" }}>
-        <div className="absolute inset-0 opacity-5 pointer-events-none select-none text-[20rem] leading-none text-center">
-          🐱
-        </div>
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8">
         <div className="relative max-w-3xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-6">
-            Daj kotu dom na zawsze
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
+            Fundacja adopcyjna
+          </p>
+          <h1 className="font-serif text-5xl md:text-6xl tracking-tight mt-4 mb-6">
+            Daj kotu dom na zawsze.
           </h1>
-          <p className="text-xl text-gray-600 mb-10 max-w-xl mx-auto">
-            Przeglądaj nasze koty szukające kochających rodzin i otwórz swoje serce już dziś.
+          <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto leading-relaxed">
+            Przeglądaj nasze koty szukające kochających rodzin i otwórz swoje serce.
+            Każdy z nich ma własną historię — poznaj ją.
           </p>
           <div className="flex flex-col items-center gap-4">
-            <Link href="/wesprzyj-nas" className="btn-primary text-lg px-10 py-5 shadow-md hover:shadow-lg">
-              Dowiedz się jak możesz nam pomóc ❤️
-            </Link>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/koty" className="btn-secondary text-base px-8 py-4">
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/koty" className="btn-primary px-8 py-3">
                 Poznaj nasze koty
               </Link>
-              <CatRandomizerButton label="Losuj kota 🎲" />
+              <CatRandomizerButton label="Pokaż mi losowego kota" />
             </div>
+            <Link href="/wesprzyj-nas" className="link-accent text-sm">
+              lub zobacz, jak możesz nas wesprzeć →
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ── Featured Cats ── */}
       <section className="section">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">Wyróżnione koty</h2>
+        <div className="flex items-end justify-between mb-10 border-b border-black/10 pb-4">
+          <h2 className="font-serif text-3xl">Wyróżnione koty</h2>
           <Link href="/koty" className="link-accent text-sm">
             Wszystkie koty →
           </Link>
         </div>
         {featuredCats.length === 0 ? (
-          <p className="text-gray-500 text-center py-12">Brak kotów w tej chwili. Sprawdź wkrótce!</p>
+          <p className="text-gray-500 text-center py-12">Brak kotów w tej chwili. Sprawdź wkrótce.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredCats.map((cat) => (
@@ -76,34 +77,29 @@ export default async function HomePage() {
       </section>
 
       {/* ── Stats Banner ── */}
-      <section className="border-y py-12 px-4" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)", borderColor: "var(--ps-primary-muted,#ffe8db)" }}>
-        <div className={`max-w-4xl mx-auto grid gap-8 text-center ${yearsActive ? "grid-cols-3" : "grid-cols-2"}`}>
-          <div>
-            <div className="text-4xl font-extrabold" style={{ color: "var(--ps-primary)" }}>{stats.available}</div>
-            <div className="text-gray-600 mt-1 text-sm">Kotów szuka domu</div>
-          </div>
-          <div>
-            <div className="text-4xl font-extrabold" style={{ color: "var(--ps-primary)" }}>{stats.adopted}+</div>
-            <div className="text-gray-600 mt-1 text-sm">Kotów znalazło dom</div>
-          </div>
-          {yearsActive && (
-            <div>
-              <div className="text-4xl font-extrabold" style={{ color: "var(--ps-primary)" }}>{yearsActive}+</div>
-              <div className="text-gray-600 mt-1 text-sm">Lat działalności</div>
-            </div>
-          )}
+      <section
+        className="border-y py-16 px-4"
+        style={{
+          backgroundColor: "var(--ps-primary-soft, #fbf5ee)",
+          borderColor: "color-mix(in srgb, var(--ps-text, #2b241f) 8%, transparent)",
+        }}
+      >
+        <div className={`max-w-4xl mx-auto grid gap-10 text-center ${yearsActive ? "grid-cols-3" : "grid-cols-2"}`}>
+          <Stat value={String(stats.available)}         label="Kotów szuka domu" />
+          <Stat value={`${stats.adopted}+`}             label="Kotów znalazło dom" />
+          {yearsActive && <Stat value={`${yearsActive}+`} label="Lat działalności" />}
         </div>
       </section>
 
       <section className="section">
-        <div className="flex items-center justify-between gap-4 mb-8">
+        <div className="flex items-end justify-between gap-4 mb-10 border-b border-black/10 pb-4">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">Koty w domach stałych</h2>
+            <h2 className="font-serif text-3xl">Koty w domach stałych</h2>
             <p className="text-sm text-gray-500 mt-1">
               Najnowsze zdjęcia naszych podopiecznych, które już są u siebie.
             </p>
           </div>
-          <Link href="/koty-w-domach-stalych" className="link-accent text-sm">
+          <Link href="/koty-w-domach-stalych" className="link-accent text-sm shrink-0">
             Wszystkie zdjęcia →
           </Link>
         </div>
@@ -113,8 +109,8 @@ export default async function HomePage() {
       {/* ── Latest News ── */}
       {articles.length > 0 && (
         <section className="section">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">Ostatnie aktualności</h2>
+          <div className="flex items-end justify-between mb-10 border-b border-black/10 pb-4">
+            <h2 className="font-serif text-3xl">Ostatnie aktualności</h2>
             <Link href="/aktualnosci" className="link-accent text-sm">
               Wszystkie aktualności →
             </Link>
@@ -127,5 +123,16 @@ export default async function HomePage() {
         </section>
       )}
     </>
+  );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div>
+      <div className="font-serif text-5xl" style={{ color: "var(--ps-primary)" }}>
+        {value}
+      </div>
+      <div className="text-gray-600 mt-2 text-sm uppercase tracking-wider">{label}</div>
+    </div>
   );
 }

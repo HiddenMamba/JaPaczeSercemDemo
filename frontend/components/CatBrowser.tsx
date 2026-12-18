@@ -7,7 +7,7 @@ import type { CatResolved } from "@/lib/types";
 import { CAT_CATEGORIES, CATEGORY_LABELS, type CatCategory } from "@/lib/cat-category";
 import { CAT_GENDERS_FILTERABLE, GENDER_LABELS, type CatGender } from "@/lib/cat-gender";
 import { CAT_SORT_VALUES, SORT_LABELS, type CatSort } from "@/lib/cat-sort";
-import { CAT_STATUSES, STATUS_LABELS, type CatStatus } from "@/lib/cat-status";
+import { ADOPTION_BROWSE_STATUSES, DEFAULT_BROWSE_STATUSES, STATUS_LABELS, type CatStatus } from "@/lib/cat-status";
 
 interface Trait {
   id: string;
@@ -27,7 +27,7 @@ export function CatBrowser({ cats, traits }: Props) {
   // Multi-select: empty set = "all" (show everything)
   const [categories, setCategories] = useState<Set<CatCategory>>(new Set());
   const [genders, setGenders] = useState<Set<CatGender>>(new Set());
-  const [statuses, setStatuses] = useState<Set<CatStatus>>(new Set(["available"]));
+  const [statuses, setStatuses] = useState<Set<CatStatus>>(new Set(DEFAULT_BROWSE_STATUSES));
   const [selectedTraits, setSelectedTraits] = useState<Set<string>>(new Set());
   const [slideoutCat, setSlideoutCat] = useState<string | null>(null);
 
@@ -93,17 +93,9 @@ export function CatBrowser({ cats, traits }: Props) {
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 min-w-[160px] rounded-xl border border-gray-200 px-4 py-2.5 text-sm bg-white input"
           />
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as CatSort)}
-            className="rounded-xl border border-gray-200 px-3 py-2.5 text-sm bg-white input"
-          >
-            {CAT_SORT_VALUES.map((v) => (
-              <option key={v} value={v}>{SORT_LABELS[v]}</option>
-            ))}
-          </select>
+          <SortSelect value={sort} onChange={setSort} />
           <button type="button" onClick={randomCat} className="btn-secondary py-2 px-4 text-sm shrink-0">
-            Losowy kot 🎲
+            Losowy kot
           </button>
         </div>
 
@@ -116,7 +108,7 @@ export function CatBrowser({ cats, traits }: Props) {
             >
               Wszystkie
             </Chip>
-            {CAT_STATUSES.map((v) => (
+            {ADOPTION_BROWSE_STATUSES.map((v) => (
               <Chip key={v} active={statuses.has(v)} onClick={() => toggleStatus(v)}>
                 {STATUS_LABELS[v]}
               </Chip>
@@ -218,6 +210,39 @@ export function CatBrowser({ cats, traits }: Props) {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Compact pill-styled sort select.
+ *
+ * Sized to its content (no `w-full`), uses the warm brand accent on hover
+ * and focus, and injects a chevron via a background SVG so the native
+ * dropdown arrow doesn't look generic.
+ */
+function SortSelect({ value, onChange }: { value: CatSort; onChange: (v: CatSort) => void }) {
+  const chevron =
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232b241f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")";
+  return (
+    <label className="relative inline-flex items-center gap-2 text-xs uppercase tracking-wider text-gray-500 shrink-0">
+      <span className="hidden sm:inline">Sortuj</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value as CatSort)}
+        aria-label="Sortowanie"
+        className="appearance-none rounded-full border border-black/15 bg-transparent py-2 pl-4 pr-9 text-sm text-gray-900 font-medium transition hover:border-[color:var(--ps-primary)] focus:outline-none focus:border-[color:var(--ps-primary)] focus:ring-2 focus:ring-[color:var(--ps-primary)]/25 cursor-pointer"
+        style={{
+          backgroundImage: chevron,
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "right 0.9rem center",
+          backgroundSize: "0.75rem",
+        }}
+      >
+        {CAT_SORT_VALUES.map((v) => (
+          <option key={v} value={v}>{SORT_LABELS[v]}</option>
+        ))}
+      </select>
+    </label>
   );
 }
 

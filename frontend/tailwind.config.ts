@@ -1,6 +1,10 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 
+/**
+ * Warm editorial palette — kept in sync with the `--color-brand-*` ramp in
+ * `globals.css` so utilities and CSS variables match.
+ */
 const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
@@ -11,21 +15,23 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50:  "#fff8f4",
-          100: "#fdecd8",
-          200: "#f5d4b8",
-          300: "#e8b896",
-          400: "#e89462",
-          500: "#eb5e28",
-          600: "#c85a28",
-          700: "#eb5e28",
-          800: "#c44e20",
-          900: "#9a3d18",
+          50:  "#fbf5ee",
+          100: "#f6ebdc",
+          200: "#ecd4b8",
+          300: "#e0b891",
+          400: "#cf8f63",
+          500: "#b65d3c",
+          600: "#9a4a2e",
+          700: "#7f3a24",
+          800: "#5a2a12",
+          900: "#3a1b0b",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "monospace"],
+        sans:    ["var(--font-sans)",    "Inter",       "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Amatic SC",   "cursive"],
+        serif:   ["var(--font-display)", "Amatic SC",   "cursive"], // alias for legacy font-serif usages
+        mono:    ["ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },

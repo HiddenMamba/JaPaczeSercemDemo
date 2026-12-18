@@ -4,7 +4,7 @@ import { getCats, getCat } from "@/lib/directus";
 import { CatPhotoGallery } from "@/components/CatPhotoGallery";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
-import { STATUS_LABELS } from "@/lib/cat-status";
+import { STATUS_LABELS, isAdoptable } from "@/lib/cat-status";
 
 export const dynamicParams = true;
 
@@ -44,26 +44,27 @@ export default async function CatPage({ params }: Props) {
         {/* Info */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <h1 className="text-3xl font-extrabold text-gray-900">{cat.name}</h1>
+            <h1 className="font-serif text-4xl">{cat.name}</h1>
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
           </div>
 
-          <div className="flex flex-wrap gap-2 mb-6">
-            <span className="badge" style={{ backgroundColor: "var(--ps-primary-muted,#ffe8db)", color: "var(--ps-primary-text,#9a3210)" }}>{CATEGORY_LABELS[cat.category]}</span>
-            <span className="badge bg-purple-100 text-purple-700">{GENDER_LABELS[cat.gender]}</span>
+          <p className="text-xs uppercase tracking-wider text-gray-500 mb-6">
+            {CATEGORY_LABELS[cat.category]} · {GENDER_LABELS[cat.gender]}
             {cat.date_of_birth && (
-              <span className="badge bg-blue-100 text-blue-700">
-                {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.
-              </span>
+              <> · {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.</>
             )}
-          </div>
+          </p>
 
           {cat.traits.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Cechy szczególne</p>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Cechy szczególne</p>
               <div className="flex flex-wrap gap-1.5">
                 {cat.traits.map((trait) => (
-                  <span key={trait.id} className="badge bg-rose-100 text-rose-800">
+                  <span
+                    key={trait.id}
+                    className="badge"
+                    style={{ backgroundColor: "var(--ps-primary-muted)", color: "var(--ps-primary-text)" }}
+                  >
                     {trait.icon} {trait.label}
                   </span>
                 ))}
@@ -74,12 +75,15 @@ export default async function CatPage({ params }: Props) {
           <p className="text-gray-700 leading-relaxed mb-4">{cat.description}</p>
 
           {cat.story && (
-            <div className="rounded-xl p-4 mb-6" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)" }}>
-              <p className="text-gray-700 text-sm leading-relaxed italic">{cat.story}</p>
-            </div>
+            <blockquote
+              className="border-l-2 pl-4 italic text-gray-700 text-sm leading-relaxed my-6"
+              style={{ borderColor: "var(--ps-primary)" }}
+            >
+              {cat.story}
+            </blockquote>
           )}
 
-          {(cat.status === "available") && (
+          {isAdoptable(cat.status) && (
             <Link href={`/adoptuj?cat=${cat.slug}`} className="btn-primary w-full justify-center py-3 text-base">
               Chcę adoptować
             </Link>
@@ -88,9 +92,9 @@ export default async function CatPage({ params }: Props) {
       </div>
 
       {cat.status === "adopted" && cat.forever_home_photos.length > 0 && (
-        <section className="mt-14">
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">Zdjęcia z domu stałego</h2>
+        <section className="mt-16">
+          <div className="mb-6 border-b border-black/10 pb-4">
+            <h2 className="font-serif text-2xl">Zdjęcia z domu stałego</h2>
             <p className="text-gray-500 mt-2">
               Zobacz, jak {cat.name} odnalazł się już w swoim nowym domu.
             </p>

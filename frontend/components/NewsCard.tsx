@@ -14,28 +14,26 @@ export function NewsCard({ article }: Props) {
 
   return (
     <Link href={`/aktualnosci/${article.slug}`} className="card flex flex-col group">
-      <div className="aspect-video relative bg-gray-100 overflow-hidden">
-        {article.cover_image ? (
+      <div className="aspect-video relative bg-stone-100 overflow-hidden">
+        {article.cover_image && (
           <Image
             src={assetUrl(article.cover_image.id)}
             alt={article.title}
             fill
-            className="object-cover transition duration-300 group-hover:scale-105"
+            className="object-cover transition duration-500 group-hover:scale-[1.03]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-5xl">📰</div>
         )}
       </div>
-      <div className="p-4 flex flex-col flex-1">
-        <p className="text-xs text-gray-400 mb-2">{publishedDate}</p>
-        <h3 className="font-bold text-gray-900 text-base leading-snug mb-2 line-clamp-2 transition group-hover:underline">
+      <div className="p-5 flex flex-col flex-1">
+        <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">{publishedDate}</p>
+        <h3 className="font-serif text-xl leading-snug mb-2 line-clamp-2 transition group-hover:text-[color:var(--ps-primary)]">
           {article.title}
         </h3>
         {article.excerpt && (
-          <p className="text-sm text-gray-500 line-clamp-3 flex-1">{article.excerpt}</p>
+          <p className="text-sm text-gray-600 line-clamp-3 flex-1">{article.excerpt}</p>
         )}
-        <span className="link-accent text-sm mt-3 inline-block">Czytaj więcej →</span>
+        <span className="link-accent text-sm mt-4 inline-block">Czytaj więcej →</span>
       </div>
     </Link>
   );

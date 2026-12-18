@@ -21,6 +21,7 @@ $choices = @{
   choices = @(
     @{ text = "Dostepny"; value = "available" },
     @{ text = "W trakcie leczenia"; value = "inTreatment" },
+    @{ text = "Adopcja wirtualna"; value = "virtual" },
     @{ text = "Adoptowany"; value = "adopted" },
     @{ text = "Za teczowym mostem"; value = "rainbow" }
   )

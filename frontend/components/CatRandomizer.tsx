@@ -30,7 +30,7 @@ export function CatRandomizerButton({ label }: Props) {
       <button
         onClick={handleClick}
         disabled={loading}
-        className="btn-secondary text-base px-8 py-4"
+        className="btn-secondary px-8 py-3"
       >
         {loading ? "Szukam…" : label}
       </button>

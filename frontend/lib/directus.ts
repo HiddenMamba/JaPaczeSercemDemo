@@ -56,6 +56,7 @@ function normalizeCatStatus(status: unknown): CatResolved["status"] {
   if (
     status === "available"
     || status === "inTreatment"
+    || status === "virtual"
     || status === "adopted"
     || status === "rainbow"
   ) {
@@ -229,6 +230,7 @@ export async function getCats(
     category?: string;
     gender?: string;
     status?: string;
+    statuses?: readonly string[];
     traits?: string[];
     sort?: CatSort;
   }
@@ -237,7 +239,13 @@ export async function getCats(
   const filter: any = {};
   if (filters?.category) filter.category = { _eq: filters.category };
   if (filters?.gender) filter.gender = { _eq: filters.gender };
-  if (filters?.status === "available") {
+  if (filters?.statuses?.length) {
+    // Expand "available" to also cover the legacy "reserved" value
+    const expanded = filters.statuses.flatMap((s) =>
+      s === "available" ? ["available", "reserved"] : [s]
+    );
+    filter.status = { _in: Array.from(new Set(expanded)) };
+  } else if (filters?.status === "available") {
     filter.status = { _in: ["available", "reserved"] };
   } else if (filters?.status) {
     filter.status = { _eq: filters.status };

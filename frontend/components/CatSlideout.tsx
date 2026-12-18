@@ -9,7 +9,7 @@ import { ImageLightbox, LightboxTrigger } from "./ImageLightbox";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
-import { STATUS_LABELS } from "@/lib/cat-status";
+import { STATUS_LABELS, isAdoptable } from "@/lib/cat-status";
 
 interface Props {
   cat: CatResolved;
@@ -51,45 +51,54 @@ export function CatSlideout({ cat, open, onClose }: Props) {
             initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
           >
-            <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between z-10">
-              <h2 className="text-xl font-bold text-gray-900">{cat.name}</h2>
-              <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-100 transition text-gray-500" aria-label="Zamknij">
+            <div
+              className="sticky top-0 border-b px-6 py-4 flex items-center justify-between z-10"
+              style={{
+                backgroundColor: "var(--ps-bg, #faf6f0)",
+                borderColor: "color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent)",
+              }}
+            >
+              <h2 className="font-serif text-2xl">{cat.name}</h2>
+              <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 transition text-gray-500" aria-label="Zamknij">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            <div className="aspect-[4/3] relative bg-gray-100 shrink-0">
+            <div className="aspect-[4/3] relative bg-stone-100 shrink-0">
               {mainPhoto ? (
                 <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
                   <Image src={assetUrl(mainPhoto.id)} alt={cat.name} fill className="object-cover" sizes="448px" />
                 </LightboxTrigger>
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-8xl">🐱</div>
+                <div className="w-full h-full flex items-center justify-center text-6xl text-stone-300">🐱</div>
               )}
-              <div className="absolute top-3 right-3 pointer-events-none">
-                <span className={`badge-${cat.status} shadow`}>{STATUS_LABELS[cat.status]}</span>
+              <div className="absolute top-3 left-3 pointer-events-none">
+                <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
               </div>
             </div>
 
             <div className="p-6 flex-1">
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="badge" style={{ backgroundColor: "var(--ps-primary-muted,#ffe8db)", color: "var(--ps-primary-text,#9a3210)" }}>{CATEGORY_LABELS[cat.category]}</span>
-                <span className="badge bg-purple-100 text-purple-800">{GENDER_LABELS[cat.gender]}</span>
+              <p className="text-xs uppercase tracking-wider text-gray-500 mb-5">
+                {CATEGORY_LABELS[cat.category]} · {GENDER_LABELS[cat.gender]}
                 {cat.date_of_birth && (
-                  <span className="badge bg-blue-100 text-blue-800">
-                    {cat.age_years > 0 ? `${cat.age_years}l. ` : ""}{cat.age_months}mies.
-                  </span>
+                  <> · {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.</>
                 )}
-              </div>
+              </p>
 
               {cat.traits.length > 0 && (
-                <div className="mb-5">
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Cechy szczególne</p>
+                <div className="mb-6">
+                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Cechy szczególne</p>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.traits.map((trait) => (
-                      <span key={trait.id} className="badge bg-rose-100 text-rose-800">{trait.icon} {trait.label}</span>
+                      <span
+                        key={trait.id}
+                        className="badge"
+                        style={{ backgroundColor: "var(--ps-primary-muted)", color: "var(--ps-primary-text)" }}
+                      >
+                        {trait.icon} {trait.label}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -98,9 +107,12 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               <p className="text-gray-700 leading-relaxed mb-4">{cat.description}</p>
 
               {cat.story && (
-                <div className="rounded-xl p-4 mb-6" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)" }}>
-                  <p className="text-gray-700 text-sm leading-relaxed italic">{cat.story}</p>
-                </div>
+                <blockquote
+                  className="border-l-2 pl-4 italic text-gray-700 text-sm leading-relaxed my-6"
+                  style={{ borderColor: "var(--ps-primary)" }}
+                >
+                  {cat.story}
+                </blockquote>
               )}
 
               {cat.photos.length > 1 && (
@@ -119,7 +131,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 <Link href={`/koty/${cat.slug}`} className="btn-secondary flex-1 justify-center" onClick={onClose}>
                   Pełny profil
                 </Link>
-                {cat.status === "available" && (
+                {isAdoptable(cat.status) && (
                   <Link href={`/adoptuj?cat=${cat.slug}`} className="btn-primary flex-1 justify-center" onClick={onClose}>
                     Chcę adoptować
                   </Link>

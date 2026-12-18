@@ -11,14 +11,18 @@ interface Props {
   logoUrl: string | null;
 }
 
+/**
+ * Fallback top-bar used when Directus `menu_items` collection is empty.
+ * Keep in sync with `directus/patch-menu-items.sh` so a seeded CMS and a
+ * bare CMS show the same five links.
+ */
 const DEFAULT_ITEMS = [
-  { id: "home",     label: "Strona główna",  url: "/" },
-  { id: "cats",     label: "Adoptuj kota",   url: "/koty" },
-  { id: "news",     label: "Aktualności",    url: "/aktualnosci" },
-  { id: "about",    label: "O nas",          url: "/o-nas" },
-  { id: "partners", label: "Partnerzy",      url: "/partnerzy" },
-  { id: "support",  label: "Wesprzyj nas",   url: "/wesprzyj-nas" },
-  { id: "contact",  label: "Kontakt",        url: "/kontakt" },
+  { id: "about",    label: "O nas",                 url: "/o-nas",                   open_in_new_tab: false },
+  { id: "news",     label: "Aktualności",           url: "/aktualnosci",             open_in_new_tab: false },
+  { id: "forever",  label: "Koty w domach stałych", url: "/koty-w-domach-stalych",   open_in_new_tab: false },
+  { id: "rainbow",  label: "Za tęczowym mostem",    url: "/koty-za-teczowym-mostem", open_in_new_tab: false },
+  { id: "contact",  label: "Kontakt",               url: "/kontakt",                 open_in_new_tab: false },
+  { id: "support",  label: "Wesprzyj nas",          url: "/wesprzyj-nas",            open_in_new_tab: false },
 ];
 
 export function Navbar({ menuItems, siteName, logoUrl }: Props) {
@@ -30,30 +34,34 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
     : DEFAULT_ITEMS;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm nav-header">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <header className="sticky top-0 z-40 backdrop-blur nav-header">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-extrabold text-xl text-gray-900">
+        <Link href="/" className="flex items-center gap-2">
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoUrl} alt={siteName} className="h-8 w-auto object-contain" />
+            <img src={logoUrl} alt={siteName} className="h-9 w-auto object-contain" />
           ) : (
-            <span className="text-2xl">🐱</span>
+            <span className="text-2xl leading-none" aria-hidden="true">🐱</span>
           )}
-          <span className="text-2xl font-bold" style={{ color: "var(--ps-primary)", fontFamily: "var(--font-amatic-sc), sans-serif" }}>
+          <span
+            className="font-display text-2xl md:text-3xl leading-none whitespace-nowrap"
+            style={{ color: "var(--ps-primary)" }}
+          >
             {siteName}
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-1">
+        {/* Desktop nav — shown from lg (≥1024px) because 5 Polish labels don't
+            fit next to the logo + CTA button in the md breakpoint. */}
+        <ul className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = pathname === item.url;
             return (
               <li key={item.id}>
                 <Link
                   href={item.url}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+                  className={`px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${
                     isActive ? "nav-active" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                   }`}
                 >
@@ -66,11 +74,11 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
 
         {/* Right side */}
         <div className="flex items-center gap-3">
-          <Link href="/koty" className="hidden md:inline-flex btn-primary py-2 px-4 text-sm">
+          <Link href="/koty" className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm">
             Adoptuj kota
           </Link>
           <button
-            className="md:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100"
+            className="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Otwórz menu"
           >
@@ -87,7 +95,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-gray-100 px-4 py-3" style={{ backgroundColor: "var(--ps-nav-bg, #ffffff)" }}>
+        <div className="lg:hidden border-t border-gray-100 px-4 py-3" style={{ backgroundColor: "var(--ps-nav-bg, #ffffff)" }}>
           <div className="space-y-1">
             {navItems.map((item) => (
               <Link

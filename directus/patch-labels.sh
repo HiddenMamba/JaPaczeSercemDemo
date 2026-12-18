@@ -61,7 +61,7 @@ pf cats description "Opis"
 pf cats story "Historia"
 pf cats photos "Zdjecia"
 pf cats traits "Cechy szczegolne"
-patch_choices cats status '{"choices":[{"text":"Dostępny","value":"available"},{"text":"W trakcie leczenia","value":"inTreatment"},{"text":"Adoptowany","value":"adopted"},{"text":"Za tęczowym mostem","value":"rainbow"}]}'
+patch_choices cats status '{"choices":[{"text":"Dostępny","value":"available"},{"text":"W trakcie leczenia","value":"inTreatment"},{"text":"Adopcja wirtualna","value":"virtual"},{"text":"Adoptowany","value":"adopted"},{"text":"Za tęczowym mostem","value":"rainbow"}]}'
 patch_choices cats category '{"choices":[{"text":"Kocię","value":"kitten"},{"text":"Dorosły","value":"adult"},{"text":"Senior","value":"senior"}]}'
 patch_choices cats gender '{"choices":[{"text":"Samiec","value":"male"},{"text":"Samica","value":"female"},{"text":"Nieznana","value":"unknown"}]}'
 

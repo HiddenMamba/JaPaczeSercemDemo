@@ -1,34 +1,61 @@
 import Link from "next/link";
-import { ForeverHomeGallery } from "@/components/ForeverHomeGallery";
-import { getForeverHomePhotos } from "@/lib/directus";
+import { getCats, getForeverHomePhotos } from "@/lib/directus";
+import { CatGridWithSearch } from "@/components/CatGridWithSearch";
+import { ForeverHomeStrip } from "@/components/ForeverHomeStrip";
 
 export const dynamic = "force-dynamic";
 
-export default async function ForeverHomePhotosPage() {
-  const photos = await getForeverHomePhotos(-1);
+export const metadata = { title: "Koty w domach stałych" };
+
+export default async function ForeverHomePage() {
+  const [cats, foreverHomePhotos] = await Promise.all([
+    getCats({ status: "adopted", sort: "name" }),
+    getForeverHomePhotos(-1),
+  ]);
+
+  // Pre-compute "W rodzinie od YYYY" server-side — Client Components can't
+  // receive functions as props.
+  const captions: Record<string, string | null> = {};
+  for (const cat of cats) {
+    const dateString = cat.date_joined ?? cat.date_of_birth;
+    const year = dateString ? new Date(dateString).getFullYear() : null;
+    captions[cat.id] = year && Number.isFinite(year) ? `W rodzinie od ${year}` : null;
+  }
 
   return (
     <section className="section">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-sm font-medium text-gray-500">Galeria</p>
-          <h1 className="text-4xl font-bold text-gray-900">Koty w domach stałych</h1>
-          <p className="mt-2 max-w-2xl text-gray-600">
-            Wszystkie opublikowane zdjęcia naszych podopiecznych, które znalazły już swoje miejsce na zawsze.
+          <p className="text-sm font-medium uppercase tracking-wider text-gray-500">Galeria</p>
+          <h1 className="mt-1">Koty w domach stałych</h1>
+          <p className="mt-3 max-w-2xl text-gray-600 leading-relaxed">
+            Nasi podopieczni, którzy znaleźli już swoje miejsce na zawsze. Kliknij w zdjęcie,
+            aby poznać ich historię.
           </p>
         </div>
-        <Link href="/" className="btn-secondary">
-          Wróć na stronę główną
+        <Link href="/koty" className="btn-secondary">
+          Wróć do adopcji
         </Link>
       </div>
 
-      {photos.length > 0 && (
-        <p className="mb-6 text-sm text-gray-500">
-          {photos.length} {photos.length === 1 ? "opublikowane zdjęcie" : photos.length < 5 ? "opublikowane zdjęcia" : "opublikowanych zdjęć"}.
-        </p>
-      )}
+      <CatGridWithSearch
+        cats={cats}
+        captions={captions}
+        countSuffix="w swoich domach"
+        emptyLabel="Brak kotów w tej galerii."
+      />
 
-      <ForeverHomeGallery photos={photos} />
+      {foreverHomePhotos.length > 0 && (
+        <div className="mt-20">
+          <div className="mb-6 border-b border-black/10 pb-4">
+            <h2>Zdjęcia z nowych domów</h2>
+            <p className="mt-2 text-sm text-gray-500">
+              Zdjęcia nadesłane przez rodziny adopcyjne.
+            </p>
+          </div>
+          <ForeverHomeStrip photos={foreverHomePhotos} />
+        </div>
+      )}
     </section>
   );
 }
