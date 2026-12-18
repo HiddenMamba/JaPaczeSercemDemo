@@ -1,17 +1,27 @@
-version: "3.8"
-
-# ── Production: all services on one VPS ──────────────────────────────────────
-# Usage:
-#   cp .env.prod .env
-#   docker compose up -d
+# ── Production VPS stack ──────────────────────────────────────────────────────
+# Boots Postgres + Redis + Directus + Next.js + Caddy on one host.
+# Caddy terminates TLS, handles HTTP/3, auto-renews Let's Encrypt certificates.
 #
-# Caddy handles HTTPS automatically via Let's Encrypt.
+# Quickstart (see docs/DEPLOY-VPS.md for the full guide):
+#   cp .env.prod.example .env
+#   # edit .env — domain, strong passwords, DIRECTUS_SECRET, etc.
+#   docker compose up -d
+#   docker compose logs -f directus    # watch first boot finish
+#   bash directus/seed.sh              # once, with DIRECTUS_URL=https://<domain>/cms
+
+# Shared logging config — caps container log size so a loop can't fill the disk.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
 
 services:
   # ── PostgreSQL ──────────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
+    logging: *default-logging
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-catadoption}
       POSTGRES_USER: ${POSTGRES_USER:-directus}
@@ -19,65 +29,133 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-directus}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-directus} -d ${POSTGRES_DB:-catadoption}"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 20s
+    networks: [internal]
 
-  # ── Directus CMS ─────────────────────────────────────────────────────────────
+  # ── Redis (Directus cache + sessions + rate limiter) ────────────────────────
+  # On a free-tier Render deploy you can skip this; on a VPS it meaningfully
+  # cuts DB load and lets Directus cluster horizontally if you ever need to.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [internal]
+
+  # ── Directus CMS ────────────────────────────────────────────────────────────
   directus:
     image: directus/directus:11
     restart: unless-stopped
+    logging: *default-logging
     depends_on:
       postgres:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     environment:
+      # Core
       SECRET: ${DIRECTUS_SECRET:?DIRECTUS_SECRET required}
+      PUBLIC_URL: https://${DOMAIN}/cms
+      # Database
       DB_CLIENT: pg
       DB_HOST: postgres
       DB_PORT: 5432
       DB_DATABASE: ${POSTGRES_DB:-catadoption}
       DB_USER: ${POSTGRES_USER:-directus}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      # Admin bootstrap (only applied when the DB is empty)
       ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL:?DIRECTUS_ADMIN_EMAIL required}
       ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD:?DIRECTUS_ADMIN_PASSWORD required}
-      PUBLIC_URL: https://${DOMAIN}/cms
-      # Storage: local uploads (persisted via volume)
+      # Cache / sessions via Redis
+      CACHE_ENABLED: "true"
+      CACHE_STORE: redis
+      CACHE_REDIS: redis://redis:6379
+      REDIS: redis://redis:6379
+      RATE_LIMITER_ENABLED: "true"
+      RATE_LIMITER_STORE: redis
+      RATE_LIMITER_REDIS: redis://redis:6379
+      # File storage — local disk by default (persisted via `directus_uploads`
+      # volume). To use S3/R2, switch STORAGE_LOCATIONS to "s3" and provide
+      # STORAGE_S3_KEY / _SECRET / _BUCKET / _REGION / _ENDPOINT below.
       STORAGE_LOCATIONS: local
       STORAGE_LOCAL_ROOT: /directus/uploads
-      # CORS - allow the frontend origin
+      # CORS — allow the public frontend origin only
       CORS_ENABLED: "true"
       CORS_ORIGIN: "https://${DOMAIN}"
+      # Reasonable production defaults
+      LOG_LEVEL: ${DIRECTUS_LOG_LEVEL:-info}
+      EXTENSIONS_AUTO_RELOAD: "false"
     volumes:
       - directus_uploads:/directus/uploads
-    # Not exposed directly - Caddy proxies /cms/*
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:8055/server/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+    networks: [internal]
 
-  # ── Next.js Frontend ─────────────────────────────────────────────────────────
+  # ── Next.js Frontend ────────────────────────────────────────────────────────
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
       args:
+        # NEXT_PUBLIC_* are baked at build time, so they must be passed here
+        # (not just at `environment:`) or they'll be empty in the client bundle.
         NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
-        NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-Meow Haven}
+        NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-Ja Pacze Sercem}
+        NEXT_PUBLIC_DIRECTUS_URL: https://${DOMAIN}/cms
     restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      directus:
+        condition: service_healthy
     environment:
+      # Server-side calls stay on the internal network — faster + fewer TLS
+      # handshakes than looping through Caddy.
       DIRECTUS_URL: http://directus:8055
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN:?DIRECTUS_TOKEN required}
       DIRECTUS_HOST: ${DOMAIN}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       CONTACT_EMAIL: ${CONTACT_EMAIL:-hello@example.org}
       NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
-      NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-Meow Haven}
+      NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-Ja Pacze Sercem}
+      NEXT_PUBLIC_DIRECTUS_URL: https://${DOMAIN}/cms
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    networks: [internal]
 
-  # ── Caddy (reverse proxy + auto HTTPS) ───────────────────────────────────────
+  # ── Caddy (TLS + reverse proxy + HTTP/3) ────────────────────────────────────
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
+    logging: *default-logging
     ports:
       - "80:80"
       - "443:443"
-      - "443:443/udp" # HTTP/3
+      - "443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -87,6 +165,16 @@ services:
       - directus
     environment:
       DOMAIN: ${DOMAIN:?DOMAIN required}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@${DOMAIN}}
+    networks: [internal, public]
+
+networks:
+  # Caddy is the only container on `public` (host-exposed ports).
+  # Everything else talks via `internal`, which is not published, so even
+  # if someone port-scans your VPS they can't reach Directus/Postgres directly.
+  public:
+  internal:
+    internal: false   # containers need egress for next/font, Resend, etc.
 
 volumes:
   postgres_data:

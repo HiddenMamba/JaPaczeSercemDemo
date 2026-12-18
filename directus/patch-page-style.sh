@@ -177,6 +177,18 @@ add_field "page_style" "footer_background_color" '{
   "meta":{"interface":"select-color","note":"Kolor tła stopki","width":"half",
   "translations":[{"language":"pl-PL","translation":"Kolor tła stopki"}]}}'
 
+# Shared surface used by cards, inputs, filter panels — one neutral so UI
+# panels don't fight each other. Default fallback (white) lives in globals.css.
+add_field "page_style" "surface_color" '{
+  "field":"surface_color","type":"string","schema":{"is_nullable":true},
+  "meta":{"interface":"select-color","note":"Kolor powierzchni kart i formularzy (domyślnie biały)","width":"half",
+  "translations":[{"language":"pl-PL","translation":"Kolor powierzchni (karty, formularze)"}]}}'
+
+add_field "page_style" "surface_alt_color" '{
+  "field":"surface_alt_color","type":"string","schema":{"is_nullable":true},
+  "meta":{"interface":"select-color","note":"Alternatywny kolor powierzchni dla sekcji grupowanych","width":"half",
+  "translations":[{"language":"pl-PL","translation":"Alternatywny kolor powierzchni"}]}}'
+
 delete_field "page_style" "page_font"
 delete_field "page_style" "heading_font"
 delete_field "page_style" "nav_font"

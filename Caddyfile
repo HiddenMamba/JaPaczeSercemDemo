@@ -1,33 +1,56 @@
-{DOMAIN} {
-    # ── Directus admin & API at /cms ──────────────────────────────────────────
+# ── Production reverse proxy ──────────────────────────────────────────────────
+# Routes:
+#   /cms/*       → Directus admin & REST (prefix stripped)
+#   /assets/*    → Directus file assets (served without prefix for clean URLs)
+#   everything   → Next.js standalone server
+#
+# TLS is automatic: Caddy provisions and renews a Let's Encrypt certificate
+# for {$DOMAIN}. Set ACME_EMAIL in .env so LE can reach you about expiries.
+
+{
+    email {$ACME_EMAIL}
+    # Uncomment for Let's Encrypt staging while debugging a new domain:
+    # acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+}
+
+{$DOMAIN} {
+    encode zstd gzip
+
+    # ── Directus admin & API (prefix stripped before upstream sees it) ───────
     handle /cms/* {
         uri strip_prefix /cms
         reverse_proxy directus:8055
     }
 
-    # ── Directus assets (images served directly) ──────────────────────────────
+    # ── Directus file assets (keep path, pass through) ───────────────────────
     handle /assets/* {
         reverse_proxy directus:8055
     }
 
-    # ── Next.js frontend (everything else) ───────────────────────────────────
+    # ── Next.js frontend (catch-all) ─────────────────────────────────────────
     handle {
         reverse_proxy frontend:3000
     }
 
-    # ── Security headers ──────────────────────────────────────────────────────
+    # ── Security headers ─────────────────────────────────────────────────────
     header {
         Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-        X-Content-Type-Options "nosniff"
-        X-Frame-Options "SAMEORIGIN"
-        Referrer-Policy "strict-origin-when-cross-origin"
+        X-Content-Type-Options    "nosniff"
+        X-Frame-Options           "SAMEORIGIN"
+        Referrer-Policy           "strict-origin-when-cross-origin"
+        Permissions-Policy        "camera=(), microphone=(), geolocation=()"
         -Server
     }
 
-    # ── Logging ───────────────────────────────────────────────────────────────
+    # ── Logging to stderr (Docker captures + rotates via json-file driver) ───
     log {
         output stderr
         format console
-        level INFO
+        level  INFO
     }
+}
+
+# ── www → apex redirect ──────────────────────────────────────────────────────
+www.{$DOMAIN} {
+    redir https://{$DOMAIN}{uri} permanent
 }

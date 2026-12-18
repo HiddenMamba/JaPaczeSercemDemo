@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { assetUrl } from "@/lib/directus";
 import { ImageLightbox, LightboxTrigger } from "./ImageLightbox";
+import { CatPlaceholder } from "./CatPlaceholder";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
@@ -38,14 +39,21 @@ export function CatSlideout({ cat, open, onClose }: Props) {
   const mainPhoto = cat.photos[0];
 
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div
-            className="fixed inset-0 bg-black/50 z-50"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={onClose}
-          />
+    // ImageLightbox is rendered as a sibling of AnimatePresence (not inside
+    // its guarded children) because stacking two `<AnimatePresence>` trees —
+    // one closing because `open` flipped to false, one still finishing its
+    // own exit — races in Framer Motion and triggers a "removeChild of null"
+    // crash. The lightbox handles its own visibility via `index === null`,
+    // so leaving it always-mounted is safe and side-effect-free.
+    <>
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              className="fixed inset-0 bg-black/50 z-50"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={onClose}
+            />
           <motion.div
             className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col overflow-y-auto"
             initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
@@ -72,7 +80,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                   <Image src={assetUrl(mainPhoto.id)} alt={cat.name} fill className="object-cover" sizes="448px" />
                 </LightboxTrigger>
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-6xl text-stone-300">🐱</div>
+                <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
               )}
               <div className="absolute top-3 left-3 pointer-events-none">
                 <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
@@ -139,15 +147,16 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               </div>
             </div>
           </motion.div>
-
-          <ImageLightbox
-            photos={cat.photos}
-            alt={cat.name}
-            index={lightboxIndex}
-            onIndexChange={setLightboxIndex}
-          />
         </>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+
+      <ImageLightbox
+        photos={cat.photos}
+        alt={cat.name}
+        index={lightboxIndex}
+        onIndexChange={setLightboxIndex}
+      />
+    </>
   );
 }

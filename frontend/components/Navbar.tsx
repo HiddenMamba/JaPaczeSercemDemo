@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavItem } from "@/lib/directus";
+import { CatPlaceholder } from "./CatPlaceholder";
 
 interface Props {
   menuItems: NavItem[];
@@ -42,7 +43,12 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logoUrl} alt={siteName} className="h-9 w-auto object-contain" />
           ) : (
-            <span className="text-2xl leading-none" aria-hidden="true">🐱</span>
+            // Fixed-size wrapper keeps horizontal layout stable so the CTA
+            // button next to the logo never wraps when no image is set.
+            <CatPlaceholder
+              className="h-9 w-9 shrink-0 text-[color:var(--ps-primary,#b65d3c)]"
+              label={siteName}
+            />
           )}
           <span
             className="font-display text-2xl md:text-3xl leading-none whitespace-nowrap"
@@ -74,7 +80,10 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
 
         {/* Right side */}
         <div className="flex items-center gap-3">
-          <Link href="/koty" className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm">
+          <Link
+            href="/koty"
+            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap"
+          >
             Adoptuj kota
           </Link>
           <button

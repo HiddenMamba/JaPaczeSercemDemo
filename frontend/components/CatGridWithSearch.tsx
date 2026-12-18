@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { assetUrl } from "@/lib/directus";
 import { CatSlideout } from "./CatSlideout";
+import { CatPlaceholder } from "./CatPlaceholder";
 import type { CatResolved } from "@/lib/types";
 
 interface Props {
@@ -127,7 +128,7 @@ function CatTile({ cat, caption, onOpen }: TileProps) {
             sizes="(min-width:1280px) 20vw, (min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-5xl text-stone-300">🐱</div>
+          <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
         )}
       </div>
 

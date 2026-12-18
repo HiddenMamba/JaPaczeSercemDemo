@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { assetUrl } from "@/lib/directus";
 import { CatSlideout } from "./CatSlideout";
+import { CatPlaceholder } from "./CatPlaceholder";
 import { ImageLightbox, LightboxTrigger } from "./ImageLightbox";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
@@ -39,7 +40,7 @@ export function CatCard({ cat }: Props) {
               />
             </LightboxTrigger>
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-5xl text-stone-300">🐱</div>
+            <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
           )}
           <div className="absolute top-3 left-3 pointer-events-none">
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>

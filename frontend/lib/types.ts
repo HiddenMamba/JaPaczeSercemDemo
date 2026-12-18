@@ -61,6 +61,14 @@ export interface PageStyle {
   text_color: string | null;
   nav_background_color: string | null;
   footer_background_color: string | null;
+  /**
+   * Card/input/filter-panel surface. Falls back to pure white so UI panels
+   * don't fight the warm page background. Exposed in Directus so the
+   * foundation can switch to a tinted surface without a redeploy.
+   */
+  surface_color: string | null;
+  /** Alternative surface for grouped sections (rarely tweaked). */
+  surface_alt_color: string | null;
   base_font_size: number | null;
 }
 

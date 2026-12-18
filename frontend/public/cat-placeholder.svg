@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fallback artwork shown whenever a cat (or the site logo) has no image yet.
+  Simple line-art cat head + question mark. `currentColor` lets each caller
+  tint the icon via CSS so one asset serves light + dark surfaces.
+
+  Layout (viewBox 120×100):
+    - cat head        x≈16 … x≈74
+    - whiskers        emerge from the cheeks (x≈28 / x≈62), mirrored
+    - question mark   x≈92 … x≈112 (right of the cat)
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="none"
+     stroke="currentColor" stroke-width="4" stroke-linecap="round"
+     stroke-linejoin="round" role="img" aria-label="Cat placeholder">
+  <!-- Head: two ears meeting a rounded jaw -->
+  <path d="M16 40 L16 24 L28 32 L46 32 L64 32 L74 24 L74 40
+           L74 60 Q74 80 56 80 L34 80 Q16 80 16 60 Z" />
+
+  <!-- Whiskers — three per side, emerging from the cheek area (not the
+       back of the head) and fanning outward. Left and right mirror. -->
+  <path d="M30 56 L6  50" />
+  <path d="M30 60 L6  60" />
+  <path d="M30 64 L6  70" />
+  <path d="M60 56 L84 50" />
+  <path d="M60 60 L84 60" />
+  <path d="M60 64 L84 70" />
+
+  <!-- Eyes (short vertical strokes keep the glyph tiny but readable) -->
+  <path d="M34 52 L34 54" />
+  <path d="M56 52 L56 54" />
+
+  <!-- Nose + mouth -->
+  <path d="M41 62 L49 62 L45 65 Z" fill="currentColor" stroke="none" />
+  <path d="M45 65 L45 68" />
+
+  <!-- Question mark bubble -->
+  <path d="M94 40 Q94 32 102 32 Q110 32 110 40 Q110 46 102 48 L102 54" />
+  <circle cx="102" cy="62" r="2.4" fill="currentColor" stroke="none" />
+</svg>

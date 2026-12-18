@@ -30,6 +30,11 @@
   --ps-secondary:    #f6ebdc;
   --ps-accent:       #8c4324;
   --ps-bg:           #faf6f0;   /* warm off-white page background */
+  --ps-surface:      #ffffff;   /* cards, inputs, filter panels — one shared
+                                   neutral so panels don't fight each other */
+  --ps-surface-alt:  #fbf6ee;   /* subtly warmer surface, used for section
+                                   groupings that need to sit on top of
+                                   --ps-bg without disappearing */
   --ps-text:         #2b241f;   /* near-black with a brown undertone */
   --ps-nav-bg:       #faf6f0;
   --ps-footer-bg:    #221b15;   /* deep warm brown */
@@ -152,8 +157,16 @@
   /* ── Cards & surfaces ── */
   .card {
     @apply rounded-2xl overflow-hidden transition;
-    background-color: color-mix(in srgb, var(--ps-bg, #faf6f0) 60%, #fff);
+    background-color: var(--ps-surface, #ffffff);
     border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 8%, transparent);
+  }
+  /* Section-level container that groups multiple cards or controls (e.g.
+     the filter panel on /koty). Shares the same neutral as `.card` so they
+     visually read as one coherent surface. */
+  .surface {
+    background-color: var(--ps-surface, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 6%, transparent);
+    @apply rounded-2xl;
   }
   .card:hover {
     border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 25%, transparent);
@@ -176,7 +189,7 @@
   /* ── Form controls ── */
   .input {
     @apply w-full rounded-full px-5 py-2.5 text-sm transition;
-    background-color: color-mix(in srgb, var(--ps-bg, #faf6f0) 60%, #fff);
+    background-color: var(--ps-surface, #ffffff);
     border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 15%, transparent);
     color: var(--ps-text, #2b241f);
   }

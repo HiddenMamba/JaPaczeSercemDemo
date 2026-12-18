@@ -83,15 +83,16 @@ export function CatBrowser({ cats, traits }: Props) {
 
   return (
     <div>
-      {/* Filters */}
-      <div className="bg-gray-50 rounded-2xl p-4 mb-8 space-y-4">
+      {/* Filters — `surface` matches `.card` so the panel reads as one coherent
+          neutral with the cat grid below it instead of fighting it. */}
+      <div className="surface p-4 mb-8 space-y-4">
         <div className="flex gap-3 flex-wrap">
           <input
             type="search"
             placeholder="Szukaj po imieniu…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 min-w-[160px] rounded-xl border border-gray-200 px-4 py-2.5 text-sm bg-white input"
+            className="input flex-1 min-w-[160px]"
           />
           <SortSelect value={sort} onChange={setSort} />
           <button type="button" onClick={randomCat} className="btn-secondary py-2 px-4 text-sm shrink-0">

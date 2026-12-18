@@ -689,6 +689,8 @@ export const PAGE_STYLE_DEFAULTS: PageStyle = {
   text_color: null,
   nav_background_color: null,
   footer_background_color: null,
+  surface_color: null,
+  surface_alt_color: null,
   base_font_size: null,
 };
 
@@ -701,6 +703,7 @@ export async function getPageStyle(): Promise<PageStyle> {
         "primary_color", "secondary_color", "accent_color",
         "background_color", "text_color",
         "nav_background_color", "footer_background_color",
+        "surface_color", "surface_alt_color",
         "base_font_size",
       ],
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -714,6 +717,8 @@ export async function getPageStyle(): Promise<PageStyle> {
       text_color: s.text_color ?? null,
       nav_background_color: s.nav_background_color ?? null,
       footer_background_color: s.footer_background_color ?? null,
+      surface_color: s.surface_color ?? null,
+      surface_alt_color: s.surface_alt_color ?? null,
       base_font_size: Number.isFinite(Number(s.base_font_size)) ? Number(s.base_font_size) : null,
     };
   } catch (e) {
@@ -765,6 +770,8 @@ export function buildStyleVars(style: PageStyle): Record<string, string> {
   if (style.text_color)           vars["--ps-text"]           = style.text_color;
   if (style.nav_background_color) vars["--ps-nav-bg"]         = style.nav_background_color;
   if (style.footer_background_color) vars["--ps-footer-bg"]   = style.footer_background_color;
+  if (style.surface_color)        vars["--ps-surface"]        = style.surface_color;
+  if (style.surface_alt_color)    vars["--ps-surface-alt"]    = style.surface_alt_color;
   if (style.base_font_size)       vars["--ps-base-font-size"] = `${style.base_font_size}px`;
   return vars;
 }

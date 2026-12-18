@@ -55,12 +55,16 @@ for TUPLE in "${DESIRED[@]}"; do
   LABEL="${REST%%|*}"
   ORDER="${REST##*|}"
 
+  # Match on NORMALISED URL (strip leading/trailing slash) so previously-seeded
+  # items like "koty-w-domach-stalych" (no leading /) line up with the canonical
+  # "/koty-w-domach-stalych" we use now — otherwise we'd create a duplicate.
   EXISTING_ID=$(echo "$CURRENT" | python3 -c "
 import sys, json
-url = '$URL'
+want = '$URL'.strip('/').lower()
 data = json.load(sys.stdin).get('data', [])
 for item in data:
-    if item.get('url') == url:
+    have = (item.get('url') or '').strip('/').lower()
+    if have == want:
         print(item['id']); break
 " 2>/dev/null || echo "")
 
