@@ -1,6 +1,6 @@
-version: "3.8"
-
 # ── Local development: full stack on localhost ────────────────────────────────
+# The `version:` key was removed intentionally — Compose V2 ignores it and
+# warns. The schema used here is still the v3 spec, Compose just infers it.
 # Option A - with Next.js in Docker (full stack):
 #   docker compose -f docker-compose.dev.yml up -d
 #   Open http://localhost:3000

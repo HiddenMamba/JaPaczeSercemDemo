@@ -150,19 +150,20 @@ post_if_empty social_links '{"platform":"facebook","url":"https://facebook.com",
 post_if_empty social_links '{"platform":"instagram","url":"https://instagram.com","icon":"instagram"}'
 
 # ── Menu Items ────────────────────────────────────────────────────────────────
-# Top-bar order mirrors the site information architecture:
-#   Koty w domach stałych → Za tęczowym mostem → Aktualności → O nas → Kontakt
-# The "Adoptuj kota" CTA on the right side of the navbar is handled by the
-# Navbar component itself, so it is intentionally not seeded here.
+# Delegated to patch-menu-items.sh so there is ONE source of truth for the
+# top-bar list. The patch script is idempotent and reconciles both a fresh
+# (empty) collection and a partially-seeded one — fixing the historic bug
+# where post_if_empty skipped the whole insert if any row already existed.
 echo ""
 echo "=== Menu Items ==="
-post_if_empty menu_items '{"label":"Koty w domach sta\u0142ych","url":"/koty-w-domach-stalych","order":1,"open_in_new_tab":false}'
-post_if_empty menu_items '{"label":"Za t\u0119czowym mostem","url":"/koty-za-teczowym-mostem","order":2,"open_in_new_tab":false}'
-post_if_empty menu_items '{"label":"Aktualno\u015bci","url":"/aktualnosci","order":3,"open_in_new_tab":false}'
-post_if_empty menu_items '{"label":"O nas","url":"/o-nas","order":4,"open_in_new_tab":false}'
-post_if_empty menu_items '{"label":"Kontakt","url":"/kontakt","order":5,"open_in_new_tab":false}'
-post_if_empty menu_items '{"label":"Partnerzy","url":"/partnerzy","order":6,"open_in_new_tab":false}'
-post_if_empty menu_items '{"label":"Wesprzyj nas","url":"/wesprzyj-nas","order":7,"open_in_new_tab":false}'
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if DIRECTUS_URL="$DIRECTUS_URL" DIRECTUS_EMAIL="$DIRECTUS_EMAIL" \
+   DIRECTUS_PASSWORD="$DIRECTUS_PASSWORD" \
+   bash "$SCRIPT_DIR/patch-menu-items.sh" >/dev/null 2>&1; then
+  echo "   ✓ menu_items reconciled via patch-menu-items.sh"
+else
+  echo "   ✗ menu_items patch failed — run: bash directus/patch-menu-items.sh"
+fi
 
 # ── Pages ─────────────────────────────────────────────────────────────────────
 echo ""
