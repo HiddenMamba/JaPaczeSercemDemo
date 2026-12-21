@@ -1,4 +1,4 @@
-# ── Import cats from posortowane_koty/ into Directus ────────────────────────
+﻿# ── Import cats from posortowane_koty/ into Directus ────────────────────────
 # Thin wrapper around import-cats.mjs (Node 18+). Mirror of import-cats.sh.
 #
 # Usage (local):

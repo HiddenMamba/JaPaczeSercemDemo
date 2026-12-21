@@ -1,4 +1,4 @@
-# ── Patch Polish field labels on existing Directus ──────────────────────────
+﻿# ── Patch Polish field labels on existing Directus ──────────────────────────
 # Mirror of patch-labels.sh. All pf/pc calls refactored into data tables so
 # the list of translations is the whole script — easy to diff and extend.
 #

@@ -1,4 +1,4 @@
-# ── Directus Seed Script (PowerShell) ────────────────────────────────────────
+﻿# ── Directus Seed Script (PowerShell) ────────────────────────────────────────
 # Seeds a fresh Directus instance with default Polish content.
 # Run AFTER applying the schema snapshot via setup.ps1.
 #

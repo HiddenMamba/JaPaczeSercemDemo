@@ -1,4 +1,4 @@
-# ── Patch page_style collection + fields ─────────────────────────────────────
+﻿# ── Patch page_style collection + fields ─────────────────────────────────────
 # Mirror of patch-page-style.sh.
 # Safe incremental patch for existing Directus instances. Adds the page_style
 # collection + colour/surface fields + public read permission without
