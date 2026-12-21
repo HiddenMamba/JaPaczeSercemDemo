@@ -62,16 +62,16 @@ $fields = @(
   New-TextField -Field "hero_eyebrow"              -Label "Nadtytuł"                                       -Default "Fundacja adopcyjna"
   New-TextField -Field "hero_title"                -Label "Tytuł"                                          -Default "Daj kotu dom na zawsze"
   New-TextField -Field "hero_subtitle"             -Label "Podtytuł"                                       -Default "Przeglądaj nasze koty szukające kochających rodzin i otwórz swoje serce. Każdy z nich ma własną historię — poznaj ją." -Multiline
-  New-TextField -Field "hero_cta_primary_label"    -Label "Tekst przycisku „Poznaj koty"""                 -Default "Poznaj nasze koty"
-  New-TextField -Field "hero_cta_randomize_label"  -Label "Tekst przycisku „Losuj kota"""                  -Default "Pokaż mi losowego kota"
+  New-TextField -Field "hero_cta_primary_label"    -Label 'Tekst przycisku „Poznaj koty"'                  -Default "Poznaj nasze koty"
+  New-TextField -Field "hero_cta_randomize_label"  -Label 'Tekst przycisku „Losuj kota"'                   -Default "Pokaż mi losowego kota"
   New-TextField -Field "hero_cta_support_label"    -Label "Tekst linku do strony wsparcia"                 -Default "lub zobacz, jak możesz nas wesprzeć →"
-  New-TextField -Field "featured_cats_heading"     -Label "Nagłówek sekcji „Wyróżnione koty"""             -Default "Wyróżnione koty"
-  New-TextField -Field "news_heading"              -Label "Nagłówek sekcji „Ostatnie aktualności"""        -Default "Ostatnie aktualności"
-  New-TextField -Field "stats_available_label"     -Label "Etykieta „Kotów szuka domu"""                   -Default "Kotów szuka domu"
-  New-TextField -Field "stats_adopted_label"       -Label "Etykieta „Kotów znalazło dom"""                 -Default "Kotów znalazło dom"
-  New-TextField -Field "stats_years_label"         -Label "Etykieta „Lat działalności"""                   -Default "Lat działalności"
-  New-TextField -Field "forever_home_heading"      -Label "Nagłówek sekcji „Koty w domach stałych"""       -Default "Koty w domach stałych"
-  New-TextField -Field "forever_home_subtitle"     -Label "Podtytuł sekcji „Koty w domach stałych"""       -Default "Najnowsze zdjęcia naszych podopiecznych, które już są u siebie." -Multiline
+  New-TextField -Field "featured_cats_heading"     -Label 'Nagłówek sekcji „Wyróżnione koty"'              -Default "Wyróżnione koty"
+  New-TextField -Field "news_heading"              -Label 'Nagłówek sekcji „Ostatnie aktualności"'         -Default "Ostatnie aktualności"
+  New-TextField -Field "stats_available_label"     -Label 'Etykieta „Kotów szuka domu"'                    -Default "Kotów szuka domu"
+  New-TextField -Field "stats_adopted_label"       -Label 'Etykieta „Kotów znalazło dom"'                  -Default "Kotów znalazło dom"
+  New-TextField -Field "stats_years_label"         -Label 'Etykieta „Lat działalności"'                    -Default "Lat działalności"
+  New-TextField -Field "forever_home_heading"      -Label 'Nagłówek sekcji „Koty w domach stałych"'        -Default "Koty w domach stałych"
+  New-TextField -Field "forever_home_subtitle"     -Label 'Podtytuł sekcji „Koty w domach stałych"'        -Default "Najnowsze zdjęcia naszych podopiecznych, które już są u siebie." -Multiline
 )
 
 # ── Fields that should be removed if they linger from a previous shape ─────
