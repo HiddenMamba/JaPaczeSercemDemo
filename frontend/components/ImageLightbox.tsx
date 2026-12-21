@@ -74,9 +74,9 @@ export function ImageLightbox({ photos, alt, index, onIndexChange, showTitle = f
             aria-modal="true"
             aria-label={`Zdjęcie ${currentIndex + 1} z ${photos.length}: ${currentAlt}`}
             className="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 pointer-events-none"
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
             {showTitle && current?.title && (

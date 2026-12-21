@@ -88,6 +88,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body
         className={`${amaticSc.variable} ${inter.variable} ${sourceSerif.variable} ${ibmPlexMono.variable} font-sans`}
+        suppressHydrationWarning
       >
         <div className="min-h-screen flex flex-col bg-[var(--surface-0)] text-[var(--text-primary)] antialiased">
           <a
