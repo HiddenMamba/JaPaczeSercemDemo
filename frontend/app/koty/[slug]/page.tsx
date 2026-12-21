@@ -2,9 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCats, getCat } from "@/lib/directus";
 import { CatPhotoGallery } from "@/components/CatPhotoGallery";
+import { BackLink } from "@/components/BackLink";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
-import { STATUS_LABELS, isAdoptable } from "@/lib/cat-status";
+import { STATUS_LABELS, isAdoptable, getCatListOrigin } from "@/lib/cat-status";
 
 export const dynamicParams = true;
 
@@ -32,11 +33,13 @@ export default async function CatPage({ params }: Props) {
   const cat = await getCat(slug);
   if (!cat) notFound();
 
+  // Back link target follows the cat's status — opens the gallery the
+  // visitor most likely came from (adoption list / forever-home / rainbow).
+  const origin = getCatListOrigin(cat.status);
+
   return (
     <div className="section-reading">
-      <Link href="/koty" className="link-accent text-sm mb-6 inline-block">
-        ← Powrót do listy
-      </Link>
+      <BackLink href={origin.href}>{origin.label}</BackLink>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <CatPhotoGallery photos={cat.photos} name={cat.name} />
