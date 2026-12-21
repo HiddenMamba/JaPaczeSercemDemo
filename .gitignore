@@ -25,6 +25,9 @@ frontend/.env.production.local
 postgres_data/
 directus_uploads/
 
+# Backup output (scripts/backup.sh)
+backups/
+
 # OS
 .DS_Store
 Thumbs.db

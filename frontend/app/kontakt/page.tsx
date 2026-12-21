@@ -14,14 +14,11 @@ export default async function KontaktPage() {
 
   return (
     <div className="section max-w-2xl mx-auto">
-      <h1 className="font-serif text-4xl mb-3">
-        {page?.title ?? "Kontakt"}
-      </h1>
-      <p className="text-gray-500 mb-10">Masz pytanie lub chcesz adoptować? Odezwij się.</p>
+      <h1>{page?.title ?? "Kontakt"}</h1>
 
       {page?.content && (
         <div
-          className="prose-content mb-10"
+          className="prose-content mt-3 mb-10 text-gray-600 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: page.content }}
         />
       )}
@@ -65,12 +62,6 @@ export default async function KontaktPage() {
         <div>
           <h2 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Napisz do nas</h2>
           <ContactForm />
-        </div>
-      )}
-
-      {!siteSettings.contact_form_enabled && socialLinks.length === 0 && (
-        <div className="rounded-2xl p-6 text-center text-gray-500" style={{ backgroundColor: "var(--ps-primary-soft)" }}>
-          <p>Skontaktuj się z nami przez media społecznościowe.</p>
         </div>
       )}
     </div>

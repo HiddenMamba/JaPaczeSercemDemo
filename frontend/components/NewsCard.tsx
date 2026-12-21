@@ -27,7 +27,7 @@ export function NewsCard({ article }: Props) {
       </div>
       <div className="p-5 flex flex-col flex-1">
         <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">{publishedDate}</p>
-        <h3 className="font-serif text-xl leading-snug mb-2 line-clamp-2 transition group-hover:text-[color:var(--ps-primary)]">
+        <h3 className="text-xl leading-snug mb-2 line-clamp-2 transition group-hover:text-[color:var(--ps-primary)]">
           {article.title}
         </h3>
         {article.excerpt && (

@@ -66,7 +66,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 borderColor: "color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent)",
               }}
             >
-              <h2 className="font-serif text-2xl">{cat.name}</h2>
+              <h2 className="text-2xl">{cat.name}</h2>
               <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 transition text-gray-500" aria-label="Zamknij">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

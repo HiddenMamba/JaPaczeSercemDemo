@@ -78,7 +78,7 @@ Set-Singleton -Ctx $ctx -Collection "site_settings" -Payload @{
   cats_adopted_before_website = 47
   contact_form_enabled        = $true
   contact_email_visible       = $false
-  contact_email               = "kontakt@japacze.pl"
+  contact_email               = "japaczesercem@gmail.com"
 }
 
 # ── Cat Traits ───────────────────────────────────────────────────────────────
@@ -134,6 +134,21 @@ Write-Host "=== Pages ==="
     slug    = "partners"
     title   = "Partnerzy"
     content = "<p>Dziekujemy naszym partnerom i sponsorom za nieocenione wsparcie. Razem mozemy pomoc wiekszej liczbie kotow znalezc domy.</p>"
+  }
+  @{
+    slug    = "adopcja-kotow"
+    title   = "Adoptuj kota"
+    content = "<p>Wszystkie nasze koty sa zaszczepione, wykastrowane i gotowe do znalezienia domu.</p>"
+  }
+  @{
+    slug    = "aktualnosci"
+    title   = "Aktualnosci"
+    content = "<p>Historie, aktualizacje i ogloszenia z fundacji.</p>"
+  }
+  @{
+    slug    = "support"
+    title   = "Wesprzyj nas"
+    content = "<p class=`"eyebrow`">Pomoz nam pomagac</p><p>Twoja pomoc pozwala nam opiekowac sie kotami i znajdowac im kochajace domy. Kazde wsparcie – duze czy male – ma znaczenie.</p>"
   }
 ) | ForEach-Object { Add-IfEmpty -Collection "pages" -Data $_ }
 

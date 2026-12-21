@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
       )}
 
       <p className="text-sm text-gray-400 mb-3">Opublikowano {publishedDate}</p>
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-6">{article.title}</h1>
+      <h1 className="text-3xl mb-6">{article.title}</h1>
 
       <div
         className="prose-content"

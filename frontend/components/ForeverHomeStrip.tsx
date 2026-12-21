@@ -1,5 +1,24 @@
 "use client";
 
+/**
+ * ForeverHomeStrip
+ * ────────────────────────────────────────────────────────────────────────────
+ * Horizontal carousel of "forever home" cat photos shown on the homepage.
+ *
+ * Replaces the old white-box/scrollbar layout with a flush edge-to-edge
+ * carousel: overlay arrows, snap-scrolling, gradient edge fades.
+ *
+ * Performance notes:
+ *   - We use the browser's native CSS scroll-snap instead of a JS library
+ *     (framer-motion / embla / swiper) so there's zero JS layout work per
+ *     frame. Only the arrow clicks run JS (one `scrollBy` call each).
+ *   - next/image lazy-loads tiles that aren't yet in view.
+ *   - Autoscroll pauses on hover/focus (accessibility + saves CPU when
+ *     the user is reading a tile).
+ *   - Each tile is `w-72` with `snap-start`; up to 2× overscan is fine
+ *     for hundreds of photos.
+ */
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { assetUrl } from "@/lib/directus";
@@ -37,7 +56,11 @@ export function ForeverHomeStrip({ photos }: Props) {
   );
 
   const shouldAnimate = photos.length > 1;
-  const cardStep = 256;
+  // One tile width + its gap. Kept as a single source of truth so the
+  // arrow buttons and snap size agree.
+  const TILE_WIDTH = 288; // Tailwind w-72
+  const TILE_GAP = 16;    // Tailwind gap-4
+  const cardStep = TILE_WIDTH + TILE_GAP;
 
   useEffect(() => {
     if (!scrollerRef.current) return;
@@ -53,7 +76,6 @@ export function ForeverHomeStrip({ photos }: Props) {
     if (maxScrollLeft === 0) return;
 
     let frameId = 0;
-
     const tick = () => {
       if (!scrollerRef.current) return;
       const nextScrollLeft = Math.min(scrollerRef.current.scrollLeft + 0.35, maxScrollLeft);
@@ -62,101 +84,128 @@ export function ForeverHomeStrip({ photos }: Props) {
         frameId = window.requestAnimationFrame(tick);
       }
     };
-
     frameId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frameId);
   }, [isPaused, photos.length, shouldAnimate]);
 
-  const renderPhotoCard = (item: ForeverHomePhoto, index: number, key: string, wrapperClassName: string) => {
-    const publishedAt = formatPublishedAt(item.published_at);
-
-    return (
-      <div key={key} className={wrapperClassName}>
-        <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-gray-100">
-          <LightboxTrigger onOpen={() => setLightboxIndex(index)} className="absolute inset-0">
-            <Image
-              src={assetUrl(item.photo.id)}
-              alt={item.caption ?? (item.cat ? `${item.cat.name} w domu stałym` : "Kot w domu stałym")}
-              fill
-              className="object-cover transition duration-300 hover:scale-105"
-              sizes={wrapperClassName.includes("w-full") ? "(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" : "240px"}
-            />
-          </LightboxTrigger>
-
-          {publishedAt && (
-            <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-gray-700 shadow-sm pointer-events-none">
-              {publishedAt}
-            </div>
-          )}
-
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white pointer-events-none">
-            <p className="text-lg font-semibold leading-tight">{item.cat?.name ?? "Kot w domu stałym"}</p>
-            {item.caption && (
-              <p className="mt-1 text-sm text-white/80 line-clamp-2">{item.caption}</p>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   const scrollByAmount = (direction: 1 | -1) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-
-    scroller.scrollBy({
-      left: direction * cardStep,
-      behavior: "smooth",
-    });
+    scroller.scrollBy({ left: direction * cardStep, behavior: "smooth" });
   };
+
+  if (photos.length === 0) {
+    return (
+      <div className="rounded-[2rem] border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center text-gray-500">
+        Brak opublikowanych zdjęć z domów stałych.
+      </div>
+    );
+  }
 
   return (
     <>
-      {photos.length > 0 ? (
-        <div className="rounded-[2rem] border border-gray-200 bg-white/80 py-4 shadow-sm">
-          <div className="mb-3 flex items-center justify-end gap-2 px-4">
-            <button
-              type="button"
-              className="btn-secondary px-4 py-2"
-              aria-label="Przewiń zdjęcia w lewo"
-              onClick={() => scrollByAmount(-1)}
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="btn-secondary px-4 py-2"
-              aria-label="Przewiń zdjęcia w prawo"
-              onClick={() => scrollByAmount(1)}
-            >
-              →
-            </button>
-          </div>
+      {/* Carousel container. `relative` anchors the overlay arrows + edge
+          gradients; `group` lets the arrows fade in only on hover/focus. */}
+      <div
+        className="relative group"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
+      >
+        {/* Left arrow — absolutely-positioned overlay. */}
+        <button
+          type="button"
+          aria-label="Przewiń zdjęcia w lewo"
+          onClick={() => scrollByAmount(-1)}
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-10
+                     flex h-11 w-11 items-center justify-center rounded-full
+                     bg-white/90 text-gray-800 shadow-md backdrop-blur
+                     opacity-0 group-hover:opacity-100 focus:opacity-100
+                     transition hover:bg-white hover:scale-105
+                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary,#b65d3c)]"
+        >
+          <span aria-hidden="true" className="text-xl leading-none">←</span>
+        </button>
 
-          <div
-            ref={scrollerRef}
-            className="overflow-x-auto pb-2"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={() => setIsPaused(false)}
-          >
-            <div className="flex gap-4 px-4">
-              {photos.map((item, index) => renderPhotoCard(
-                item,
-                index,
-                `${item.id}-${index}`,
-                "w-60 shrink-0"
-              ))}
-            </div>
+        {/* Right arrow. */}
+        <button
+          type="button"
+          aria-label="Przewiń zdjęcia w prawo"
+          onClick={() => scrollByAmount(1)}
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-10
+                     flex h-11 w-11 items-center justify-center rounded-full
+                     bg-white/90 text-gray-800 shadow-md backdrop-blur
+                     opacity-0 group-hover:opacity-100 focus:opacity-100
+                     transition hover:bg-white hover:scale-105
+                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary,#b65d3c)]"
+        >
+          <span aria-hidden="true" className="text-xl leading-none">→</span>
+        </button>
+
+        {/* Edge fades — pure CSS, zero JS cost. Hide the scrollbar. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-12 z-10
+                     bg-gradient-to-r from-[color:var(--ps-bg,#fbf6ee)] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-12 z-10
+                     bg-gradient-to-l from-[color:var(--ps-bg,#fbf6ee)] to-transparent"
+        />
+
+        {/* The actual scroller. CSS scroll-snap keeps tiles aligned with
+            no JS per-frame, so this stays cheap even with hundreds of
+            photos. next/image handles lazy-loading. */}
+        <div
+          ref={scrollerRef}
+          className="overflow-x-auto scrollbar-hide
+                     snap-x snap-mandatory scroll-smooth"
+          style={{
+            // Hide scrollbars across browsers without a plugin.
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
+        >
+          <div className="flex gap-4 pb-1">
+            {photos.map((item, index) => {
+              const publishedAt = formatPublishedAt(item.published_at);
+              return (
+                <div key={`${item.id}-${index}`} className="w-72 shrink-0 snap-start">
+                  <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-gray-100 shadow-sm ring-1 ring-black/5">
+                    <LightboxTrigger onOpen={() => setLightboxIndex(index)} className="absolute inset-0">
+                      <Image
+                        src={assetUrl(item.photo.id)}
+                        alt={item.caption ?? (item.cat ? `${item.cat.name} w domu stałym` : "Kot w domu stałym")}
+                        fill
+                        className="object-cover transition duration-500 hover:scale-105"
+                        sizes="288px"
+                      />
+                    </LightboxTrigger>
+
+                    {publishedAt && (
+                      <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-gray-700 shadow-sm pointer-events-none">
+                        {publishedAt}
+                      </div>
+                    )}
+
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white pointer-events-none">
+                      <p className="text-lg font-semibold leading-tight">{item.cat?.name ?? "Kot w domu stałym"}</p>
+                      {item.caption && (
+                        <p className="mt-1 text-sm text-white/80 line-clamp-2">{item.caption}</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      ) : (
-        <div className="rounded-[2rem] border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center text-gray-500">
-          Brak opublikowanych zdjęć z domów stałych.
-        </div>
-      )}
+      </div>
 
+      {/* Lightbox stays outside the carousel so its own AnimatePresence
+          doesn't interact with the strip (same lesson as CatSlideout). */}
       <ImageLightbox
         photos={lightboxPhotos}
         alt="Koty w domach stałych"

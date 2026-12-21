@@ -3,6 +3,7 @@
 import { useState, useMemo, useTransition } from "react";
 import { CatCard } from "./CatCard";
 import { CatSlideout } from "./CatSlideout";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 import type { CatResolved } from "@/lib/types";
 import { CAT_CATEGORIES, CATEGORY_LABELS, type CatCategory } from "@/lib/cat-category";
 import { CAT_GENDERS_FILTERABLE, GENDER_LABELS, type CatGender } from "@/lib/cat-gender";
@@ -23,6 +24,10 @@ interface Props {
 export function CatBrowser({ cats, traits }: Props) {
   const [, startTransition] = useTransition();
   const [search, setSearch] = useState("");
+  // Debounced copy drives the heavy filter+sort; the raw `search` drives the
+  // input. 200 ms is below human-perception threshold for "snappy" but high
+  // enough to coalesce typical typing bursts into one re-render.
+  const debouncedSearch = useDebouncedValue(search, 200);
   const [sort, setSort] = useState<CatSort>("joined_desc");
   // Multi-select: empty set = "all" (show everything)
   const [categories, setCategories] = useState<Set<CatCategory>>(new Set());
@@ -32,8 +37,11 @@ export function CatBrowser({ cats, traits }: Props) {
   const [slideoutCat, setSlideoutCat] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
+    // Lowercase once per debounced search change, not once per cat.
+    const q = debouncedSearch.trim().toLowerCase();
+
     const result = cats.filter((cat) => {
-      if (search && !cat.name.toLowerCase().includes(search.toLowerCase())) return false;
+      if (q && !cat.name.toLowerCase().includes(q)) return false;
       if (categories.size > 0 && !categories.has(cat.category)) return false;
       if (genders.size > 0 && !genders.has(cat.gender)) return false;
       if (statuses.size > 0 && !statuses.has(cat.status)) return false;
@@ -57,7 +65,7 @@ export function CatBrowser({ cats, traits }: Props) {
         default:            return 0;
       }
     });
-  }, [cats, search, categories, genders, statuses, selectedTraits, sort]);
+  }, [cats, debouncedSearch, categories, genders, statuses, selectedTraits, sort]);
 
   function toggleCategory(v: CatCategory) {
     startTransition(() => setCategories((prev) => { const n = new Set(prev); n.has(v) ? n.delete(v) : n.add(v); return n; }));

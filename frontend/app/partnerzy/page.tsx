@@ -13,7 +13,7 @@ export default async function PartnerzyPage() {
 
   return (
     <div className="section max-w-4xl mx-auto">
-      <h1 className="font-serif text-4xl mb-3">Partnerzy</h1>
+      <h1 className="text-4xl mb-3">Partnerzy</h1>
       <p className="text-gray-500 mb-10">Organizacje i firmy, które wspierają naszą misję.</p>
 
       {page?.content && (
@@ -40,7 +40,7 @@ export default async function PartnerzyPage() {
                 />
               )}
 
-              <h3 className="font-serif text-lg mb-2">{partner.name}</h3>
+              <h3 className="text-lg mb-2">{partner.name}</h3>
 
               {partner.description && (
                 <p className="text-gray-500 text-sm mb-4 flex-1">{partner.description}</p>

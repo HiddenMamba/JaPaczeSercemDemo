@@ -39,11 +39,13 @@ if ($userCollections.Count -ge 10) {
   WARN "Collections already exist ($($userCollections.Count) found) – skipping schema/apply to preserve data"
   WARN "To force re-apply: docker compose -f docker-compose.dev.yml down -v; docker compose -f docker-compose.dev.yml up -d; .\directus\setup.ps1"
 } else {
-  # /schema/diff accepts the raw snapshot body
-  $snapshotJson = Get-Content $snapshotPath -Raw
+  # /schema/diff accepts the raw snapshot body. Send as UTF-8 bytes so PS 5.1
+  # doesn't ISO-8859-1-encode Polish field notes/translations in-flight.
+  $snapshotJson  = Get-Content $snapshotPath -Raw
+  $snapshotBytes = [System.Text.Encoding]::UTF8.GetBytes($snapshotJson)
   $diffResp = Invoke-RestMethod -Uri "$DirectusUrl/schema/diff" -Method POST `
     -Headers $ctx.Headers -ContentType "application/json; charset=utf-8" `
-    -Body $snapshotJson
+    -Body $snapshotBytes
   $diff = $diffResp.data
 
   $colCount   = @($diff.diff.collections).Count
@@ -62,10 +64,11 @@ if ($userCollections.Count -ge 10) {
   if ($colCount -eq 0 -and $fieldCount -eq 0) {
     WARN "Schema already up to date – skipping apply"
   } else {
-    $applyBody = $diff | ConvertTo-Json -Depth 50 -Compress
+    $applyBody  = $diff | ConvertTo-Json -Depth 50 -Compress
+    $applyBytes = [System.Text.Encoding]::UTF8.GetBytes($applyBody)
     Invoke-RestMethod -Uri "$DirectusUrl/schema/apply" -Method POST `
       -Headers $ctx.Headers -ContentType "application/json; charset=utf-8" `
-      -Body $applyBody | Out-Null
+      -Body $applyBytes | Out-Null
     OK "Schema applied ($colCount collection diffs, $fieldCount field diffs)"
   }
   Start-Sleep -Seconds 2

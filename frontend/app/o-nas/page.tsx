@@ -12,7 +12,7 @@ export default async function ONasPage() {
 
   return (
     <div className="section max-w-4xl mx-auto">
-      <h1 className="font-serif text-4xl mb-8">
+      <h1 className="text-4xl mb-8">
         {page?.title ?? "O nas"}
       </h1>
       {page?.content && (
@@ -24,7 +24,7 @@ export default async function ONasPage() {
 
       {documents.length > 0 && (
         <div>
-          <h2 className="font-serif text-2xl mb-2">Dokumenty i raporty</h2>
+          <h2 className="text-2xl mb-2">Dokumenty i raporty</h2>
           <p className="text-gray-500 mb-6">Pobierz nasze raporty finansowe, formularze adopcyjne i inne dokumenty.</p>
           <DocumentList documents={documents} />
         </div>

@@ -1,55 +1,51 @@
-# Remove reserved from cats.status on an existing Directus instance
+# ── Remove `reserved` from cats.status choices ───────────────────────────────
+# Mirror of patch-cat-status.sh. Refactored to use Directus.Common so it
+# inherits the UTF-8 body encoding fix (older inline Invoke-RestMethod calls
+# mangled Polish choice labels like "Dostępny" on PowerShell 5.1).
+#
+# Usage:
+#   .\directus\patch-cat-status.ps1
+
 param(
-  [string]$DirectusUrl = "http://localhost:8055",
-  [string]$Email = "admin@example.com",
-  [string]$Password = "admin123"
+  [string]$DirectusUrl = $(if ($env:DIRECTUS_URL)      { $env:DIRECTUS_URL }      else { "http://localhost:8055" }),
+  [string]$Email       = $(if ($env:DIRECTUS_EMAIL)    { $env:DIRECTUS_EMAIL }    else { "admin@example.com"   }),
+  [string]$Password    = $(if ($env:DIRECTUS_PASSWORD) { $env:DIRECTUS_PASSWORD } else { "admin123"             })
 )
 
 $ErrorActionPreference = "Stop"
+Import-Module -Force "$PSScriptRoot/Directus.Common.psm1"
 
 Write-Host ""
 Write-Host "Patch cats.status - remove reserved"
 Write-Host "   Target: $DirectusUrl"
 Write-Host ""
 
-$login = Invoke-RestMethod -Uri "$DirectusUrl/auth/login" -Method POST -ContentType "application/json" `
-  -Body (@{ email = $Email; password = $Password } | ConvertTo-Json)
-$token = $login.data.access_token
-$headers = @{ Authorization = "Bearer $token" }
+$ctx = Connect-Directus -DirectusUrl $DirectusUrl -Email $Email -Password $Password
 
-$choices = @{
-  choices = @(
-    @{ text = "Dostepny"; value = "available" },
-    @{ text = "W trakcie leczenia"; value = "inTreatment" },
-    @{ text = "Adopcja wirtualna"; value = "virtual" },
-    @{ text = "Adoptowany"; value = "adopted" },
-    @{ text = "Za teczowym mostem"; value = "rainbow" }
-  )
-}
-
-$body = @{ meta = @{ options = $choices } } | ConvertTo-Json -Depth 10 -Compress
-$result = Invoke-RestMethod -Uri "$DirectusUrl/fields/cats/status" -Method PATCH -Headers $headers `
-  -ContentType "application/json; charset=utf-8" -Body $body
-
-if ($result.data) {
-  Write-Host "cats.status choices updated (reserved removed)"
-} else {
-  throw "Update failed"
-}
-
-$reservedCats = Invoke-RestMethod -Uri "$DirectusUrl/items/cats?filter[status][_eq]=reserved&fields=id&limit=-1" -Headers $headers
-if ($reservedCats.data.Count -gt 0) {
-  foreach ($cat in $reservedCats.data) {
-    $update = Invoke-RestMethod -Uri "$DirectusUrl/items/cats/$($cat.id)" -Method PATCH -Headers $headers `
-      -ContentType "application/json; charset=utf-8" -Body '{"status":"available"}'
-    if ($update.data) {
-      Write-Host "Updated cat $($cat.id) to available"
-    } else {
-      throw "Could not update cat $($cat.id)"
+# Rewrite the status choices sans `reserved`.
+Update-Field -Ctx $ctx -Collection "cats" -Field "status" -Payload @{
+  meta = @{
+    options = @{
+      choices = @(
+        @{ text = "Dostępny";           value = "available"   }
+        @{ text = "W trakcie leczenia"; value = "inTreatment" }
+        @{ text = "Adopcja wirtualna";  value = "virtual"     }
+        @{ text = "Adoptowany";         value = "adopted"     }
+        @{ text = "Za tęczowym mostem"; value = "rainbow"     }
+      )
     }
   }
+}
+
+# Any cats stuck with status=reserved get bumped to `available`.
+$reserved = (Invoke-Directus -Ctx $ctx -Method GET -Path "/items/cats?filter[status][_eq]=reserved&fields=id&limit=-1").data
+if ($reserved -and $reserved.Count -gt 0) {
+  foreach ($cat in $reserved) {
+    Invoke-Directus -Ctx $ctx -Method PATCH -Path "/items/cats/$($cat.id)" -Body @{ status = "available" } | Out-Null
+    OK "Updated cat $($cat.id) to available"
+  }
 } else {
-  Write-Host "No cats with reserved status found"
+  WARN "No cats with reserved status found"
 }
 
 Write-Host ""

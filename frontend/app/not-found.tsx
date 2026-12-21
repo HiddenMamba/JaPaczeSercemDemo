@@ -20,7 +20,7 @@ export default async function NotFound() {
         </div>
       )}
       <p className="text-sm uppercase tracking-[0.2em] text-gray-500 mb-3">404</p>
-      <h1 className="font-serif text-4xl mb-3">Strona nie istnieje</h1>
+      <h1 className="text-4xl mb-3">Strona nie istnieje</h1>
       <p className="text-gray-500 mb-8 max-w-md mx-auto">
         Strona, której szukasz, nie istnieje lub została przeniesiona.
       </p>

@@ -23,9 +23,13 @@ function Connect-Directus {
     [Parameter(Mandatory)][string]$Password
   )
   try {
+    # Send body as UTF-8 bytes so PS 5.1 doesn't mangle non-ASCII characters
+    # on the way out (passwords with Polish diacritics, etc.).
+    $loginJson  = @{ email = $Email; password = $Password } | ConvertTo-Json -Compress
+    $loginBytes = [System.Text.Encoding]::UTF8.GetBytes($loginJson)
     $resp = Invoke-RestMethod -Uri "$DirectusUrl/auth/login" -Method POST `
       -ContentType "application/json; charset=utf-8" `
-      -Body (@{ email = $Email; password = $Password } | ConvertTo-Json -Compress)
+      -Body $loginBytes
   } catch {
     FAIL "Login failed at $DirectusUrl – check DIRECTUS_EMAIL / DIRECTUS_PASSWORD. ($($_.Exception.Message))"
     exit 1
@@ -65,13 +69,19 @@ function Invoke-Directus {
   if ($null -ne $Body) {
     # PowerShell 5.1's ConvertTo-Json unwraps single-element arrays into a
     # bare object, which breaks batch endpoints like POST /permissions that
-    # require a JSON array. Detect array-shaped bodies and defeat the unwrap
-    # with the unary comma operator.
-    if ($Body -is [array]) {
-      $params.Body = ,$Body | ConvertTo-Json -Depth 20 -Compress
+    # require a JSON array. Defeat the unwrap with the unary comma operator.
+    $json = if ($Body -is [array]) {
+      ,$Body | ConvertTo-Json -Depth 20 -Compress
     } else {
-      $params.Body = $Body | ConvertTo-Json -Depth 20 -Compress
+      $Body | ConvertTo-Json -Depth 20 -Compress
     }
+
+    # PowerShell 5.1 serialises string -Body values as ISO-8859-1 regardless
+    # of what charset we declare in -ContentType, which mangles Polish
+    # diacritics (Aktualności -> Aktualnoœci). Encode to UTF-8 bytes ourselves
+    # so the wire representation matches the declared charset on EVERY
+    # PowerShell version.
+    $params.Body = [System.Text.Encoding]::UTF8.GetBytes($json)
   }
   try {
     return Invoke-RestMethod @params

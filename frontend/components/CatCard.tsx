@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { assetUrl } from "@/lib/directus";
@@ -16,7 +16,7 @@ interface Props {
   cat: CatResolved;
 }
 
-export function CatCard({ cat }: Props) {
+function CatCardImpl({ cat }: Props) {
   const [slideoutOpen, setSlideoutOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const mainPhoto = cat.photos[0];
@@ -49,7 +49,7 @@ export function CatCard({ cat }: Props) {
 
         <div className="p-5">
           <div className="flex items-baseline justify-between gap-3 mb-3">
-            <h3 className="font-serif text-2xl leading-tight text-gray-900">{cat.name}</h3>
+            <h3 className="leading-tight text-gray-900">{cat.name}</h3>
             <span className="text-xs uppercase tracking-wider text-gray-500 shrink-0">
               {CATEGORY_LABELS[cat.category]}
             </span>
@@ -72,7 +72,7 @@ export function CatCard({ cat }: Props) {
                 </span>
               ))}
               {cat.traits.length > 3 && (
-                <span className="badge bg-stone-100 text-stone-500 text-xs">+{cat.traits.length - 3}</span>
+                <span className="badge bg-stone-100 text-stone-600 text-xs">+{cat.traits.length - 3}</span>
               )}
             </div>
           )}
@@ -108,3 +108,11 @@ export function CatCard({ cat }: Props) {
     </>
   );
 }
+
+/**
+ * Memoised so filtering/sorting a thousand cats doesn't re-render every
+ * tile on each keystroke. The `cat` prop reference is stable across renders
+ * because `CatBrowser` filters from the parent `cats` array without creating
+ * new objects, so React's default shallow compare is exactly what we want.
+ */
+export const CatCard = memo(CatCardImpl, (prev, next) => prev.cat === next.cat);

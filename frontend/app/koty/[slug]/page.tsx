@@ -44,7 +44,7 @@ export default async function CatPage({ params }: Props) {
         {/* Info */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <h1 className="font-serif text-4xl">{cat.name}</h1>
+            <h1 className="text-4xl">{cat.name}</h1>
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
           </div>
 
@@ -94,7 +94,7 @@ export default async function CatPage({ params }: Props) {
       {cat.status === "adopted" && cat.forever_home_photos.length > 0 && (
         <section className="mt-16">
           <div className="mb-6 border-b border-black/10 pb-4">
-            <h2 className="font-serif text-2xl">Zdjęcia z domu stałego</h2>
+            <h2 className="text-2xl">Zdjęcia z domu stałego</h2>
             <p className="text-gray-500 mt-2">
               Zobacz, jak {cat.name} odnalazł się już w swoim nowym domu.
             </p>
