@@ -141,7 +141,13 @@ export function ImageLightbox({ photos, alt, index, onIndexChange, showTitle = f
                 alt={currentAlt}
                 fill
                 className="object-contain"
-                sizes="100vw"
+                /*
+                 * Container caps at `max-w-5xl` (1024px). Telling the browser
+                 * `100vw` here made it pick a 1920w srcset on wide monitors
+                 * even though the image never renders past 1024px → wasted
+                 * bandwidth and a Next.js perf warning. Match the real cap.
+                 */
+                sizes="(min-width: 1024px) 1024px, 100vw"
                 priority
               />
             </div>
