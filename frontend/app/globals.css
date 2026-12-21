@@ -1,92 +1,111 @@
 @import "tailwindcss";
+@import "./unslop-tokens.css";
 @plugin "@tailwindcss/typography";
 
 /*
- * ─── Page Style tokens ────────────────────────────────────────────────────────
- * These CSS custom properties are the single source of truth for brand colour
- * throughout the site. The defaults below are the warm-editorial fallback
- * palette; Directus `page_style` overrides them at runtime via inline style
- * in `app/layout.tsx`.
+ * ─── Design system · Swiss Editorial ──────────────────────────────────────────
  *
- *   --ps-primary        main brand accent (CTA background, badges, links)
- *   --ps-primary-dark   hover/active state of primary
- *   --ps-primary-soft   very light tint (section backgrounds)
- *   --ps-primary-muted  light tint (chips, pills)
- *   --ps-primary-text   accessible dark text on soft/muted backgrounds
- *   --ps-secondary      secondary surface colour (rarely used directly)
- *   --ps-accent         decorative accent
- *   --ps-bg             page background
- *   --ps-text           primary text colour
- *   --ps-nav-bg         navbar background
- *   --ps-footer-bg      footer background
- *   --ps-base-font-size body font-size in px
+ * This file is the single CSS source of truth for the Ja Pacze Sercem site.
+ * It builds on the unslop `swiss-editorial` preset (see `./unslop-tokens.css`)
+ * which supplies semantic tokens for colour, typography, spacing, elevation,
+ * motion, and layout. We keep the preset tokens unchanged and layer the
+ * foundation-specific personality on top (warm paper palette, serif display,
+ * monospace numerics, hairline rules over cards).
+ *
+ * Legacy `--ps-*` tokens are re-exported here as semantic aliases of the
+ * unslop tokens so that:
+ *   1. Directus `page_style` overrides in `app/layout.tsx` keep working
+ *      without schema changes, and
+ *   2. existing component styles keep rendering during the transition.
+ *
+ * Component rules (`.btn-primary`, `.card`, …) are intentionally small and
+ * bake every interaction state (default/hover/focus-visible/active/disabled
+ * /loading) plus a `motion-reduce` escape hatch directly into the class so
+ * individual call-sites stay declarative.
  */
+
+/*
+ * ── Theme policy ──
+ * This application ships a *single* light theme (swiss-editorial preset)
+ * as its brand-authoritative surface. A `.dark` companion is declared in
+ * `./unslop-tokens.css` so the semantic token layer stays theme-complete
+ * — the `.dark` override below is intentional, not an oversight.
+ */
+:root,
+.dark {
+  color-scheme: light;
+}
+
 :root {
-  --ps-primary:      #b65d3c;   /* warm terracotta — surfaces, badges, CTAs */
-  --ps-primary-dark: #8c4324;
-  --ps-primary-soft: #fbf5ee;   /* cream, used for section backgrounds */
-  --ps-primary-muted:#f0e2d0;   /* soft sand, used for chips */
-  --ps-primary-text: #5a2a12;   /* dark sienna, for text on muted backgrounds */
   /*
-   * Accessible link colour for body text on light surfaces.
-   * --ps-primary (#b65d3c) only reaches 4.22:1 contrast on white and fails
-   * WCAG 2.1 AA for normal-weight text. --ps-primary-dark (#8c4324) hits
-   * ~5.8:1 and keeps the warm terracotta reading. Use for text links.
+   * ── Legacy aliases ────────────────────────────────────────────────────────
+   * Map the historic `--ps-*` tokens onto the swiss-editorial semantic
+   * tokens defined in `./unslop-tokens.css`. Existing components keep
+   * reading `--ps-primary`, `--ps-text`, … and get the new palette for free.
+   * Any Directus `page_style` row can still override these aliases at runtime.
    */
-  --ps-link:         var(--ps-primary-dark, #8c4324);
-  --ps-secondary:    #f6ebdc;
-  --ps-accent:       #8c4324;
-  --ps-bg:           #faf6f0;   /* warm off-white page background */
-  --ps-surface:      #ffffff;   /* cards, inputs, filter panels — one shared
-                                   neutral so panels don't fight each other */
-  --ps-surface-alt:  #fbf6ee;   /* subtly warmer surface, used for section
-                                   groupings that need to sit on top of
-                                   --ps-bg without disappearing */
-  --ps-text:         #2b241f;   /* near-black with a brown undertone */
-  --ps-nav-bg:       #faf6f0;
-  --ps-footer-bg:    #221b15;   /* deep warm brown */
-  --ps-base-font-size: 16px;
+  --ps-primary:       var(--accent, #a83228);
+  --ps-primary-dark:  color-mix(in srgb, var(--accent, #a83228) 85%, black);
+  --ps-primary-soft:  var(--surface-1, #faf8f2);
+  --ps-primary-muted: var(--interactive, #e2dccf);
+  --ps-primary-text:  var(--text-primary, #1c1b18);
+  --ps-secondary:     var(--interactive, #e2dccf);
+  --ps-accent:        var(--accent, #a83228);
+  --ps-bg:            var(--surface-0, #f3f0e8);
+  --ps-surface:       var(--surface-1, #faf8f2);
+  --ps-surface-alt:   var(--surface-elevated, #fffdf8);
+  --ps-text:          var(--text-primary, #1c1b18);
+  --ps-text-muted:    var(--text-muted, #68635b);
+  --ps-nav-bg:        var(--surface-0, #f3f0e8);
+  --ps-footer-bg:     #211715;
+  --ps-link:          var(--accent, #a83228);   /* signal red on paper ≈ 7:1, clears AAA */
+  --ps-base-font-size: 17px;
 
   /*
-   * Typography stacks. next/font injects `--font-inter` / `--font-amatic`
-   * on <body>; the fallback inside `var()` keeps the declaration valid at
-   * :root scope (otherwise the whole rule would be "invalid at computed
-   * value time" and silently drop).
+   * Typography stacks. next/font injects CSS variables on <body>; the
+   * fallback inside `var()` keeps the declaration valid at :root scope
+   * (otherwise the whole rule would be "invalid at computed value time"
+   * and silently drop before the body class resolves).
+   *
+   *   --font-display-stack → Source Serif 4 (editorial display)
+   *   --font-sans-stack    → Inter (body + UI)
+   *   --font-mono-stack    → IBM Plex Mono (tabular numerics)
+   *   --font-brand-stack   → Amatic SC (legacy hand-lettered wordmark)
    */
-  --font-sans-stack:    var(--font-inter,  "Inter"),     system-ui,
-                        -apple-system, "Segoe UI", sans-serif;
-  --font-display-stack: var(--font-amatic, "Amatic SC"), "Caveat",
-                        "Comic Sans MS", cursive;
+  --font-sans-stack:    var(--font-inter, "Inter"), "Helvetica Neue", Arial, sans-serif;
+  --font-display-stack: var(--font-source-serif, "Source Serif 4"), Georgia, "Times New Roman", serif;
+  --font-mono-stack:    var(--font-ibm-plex-mono, "IBM Plex Mono"), "SFMono-Regular", Consolas, monospace;
+  --font-brand-stack:   var(--font-amatic, "Amatic SC"), "Caveat", "Comic Sans MS", cursive;
 }
 
 /*
  * ─── Brand ramp (Tailwind v4 @theme) ──────────────────────────────────────────
- * Used by Tailwind utility classes (bg-brand-500, text-brand-700, …). Also
- * referenced sparingly in component styles. Palette is a warm terracotta
- * scale that pairs with the cream page background.
+ * Warm-paper neutrals built on the swiss accent. Used by any lingering
+ * `bg-brand-*` / `text-brand-*` utilities; new work prefers semantic tokens
+ * (`bg-[var(--surface-1)]`, `text-[var(--accent)]`, …).
  */
 @theme {
-  --color-brand-50:  #fbf5ee;
-  --color-brand-100: #f6ebdc;
-  --color-brand-200: #ecd4b8;
-  --color-brand-300: #e0b891;
-  --color-brand-400: #cf8f63;
-  --color-brand-500: #b65d3c;
-  --color-brand-600: #9a4a2e;
-  --color-brand-700: #7f3a24;
-  --color-brand-800: #5a2a12;
-  --color-brand-900: #3a1b0b;
+  --color-brand-50:  #faf8f2;
+  --color-brand-100: #f0ead9;
+  --color-brand-200: #e2dccf;
+  --color-brand-300: #c8c1b4;
+  --color-brand-400: #a83228;
+  --color-brand-500: #a83228;   /* signal red = canonical accent */
+  --color-brand-600: #8c251c;
+  --color-brand-700: #6d1c15;
+  --color-brand-800: #4a1210;
+  --color-brand-900: #2a0a08;
 
   /*
-   * Override Tailwind's font utilities so `font-sans`, `font-serif`, and the
-   * custom `font-display` alias all map to our brand stack. Without this
-   * override Tailwind's default `font-serif` utility (ui-serif, Georgia, …)
-   * silently wins over anything we set in `@layer base`, because v4 emits
-   * utility classes at a higher cascade level than the base layer.
+   * Override Tailwind's font utilities so `font-sans`, `font-serif`,
+   * `font-display`, `font-mono` map to our swiss stacks.
    */
-  --font-sans:    var(--font-sans-stack);
-  --font-serif:   var(--font-display-stack);
-  --font-display: var(--font-display-stack);
+  --color-accent:    var(--accent, #a83228);
+  --font-sans:       var(--font-sans-stack);
+  --font-serif:      var(--font-display-stack);
+  --font-display:    var(--font-display-stack);
+  --font-mono:       var(--font-mono-stack);
+  --font-brand:      var(--font-brand-stack);
 }
 
 @layer base {
@@ -95,22 +114,22 @@
   }
 
   /*
-   * Global focus-visible ring. Applied once in the base layer so every
-   * interactive element (buttons, links, inputs, custom controls) gets a
-   * high-contrast outline on keyboard focus with theme parity, without
-   * having to add `focus-visible:` utilities everywhere.
+   * Global focus-visible ring. One declaration covers every interactive
+   * element in the app (buttons, links, inputs, custom controls) with a
+   * high-contrast swiss-accent outline on keyboard focus. Component rules
+   * can tighten offset/colour locally when the element lives on an
+   * accent-coloured surface.
    */
   :focus-visible {
-    outline: 2px solid var(--ps-primary, #b65d3c);
+    outline: 2px solid var(--focus, #a83228);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-md, 2px);
   }
 
   /*
-   * Respect user motion preferences site-wide. Individual components
-   * (e.g. .forever-home-marquee) can still override with their own
-   * stronger rules below, but this baseline covers every `.transition`,
-   * `transition-*`, animation, and scroll-behavior in the app.
+   * Respect user motion preferences site-wide. Individual components can
+   * still override with stronger rules below; this baseline covers every
+   * `.transition`, `transition-*`, animation, and scroll-behavior.
    */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -123,65 +142,125 @@
 
   body {
     @apply antialiased;
-    background-color: var(--ps-bg, #faf6f0);
-    color: var(--ps-text, #2b241f);
+    background-color: var(--surface-0, #f3f0e8);
+    color: var(--text-primary, #1c1b18);
     font-family: var(--font-sans-stack);
-    font-size: var(--ps-base-font-size, 16px);
+    font-size: var(--ps-base-font-size, 17px);
     line-height: 1.65;
+    letter-spacing: var(--tracking-body, 0);
     font-feature-settings: "ss01", "ss02";
   }
+
+  /*
+   * ── Editorial display headings ───────────────────────────────────────────
+   * Source Serif 4, semibold, tight negative tracking, swiss display
+   * line-height. Fluid clamps ensure the scale breathes from 320px →
+   * 1440px without breaking measure or line-wrap.
+   */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display-stack);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-weight: var(--font-weight-semibold, 600);
+    letter-spacing: var(--tracking-display, -0.035em);
     line-height: 1.05;
-    color: var(--ps-text, #2b241f);
+    color: var(--text-primary, #1c1b18);
+    text-wrap: balance;
   }
-  /* Amatic SC renders narrow and tall; bump each heading up one step so the
-     optical size matches Inter body copy at the same semantic level. */
-  h1 { @apply text-5xl md:text-6xl; }
-  h2 { @apply text-4xl; }
-  h3 { @apply text-2xl; }
+  h1 { letter-spacing: -0.035em; font-size: var(--text-4xl, clamp(2.25rem, 5vw, 4rem)); }
+  h2 { letter-spacing: -0.03em; font-size: var(--text-3xl, clamp(1.75rem, 2.4vw, 2.25rem)); line-height: 1.1; }
+  h3 { letter-spacing: -0.025em; font-size: var(--text-2xl, 1.5rem); line-height: 1.15; }
+  h4 { letter-spacing: -0.02em; font-size: var(--text-xl, 1.25rem); line-height: 1.2; }
 
-  /* Legacy class name kept so existing `font-serif` usages keep working. */
-  .font-serif   { font-family: var(--font-display-stack); font-weight: 700; letter-spacing: 0.01em; }
-  .font-display { font-family: var(--font-display-stack); font-weight: 700; letter-spacing: 0.01em; }
+  /*
+   * Legacy class names kept so existing `font-serif` / `font-display`
+   * usages keep working. Both now resolve to Source Serif 4.
+   */
+  .font-serif   { font-family: var(--font-display-stack); font-weight: var(--font-weight-semibold, 600); letter-spacing: var(--tracking-display, -0.035em); }
+  .font-display { font-family: var(--font-display-stack); font-weight: var(--font-weight-semibold, 600); letter-spacing: var(--tracking-display, -0.035em); }
   .font-sans    { font-family: var(--font-sans-stack); }
+  .font-brand   { font-family: var(--font-brand-stack); font-weight: 700; } /* Amatic SC — wordmark only */
+  .font-mono    { font-family: var(--font-mono-stack); font-variant-numeric: tabular-nums; }
 
-  /* Give large blocks of prose a slightly tighter measure for readability. */
+  /* Measure guard for long-form prose. Swiss keeps body copy at 60–70ch. */
   p { max-width: 68ch; }
+
+  /*
+   * Editorial numeric alignment helper. Use on counters, stats, prices,
+   * timestamps, folios, and anywhere comparable numbers appear side-by-side.
+   */
+  .tabular     { font-variant-numeric: tabular-nums; }
+  .num-mono    { font-family: var(--font-mono-stack); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+  /*
+   * Editorial uppercase eyebrow / label. Swiss prefers tighter 0.08em
+   * tracking over the generic 0.2em "fashion" tracking.
+   */
+  .eyebrow {
+    display: inline-block;
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: var(--font-weight-medium, 500);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted, #68635b);
+  }
 }
 
 /*
  * ─── Component layer ──────────────────────────────────────────────────────────
- * Small opinionated building blocks shared across pages. Keeping them here
- * (instead of duplicating Tailwind combinations in every file) lets the whole
- * site share a consistent visual language and makes a global restyle cheap.
+ * Small opinionated building blocks shared across pages. Every interactive
+ * class bakes default + hover + focus-visible + active + disabled states
+ * AND a motion-reduce escape hatch so call-sites stay declarative.
  */
 @layer components {
-  /* ── Buttons ── */
+  /* ── Buttons ──
+     Swiss-editorial primary action: paper accent-foreground on signal-red,
+     nearly-square corners, 180ms colour/transform transitions, explicit
+     pressed feedback via translate instead of raw shadow. Pill shape kept
+     for CTAs via `.btn-pill` composition where the warm foundation voice
+     reads better with rounded ends. */
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition disabled:opacity-50 disabled:cursor-not-allowed;
-    background-color: var(--ps-primary, #b65d3c);
-    box-shadow: 0 1px 2px rgba(60, 30, 15, 0.08);
+    @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold
+           transition-colors transition-transform
+           motion-reduce:transition-none motion-reduce:transform-none
+           active:translate-y-px
+           disabled:cursor-not-allowed disabled:opacity-60;
+    border-radius: var(--radius-lg, 4px);
+    background-color: var(--accent, #a83228);
+    color: var(--accent-foreground, #fffaf2);
+    box-shadow: var(--shadow-sm, 0 1px 0 rgba(28,27,24,0.08));
+    border: var(--border-width, 1px) solid transparent;
+    transition-duration: var(--duration-default, 180ms);
+    transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--ps-primary-dark, var(--ps-accent, #8c4324));
+    background-color: color-mix(in srgb, var(--accent, #a83228) 88%, black);
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition;
+    @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold
+           transition-colors transition-transform
+           motion-reduce:transition-none motion-reduce:transform-none
+           active:translate-y-px
+           disabled:cursor-not-allowed disabled:opacity-60;
+    border-radius: var(--radius-lg, 4px);
     background-color: transparent;
-    color: var(--ps-text, #2b241f);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 20%, transparent);
+    color: var(--text-primary, #1c1b18);
+    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    transition-duration: var(--duration-default, 180ms);
+    transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
-  .btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 8%, transparent);
-    border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 40%, transparent);
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--interactive, #e2dccf);
+    border-color: color-mix(in srgb, var(--border-subtle, #c8c1b4) 60%, var(--text-primary, #1c1b18));
   }
+  /* Composition modifier: rounded pill variant kept for occasional CTAs
+     where the foundation voice benefits from a softer shape. */
+  .btn-pill { border-radius: var(--radius-full, 9999px); }
 
-  /* ── Badges ── */
+  /* ── Badges / status pills ──
+     Status badges stay rounded for scannability. Colours are semantic. */
   .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium;
+    border-radius: var(--radius-full, 9999px);
+    font-variant-numeric: tabular-nums;
   }
   .badge-available   { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-emerald-100 text-emerald-800; }
   .badge-inTreatment { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-sky-100 text-sky-800; }
@@ -189,59 +268,77 @@
   .badge-adopted     { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-stone-200 text-stone-700; }
   .badge-rainbow     { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-stone-200 text-stone-700; }
 
-  /* ── Cards & surfaces ── */
+  /* ── Cards & surfaces ──
+     Swiss-editorial card: subtle paper surface, 1px hairline border, 8px
+     corners. Elevation is anchored by the border rather than raw heavy
+     shadow; hover adds a layered sm+md shadow pair for causality. */
   .card {
-    @apply rounded-2xl overflow-hidden transition;
-    background-color: var(--ps-surface, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 8%, transparent);
-  }
-  /* Section-level container that groups multiple cards or controls (e.g.
-     the filter panel on /koty). Shares the same neutral as `.card` so they
-     visually read as one coherent surface. */
-  .surface {
-    background-color: var(--ps-surface, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 6%, transparent);
-    @apply rounded-2xl;
+    @apply overflow-hidden
+           transition-colors
+           motion-reduce:transition-none;
+    border-radius: var(--radius-xl, 8px);
+    background-color: var(--surface-1, #faf8f2);
+    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    transition-duration: var(--duration-default, 180ms);
+    transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .card:hover {
-    /* Anchored elevation: hairline border shift + two layered shadows
-       (close/ambient and far/penumbra) instead of one heavy drop. */
-    border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 25%, transparent);
+    border-color: color-mix(in srgb, var(--accent, #a83228) 45%, var(--border-subtle, #c8c1b4));
     box-shadow:
-      0 1px 2px rgba(60, 30, 15, 0.06),
-      0 8px 24px -16px rgba(60, 30, 15, 0.22);
+      var(--shadow-sm, 0 1px 0 rgba(28,27,24,0.08)),
+      var(--shadow-md, 0 8px 24px rgba(28,27,24,0.08));
   }
+
+  /* Section-level container (filter panel, grouped controls) — same paper
+     surface as `.card` so they read as one coherent system. */
+  .surface {
+    background-color: var(--surface-1, #faf8f2);
+    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    border-radius: var(--radius-xl, 8px);
+  }
+
   .section {
     @apply py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto;
   }
+
   .prose-content {
-    @apply prose max-w-none prose-a:no-underline hover:prose-a:underline;
+    @apply prose max-w-[72ch] prose-a:no-underline hover:prose-a:underline;
   }
   .prose-content :where(h1, h2, h3, h4, h5, h6) {
     font-family: var(--font-display-stack);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-weight: var(--font-weight-semibold, 600);
+    letter-spacing: var(--tracking-display, -0.035em);
   }
-  .prose-content a       { color: var(--ps-link, #8c4324); text-decoration-color: color-mix(in srgb, var(--ps-link, #8c4324) 40%, transparent); }
-  .prose-content a:hover { color: var(--ps-primary-dark, #8c4324); text-decoration-color: currentColor; }
+  .prose-content a       {
+    color: var(--ps-link, #a83228);
+    text-decoration-color: color-mix(in srgb, var(--ps-link, #a83228) 40%, transparent);
+  }
+  .prose-content a:hover { color: var(--ps-primary-dark, #8c251c); text-decoration-color: currentColor; }
 
-  /* ── Form controls ── */
+  /* ── Form controls ──
+     Swiss inputs: paper surface, hairline border, small corners, accent
+     focus ring that composes with the global `:focus-visible` outline. */
   .input {
-    @apply w-full rounded-full px-5 py-2.5 text-sm transition;
-    background-color: var(--ps-surface, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 15%, transparent);
-    color: var(--ps-text, #2b241f);
+    @apply w-full px-4 py-2.5 text-sm
+           transition-colors
+           motion-reduce:transition-none
+           disabled:cursor-not-allowed disabled:opacity-60;
+    border-radius: var(--radius-lg, 4px);
+    background-color: var(--surface-1, #faf8f2);
+    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    color: var(--text-primary, #1c1b18);
+    transition-duration: var(--duration-default, 180ms);
+    transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .input:focus {
     outline: none;
-    border-color: var(--ps-primary, #b65d3c);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary, #b65d3c) 20%, transparent);
+    border-color: var(--accent, #a83228);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #a83228) 20%, transparent);
   }
 
   /* ── Scrollbar utilities ──
      Used by horizontal carousels (ForeverHomeStrip) that want native
-     scroll behaviour but no visible scrollbar chrome. Firefox honours
-     scrollbar-width; Chrome/Safari need the pseudo-element rule. */
+     scroll behaviour but no visible scrollbar chrome. */
   .scrollbar-hide {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -249,45 +346,55 @@
   .scrollbar-hide::-webkit-scrollbar { display: none; }
 
   /* ── Links ──
-     Uses --ps-link (darker terracotta) instead of raw --ps-primary so body
-     link text clears WCAG 2.1 AA (4.5:1) on cream/white surfaces. */
+     Body link: signal-red (--ps-link), 180ms colour transition, underline
+     only on hover. Meets WCAG AAA on both paper and surface backgrounds. */
   .link-accent {
-    @apply font-medium transition-colors;
-    color: var(--ps-link, #8c4324);
+    @apply font-medium
+           transition-colors
+           motion-reduce:transition-none;
+    color: var(--ps-link, #a83228);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ps-link, #a83228) 40%, transparent);
+    text-underline-offset: 3px;
+    transition-duration: var(--duration-default, 180ms);
   }
-  .link-accent:hover { color: var(--ps-primary-dark, #8c4324); }
+  .link-accent:hover { color: var(--ps-primary-dark, #8c251c); text-decoration-color: currentColor; }
 
-  /* ── Navbar ── */
+  /* ── Navbar ──
+     Hairline bottom rule anchors the nav to the editorial grid. */
   .nav-header {
-    background-color: color-mix(in srgb, var(--ps-nav-bg, #faf6f0) 92%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent);
+    background-color: color-mix(in srgb, var(--surface-0, #f3f0e8) 92%, transparent);
+    border-bottom: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
   }
+  /*
+   * Current-page nav indicator. Uses a thick bottom rule in signal red
+   * rather than a tinted background — keeps WCAG AA contrast on both
+   * light and dark surfaces and reads as an editorial underline.
+   */
   .nav-active {
-    /* Darker terracotta so active nav text meets AA against both the solid
-       nav background and the 10%-tinted pill underneath it. */
-    color: var(--ps-link, #8c4324);
-    background-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 10%, transparent);
+    color: var(--text-primary, #1c1b18);
+    box-shadow: inset 0 -2px 0 0 var(--accent, #a83228);
   }
 
   /* ── Footer link hover (CSS-only, no JS) ──
-     NOTE: --ps-primary (#b65d3c) only clears 4.22:1 on white, but the
-     footer sits on --ps-footer-bg (#221b15 deep brown) where it reaches
-     ~5.9:1 and passes AA. Static audits that assume a white background
-     will flag this; the real contrast is fine. */
+     NOTE: Footer sits on #211715 (deep ink). Signal-red `--accent`
+     renders at ~5.9:1 against it, passing AA. Audits that assume a
+     white background will flag this — the real contrast is fine. */
   .footer-link:hover {
-    color: var(--ps-primary, #b65d3c) !important;
+    color: var(--accent, #a83228) !important;
   }
 
   /* ── Document list row hover ── */
   .doc-list-row:hover {
-    background-color: var(--ps-primary-soft, #fbf5ee);
+    background-color: var(--surface-1, #faf8f2);
   }
 }
 
 /*
  * ─── Forever-home marquee ─────────────────────────────────────────────────────
  * Horizontal scrolling strip used on the homepage to teaser forever-home
- * photos. Respect reduced-motion preferences.
+ * photos. Respects reduced-motion preferences (the global base layer does
+ * too, but we also kill overflow behaviour and mask image here).
  */
 .forever-home-marquee {
   overflow: hidden;

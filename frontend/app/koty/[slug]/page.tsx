@@ -43,12 +43,12 @@ export default async function CatPage({ params }: Props) {
 
         {/* Info */}
         <div>
-          <div className="flex items-center gap-3 mb-4">
-            <h1 className="text-4xl">{cat.name}</h1>
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
+            <h1>{cat.name}</h1>
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
           </div>
 
-          <p className="text-xs uppercase tracking-wider text-gray-500 mb-6">
+          <p className="eyebrow mb-6 tabular-nums">
             {CATEGORY_LABELS[cat.category]} · {GENDER_LABELS[cat.gender]}
             {cat.date_of_birth && (
               <> · {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.</>
@@ -57,13 +57,12 @@ export default async function CatPage({ params }: Props) {
 
           {cat.traits.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Cechy szczególne</p>
+              <p className="eyebrow mb-2">Cechy szczególne</p>
               <div className="flex flex-wrap gap-1.5">
                 {cat.traits.map((trait) => (
                   <span
                     key={trait.id}
-                    className="badge"
-                    style={{ backgroundColor: "var(--ps-primary-muted)", color: "var(--ps-primary-text)" }}
+                    className="badge bg-[var(--interactive)] text-[var(--text-primary)]"
                   >
                     {trait.icon} {trait.label}
                   </span>
@@ -72,19 +71,19 @@ export default async function CatPage({ params }: Props) {
             </div>
           )}
 
-          <p className="text-gray-700 leading-relaxed mb-4">{cat.description}</p>
+          <p className="text-[var(--text-primary)] leading-relaxed mb-4 max-w-[65ch]">{cat.description}</p>
 
           {cat.story && (
-            <blockquote
-              className="border-l-2 pl-4 italic text-gray-700 text-sm leading-relaxed my-6"
-              style={{ borderColor: "var(--ps-primary)" }}
-            >
+            <blockquote className="border-l-2 border-[var(--accent)] pl-4 italic text-[var(--text-primary)] text-sm leading-relaxed my-6 max-w-[65ch]">
               {cat.story}
             </blockquote>
           )}
 
           {isAdoptable(cat.status) && (
-            <Link href={`/adoptuj?cat=${cat.slug}`} className="btn-primary w-full justify-center py-3 text-base">
+            <Link
+              href={`/adoptuj?cat=${cat.slug}`}
+              className="btn-primary w-full justify-center py-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            >
               Chcę adoptować
             </Link>
           )}
@@ -92,10 +91,10 @@ export default async function CatPage({ params }: Props) {
       </div>
 
       {cat.status === "adopted" && cat.forever_home_photos.length > 0 && (
-        <section className="mt-16">
-          <div className="mb-6 border-b border-black/10 pb-4">
-            <h2 className="text-2xl">Zdjęcia z domu stałego</h2>
-            <p className="text-gray-500 mt-2">
+        <section className="mt-16" aria-labelledby="forever-photos">
+          <div className="mb-6 border-b border-[var(--border-subtle)] pb-4">
+            <h2 id="forever-photos" className="text-2xl">Zdjęcia z domu stałego</h2>
+            <p className="text-[var(--text-muted)] mt-2 max-w-prose">
               Zobacz, jak {cat.name} odnalazł się już w swoim nowym domu.
             </p>
           </div>

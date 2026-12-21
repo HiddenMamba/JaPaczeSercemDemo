@@ -52,7 +52,10 @@ export function CatGridWithSearch({
 
   if (cats.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-black/15 px-6 py-16 text-center text-gray-500">
+      <div
+        role="status"
+        className="rounded-[var(--radius-xl)] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-1)] px-6 py-16 text-center text-[var(--text-muted)] max-w-prose mx-auto"
+      >
         {emptyLabel}
       </div>
     );
@@ -62,20 +65,26 @@ export function CatGridWithSearch({
     <>
       <div className="mb-6 max-w-sm">
         <label htmlFor="cat-grid-search" className="sr-only">Szukaj po imieniu</label>
-        <input
+        <input aria-label="Szukaj po imieniu"
           id="cat-grid-search"
           type="search"
           placeholder={searchPlaceholder}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="input"
+          className="input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
         />
       </div>
 
-      <p className="text-sm text-gray-500 mb-6">
+      <p className="text-sm text-[var(--text-muted)] mb-6" aria-live="polite">
         {filtered.length === 0
           ? "Nie znaleziono kotów o takim imieniu."
-          : `${filtered.length} ${filtered.length === 1 ? "kot" : "kotów"}${countSuffix ? " " + countSuffix : ""}.`}
+          : (
+            <>
+              <span className="tabular-nums">{filtered.length}</span>{" "}
+              {filtered.length === 1 ? "kot" : "kotów"}
+              {countSuffix ? " " + countSuffix : ""}.
+            </>
+          )}
       </p>
 
       {filtered.length > 0 && (
@@ -115,26 +124,26 @@ function CatTile({ cat, caption, onOpen }: TileProps) {
     <button
       type="button"
       onClick={onOpen}
-      className="group flex flex-col items-stretch text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ps-primary,#b65d3c)] rounded-xl"
+      className="group flex flex-col items-stretch text-left rounded-[var(--radius-xl)] active:translate-y-px motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60"
       aria-label={`Otwórz profil kota ${cat.name}`}
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-stone-100 shadow-sm ring-1 ring-stone-200 transition group-hover:shadow-md group-hover:-translate-y-0.5">
+      <div className="relative aspect-square overflow-hidden rounded-[var(--radius-xl)] bg-[var(--interactive)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)] transition-shadow transition-transform motion-reduce:transition-none motion-reduce:transform-none group-hover:shadow-[var(--shadow-md)] group-hover:-translate-y-0.5">
         {photo ? (
           <Image
             src={assetUrl(photo.id)}
-            alt={cat.name}
+            alt={`Zdjęcie kota ${cat.name}`}
             fill
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
             sizes="(min-width:1280px) 20vw, (min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
           />
         ) : (
-          <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
+          <CatPlaceholder className="w-full h-full text-[var(--text-muted)]" label={cat.name} />
         )}
       </div>
 
       <div className="mt-3 text-center">
-        <p className="font-display text-2xl leading-tight text-gray-900">{cat.name}</p>
-        {caption && <p className="text-xs text-gray-500 mt-0.5">{caption}</p>}
+        <p className="font-display text-2xl leading-[1.1] text-[var(--text-primary)]">{cat.name}</p>
+        {caption && <p className="text-xs text-[var(--text-muted)] mt-0.5 tabular-nums">{caption}</p>}
       </div>
     </button>
   );

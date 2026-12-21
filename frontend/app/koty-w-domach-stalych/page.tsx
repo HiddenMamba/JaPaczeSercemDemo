@@ -26,14 +26,17 @@ export default async function ForeverHomePage() {
     <section className="section">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-sm font-medium uppercase tracking-wider text-gray-500">Galeria</p>
+          <p className="eyebrow">Galeria</p>
           <h1 className="mt-1">Koty w domach stałych</h1>
-          <p className="mt-3 max-w-2xl text-gray-600 leading-relaxed">
+          <p className="mt-3 max-w-prose text-[var(--text-primary)] leading-relaxed">
             Nasi podopieczni, którzy znaleźli już swoje miejsce na zawsze. Kliknij w zdjęcie,
             aby poznać ich historię.
           </p>
         </div>
-        <Link href="/koty" className="btn-secondary">
+        <Link
+          href="/koty"
+          className="btn-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+        >
           Wróć do adopcji
         </Link>
       </div>
@@ -46,15 +49,15 @@ export default async function ForeverHomePage() {
       />
 
       {foreverHomePhotos.length > 0 && (
-        <div className="mt-20">
-          <div className="mb-6 border-b border-black/10 pb-4">
-            <h2>Zdjęcia z nowych domów</h2>
-            <p className="mt-2 text-sm text-gray-500">
+        <section className="mt-20" aria-labelledby="forever-home-photos">
+          <div className="mb-6 border-b border-[var(--border-subtle)] pb-4">
+            <h2 id="forever-home-photos">Zdjęcia z nowych domów</h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)] max-w-prose">
               Zdjęcia nadesłane przez rodziny adopcyjne.
             </p>
           </div>
           <ForeverHomeStrip photos={foreverHomePhotos} />
-        </div>
+        </section>
       )}
     </section>
   );

@@ -96,7 +96,10 @@ export function ForeverHomeStrip({ photos }: Props) {
 
   if (photos.length === 0) {
     return (
-      <div className="rounded-[2rem] border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center text-gray-500">
+      <div
+        role="status"
+        className="rounded-[var(--radius-xl)] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-1)] px-6 py-12 text-center text-[var(--text-muted)] max-w-prose mx-auto"
+      >
         Brak opublikowanych zdjęć z domów stałych.
       </div>
     );
@@ -113,17 +116,22 @@ export function ForeverHomeStrip({ photos }: Props) {
         onFocus={() => setIsPaused(true)}
         onBlur={() => setIsPaused(false)}
       >
-        {/* Left arrow — absolutely-positioned overlay. */}
+        {/* Left arrow — absolutely-positioned overlay. Swiss-editorial
+            circular control: hairline border on surface-1 anchors
+            elevation; transition-opacity/transform split out so motion
+            preferences are respected. */}
         <button
           type="button"
           aria-label="Przewiń zdjęcia w lewo"
           onClick={() => scrollByAmount(-1)}
           className="absolute left-2 top-1/2 -translate-y-1/2 z-10
-                     flex h-11 w-11 items-center justify-center rounded-full
-                     bg-white/90 text-gray-800 shadow-md backdrop-blur
+                     flex h-11 w-11 items-center justify-center rounded-[var(--radius-full)]
+                     bg-[var(--surface-1)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)]
                      opacity-0 group-hover:opacity-100 focus:opacity-100
-                     transition hover:bg-white hover:scale-105
-                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary,#b65d3c)]"
+                     transition-opacity transition-transform motion-reduce:transition-none motion-reduce:transform-none
+                     hover:scale-105 active:translate-y-px
+                     disabled:cursor-not-allowed disabled:opacity-60
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
         >
           <span aria-hidden="true" className="text-xl leading-none">←</span>
         </button>
@@ -134,25 +142,27 @@ export function ForeverHomeStrip({ photos }: Props) {
           aria-label="Przewiń zdjęcia w prawo"
           onClick={() => scrollByAmount(1)}
           className="absolute right-2 top-1/2 -translate-y-1/2 z-10
-                     flex h-11 w-11 items-center justify-center rounded-full
-                     bg-white/90 text-gray-800 shadow-md backdrop-blur
+                     flex h-11 w-11 items-center justify-center rounded-[var(--radius-full)]
+                     bg-[var(--surface-1)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)]
                      opacity-0 group-hover:opacity-100 focus:opacity-100
-                     transition hover:bg-white hover:scale-105
-                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary,#b65d3c)]"
+                     transition-opacity transition-transform motion-reduce:transition-none motion-reduce:transform-none
+                     hover:scale-105 active:translate-y-px
+                     disabled:cursor-not-allowed disabled:opacity-60
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
         >
           <span aria-hidden="true" className="text-xl leading-none">→</span>
         </button>
 
-        {/* Edge fades — pure CSS, zero JS cost. Hide the scrollbar. */}
+        {/* Edge fades — pure CSS, zero JS cost. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-12 z-10
-                     bg-gradient-to-r from-[color:var(--ps-bg,#fbf6ee)] to-transparent"
+                     bg-gradient-to-r from-[var(--surface-0)] to-transparent"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-12 z-10
-                     bg-gradient-to-l from-[color:var(--ps-bg,#fbf6ee)] to-transparent"
+                     bg-gradient-to-l from-[var(--surface-0)] to-transparent"
         />
 
         {/* The actual scroller. CSS scroll-snap keeps tiles aligned with
@@ -160,8 +170,7 @@ export function ForeverHomeStrip({ photos }: Props) {
             photos. next/image handles lazy-loading. */}
         <div
           ref={scrollerRef}
-          className="overflow-x-auto scrollbar-hide
-                     snap-x snap-mandatory scroll-smooth"
+          className="overflow-x-auto scrollbar-hide snap-x snap-mandatory scroll-smooth"
           style={{
             // Hide scrollbars across browsers without a plugin.
             scrollbarWidth: "none",
@@ -173,27 +182,27 @@ export function ForeverHomeStrip({ photos }: Props) {
               const publishedAt = formatPublishedAt(item.published_at);
               return (
                 <div key={`${item.id}-${index}`} className="w-72 shrink-0 snap-start">
-                  <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-gray-100 shadow-sm ring-1 ring-black/5">
+                  <div className="aspect-[4/3] relative overflow-hidden rounded-[var(--radius-xl)] bg-[var(--interactive)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)]">
                     <LightboxTrigger onOpen={() => setLightboxIndex(index)} className="absolute inset-0">
                       <Image
                         src={assetUrl(item.photo.id)}
                         alt={item.caption ?? (item.cat ? `${item.cat.name} w domu stałym` : "Kot w domu stałym")}
                         fill
-                        className="object-cover transition duration-500 hover:scale-105"
+                        className="object-cover transition-transform duration-500 hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
                         sizes="288px"
                       />
                     </LightboxTrigger>
 
                     {publishedAt && (
-                      <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-gray-700 shadow-sm pointer-events-none">
+                      <div className="absolute top-3 left-3 rounded-[var(--radius-full)] bg-[var(--surface-1)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)] pointer-events-none tabular-nums">
                         {publishedAt}
                       </div>
                     )}
 
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white pointer-events-none">
-                      <p className="text-lg font-semibold leading-tight">{item.cat?.name ?? "Kot w domu stałym"}</p>
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white pointer-events-none">
+                      <p className="text-lg font-semibold leading-snug">{item.cat?.name ?? "Kot w domu stałym"}</p>
                       {item.caption && (
-                        <p className="mt-1 text-sm text-white/80 line-clamp-2">{item.caption}</p>
+                        <p className="mt-1 text-sm text-white/85 line-clamp-2">{item.caption}</p>
                       )}
                     </div>
                   </div>

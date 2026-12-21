@@ -13,8 +13,10 @@ export default async function PartnerzyPage() {
 
   return (
     <div className="section max-w-4xl mx-auto">
-      <h1 className="text-4xl mb-3">Partnerzy</h1>
-      <p className="text-gray-500 mb-10">Organizacje i firmy, które wspierają naszą misję.</p>
+      <h1 className="mb-3">Partnerzy</h1>
+      <p className="text-[var(--text-muted)] mb-10 max-w-prose">
+        Organizacje i firmy, które wspierają naszą misję.
+      </p>
 
       {page?.content && (
         <div
@@ -24,18 +26,21 @@ export default async function PartnerzyPage() {
       )}
 
       {partners.length === 0 ? (
-        <div className="rounded-2xl p-10 text-center text-gray-500" style={{ backgroundColor: "var(--ps-primary-soft)" }}>
+        <div
+          role="status"
+          className="rounded-[var(--radius-xl)] border border-[var(--border-subtle)] bg-[var(--surface-1)] p-10 text-center text-[var(--text-muted)] max-w-prose mx-auto"
+        >
           <p>Informacje o partnerach zostaną wkrótce dodane.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {partners.map((partner) => (
-            <div key={partner.id} className="card p-6 flex flex-col items-center text-center">
+            <article key={partner.id} className="card p-6 flex flex-col items-center text-center">
               {partner.logo && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={`${DIRECTUS_URL}/assets/${partner.logo.id}`}
-                  alt={partner.name}
+                  alt={`Logo ${partner.name}`}
                   className="h-16 w-auto object-contain mb-4"
                 />
               )}
@@ -43,7 +48,7 @@ export default async function PartnerzyPage() {
               <h3 className="text-lg mb-2">{partner.name}</h3>
 
               {partner.description && (
-                <p className="text-gray-500 text-sm mb-4 flex-1">{partner.description}</p>
+                <p className="text-[var(--text-muted)] text-sm mb-4 flex-1 max-w-prose">{partner.description}</p>
               )}
 
               {partner.url && (
@@ -51,12 +56,12 @@ export default async function PartnerzyPage() {
                   href={partner.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary text-sm py-2 px-4 mt-auto"
+                  className="btn-secondary text-sm py-2 px-4 mt-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Odwiedź stronę →
                 </a>
               )}
-            </div>
+            </article>
           ))}
         </div>
       )}

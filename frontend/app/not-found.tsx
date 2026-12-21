@@ -8,10 +8,10 @@ export default async function NotFound() {
   return (
     <div className="section text-center">
       {notFoundImage && (
-        <div className="mx-auto mb-8 relative h-40 w-40 overflow-hidden rounded-full bg-stone-100">
+        <div className="mx-auto mb-8 relative h-40 w-40 overflow-hidden rounded-[var(--radius-full)] bg-[var(--interactive)]">
           <Image
             src={assetUrl(notFoundImage.id)}
-            alt="Obrazek strony 404"
+            alt=""
             fill
             className="object-cover"
             sizes="160px"
@@ -19,13 +19,21 @@ export default async function NotFound() {
           />
         </div>
       )}
-      <p className="text-sm uppercase tracking-[0.2em] text-gray-500 mb-3">404</p>
-      <h1 className="text-4xl mb-3">Strona nie istnieje</h1>
-      <p className="text-gray-500 mb-8 max-w-md mx-auto">
+      {/* Status folio: swiss editorial uses tabular figures for folios so
+          the "404" numerals align perceptually with other numeric indexes
+          site-wide. Tracking tightened from 0.2em to 0.08em. */}
+      <p className="eyebrow mb-3 tabular-nums">404</p>
+      <h1 className="mb-3">Strona nie istnieje</h1>
+      <p className="text-[var(--text-muted)] mb-8 max-w-prose mx-auto">
         Strona, której szukasz, nie istnieje lub została przeniesiona.
       </p>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a href="/" className="btn-primary inline-flex">Wróć na stronę główną</a>
+      <a
+        href="/"
+        className="btn-primary inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        Wróć na stronę główną
+      </a>
     </div>
   );
 }

@@ -40,10 +40,10 @@ export default async function ArticlePage({ params }: Props) {
       </Link>
 
       {article.cover_image && (
-        <div className="aspect-video relative bg-gray-100 rounded-2xl overflow-hidden mb-8">
+        <div className="aspect-video relative bg-[var(--interactive)] rounded-[var(--radius-xl)] overflow-hidden mb-8 border border-[var(--border-subtle)]">
           <Image
             src={assetUrl(article.cover_image.id)}
-            alt={article.title}
+            alt=""
             fill
             className="object-cover"
             priority
@@ -51,8 +51,11 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       )}
 
-      <p className="text-sm text-gray-400 mb-3">Opublikowano {publishedDate}</p>
-      <h1 className="text-3xl mb-6">{article.title}</h1>
+      <p className="eyebrow mb-3 tabular-nums">
+        Opublikowano{" "}
+        <time dateTime={new Date(article.published_at).toISOString()}>{publishedDate}</time>
+      </p>
+      <h1 className="mb-6">{article.title}</h1>
 
       <div
         className="prose-content"

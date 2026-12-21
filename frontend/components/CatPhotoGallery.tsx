@@ -19,12 +19,12 @@ export function CatPhotoGallery({ photos, name }: Props) {
   return (
     <>
       <div>
-        <div className="aspect-[4/3] relative bg-gray-100 rounded-2xl overflow-hidden mb-3">
+        <div className="aspect-[4/3] relative bg-[var(--interactive)] rounded-[var(--radius-xl)] overflow-hidden mb-3 border border-[var(--border-subtle)]">
           {mainPhoto ? (
             <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
               <Image
                 src={assetUrl(mainPhoto.id)}
-                alt={name}
+                alt={`Zdjęcie kota ${name}`}
                 fill
                 className="object-cover"
                 priority
@@ -32,17 +32,22 @@ export function CatPhotoGallery({ photos, name }: Props) {
               />
             </LightboxTrigger>
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-8xl">🐱</div>
+            <div
+              aria-hidden="true"
+              className="w-full h-full flex items-center justify-center text-8xl text-[var(--text-muted)]"
+            >
+              🐱
+            </div>
           )}
         </div>
         {thumbs.length > 0 && (
           <div className="grid grid-cols-4 gap-2">
             {thumbs.map((photo, i) => (
-              <div key={photo.id} className="aspect-square relative rounded-lg overflow-hidden bg-gray-100">
+              <div key={photo.id} className="aspect-square relative rounded-[var(--radius-md)] overflow-hidden bg-[var(--interactive)] border border-[var(--border-subtle)]">
                 <LightboxTrigger onOpen={() => setLightboxIndex(i + 1)} className="absolute inset-0">
                   <Image
                     src={assetUrl(photo.id)}
-                    alt={name}
+                    alt={`Zdjęcie ${i + 2} kota ${name}`}
                     fill
                     className="object-cover"
                     sizes="120px"

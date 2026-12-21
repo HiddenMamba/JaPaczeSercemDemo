@@ -18,51 +18,52 @@ export default async function KontaktPage() {
 
       {page?.content && (
         <div
-          className="prose-content mt-3 mb-10 text-gray-600 leading-relaxed"
+          className="prose-content mt-3 mb-10 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: page.content }}
         />
       )}
 
       {/* Social links */}
       {socialLinks.length > 0 && (
-        <div className="mb-12">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Znajdź nas w sieci</h2>
-          <ul className="divide-y divide-black/10 border-y border-black/10">
+        <section className="mb-12" aria-labelledby="social-heading">
+          <h2 id="social-heading" className="eyebrow mb-4">Znajdź nas w sieci</h2>
+          <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
             {socialLinks.map((link) => (
               <li key={link.id}>
                 <a
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 py-4 group"
+                  className="flex items-center gap-4 py-4 group transition-colors motion-reduce:transition-none active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 hover:text-[var(--accent)]"
+                  aria-label={`${platformLabel(link.platform)} — otwiera w nowej karcie`}
                 >
                   <SocialIcon
                     platform={link.platform}
                     size={22}
-                    className="text-gray-500 group-hover:text-[color:var(--ps-primary)] transition shrink-0"
+                    className="text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors motion-reduce:transition-none shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-gray-900 group-hover:text-[color:var(--ps-primary)] transition">
+                    <p className="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors motion-reduce:transition-none">
                       {platformLabel(link.platform)}
                     </p>
-                    <p className="text-xs text-gray-500 truncate">
+                    <p className="text-xs text-[var(--text-muted)] truncate">
                       {link.url.replace(/^https?:\/\//, "")}
                     </p>
                   </div>
-                  <span className="text-sm text-gray-400 group-hover:text-[color:var(--ps-primary)] transition">→</span>
+                  <span aria-hidden="true" className="text-sm text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors motion-reduce:transition-none">→</span>
                 </a>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
 
       {/* Contact form */}
       {siteSettings.contact_form_enabled && (
-        <div>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Napisz do nas</h2>
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className="eyebrow mb-4">Napisz do nas</h2>
           <ContactForm />
-        </div>
+        </section>
       )}
     </div>
   );

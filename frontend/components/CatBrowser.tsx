@@ -93,17 +93,24 @@ export function CatBrowser({ cats, traits }: Props) {
     <div>
       {/* Filters — `surface` matches `.card` so the panel reads as one coherent
           neutral with the cat grid below it instead of fighting it. */}
-      <div className="surface p-4 mb-8 space-y-4">
+      <div className="surface p-4 mb-8 space-y-4" role="region" aria-label="Filtry katalogu kotów">
         <div className="flex gap-3 flex-wrap">
-          <input
+          <label className="sr-only" htmlFor="cat-browser-search">Szukaj po imieniu</label>
+          <input aria-label="Szukaj po imieniu"
+            id="cat-browser-search"
             type="search"
             placeholder="Szukaj po imieniu…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="input flex-1 min-w-[160px]"
+            className="input flex-1 min-w-[160px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
           />
           <SortSelect value={sort} onChange={setSort} />
-          <button type="button" onClick={randomCat} className="btn-secondary py-2 px-4 text-sm shrink-0">
+          <button
+            type="button"
+            onClick={randomCat}
+            className="btn-secondary py-2 px-4 text-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            aria-label="Wylosuj kota z aktualnie wyfiltrowanej listy"
+          >
             Losowy kot
           </button>
         </div>
@@ -157,7 +164,7 @@ export function CatBrowser({ cats, traits }: Props) {
 
         {traits.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 mb-2">Cechy szczególne</p>
+            <p className="eyebrow mb-2">Cechy szczególne</p>
             <div className="flex flex-wrap gap-1.5">
               {traits.map((trait) => (
                 <Chip key={trait.id} active={selectedTraits.has(trait.id)} onClick={() => toggleTrait(trait.id)}>
@@ -180,7 +187,7 @@ export function CatBrowser({ cats, traits }: Props) {
               setStatuses(new Set());
               setSelectedTraits(new Set());
             }}
-            className="text-xs text-gray-400 hover:text-gray-600 underline"
+            className="link-accent text-xs"
           >
             Wyczyść filtry
           </button>
@@ -195,18 +202,19 @@ export function CatBrowser({ cats, traits }: Props) {
         />
       )}
 
-      <p className="text-sm text-gray-500 mb-4">
-        Znaleziono: <strong>{filtered.length}</strong> {filtered.length === 1 ? "kot" : "kotów"}
+      <p className="text-sm text-[var(--text-muted)] mb-4" aria-live="polite">
+        Znaleziono: <strong className="tabular-nums">{filtered.length}</strong> {filtered.length === 1 ? "kot" : "kotów"}
       </p>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-16">
-          <div className="text-6xl mb-4">😿</div>
-          <p className="text-gray-500 mb-3">Nie znaleziono kotów z wybranymi filtrami.</p>
+        <div className="text-center py-16" role="status">
+          <p className="text-[var(--text-muted)] mb-3 max-w-prose mx-auto">
+            Nie znaleziono kotów z wybranymi filtrami. Spróbuj poluzować filtry albo wyczyścić je wszystkie.
+          </p>
           <button
             type="button"
             onClick={() => { setSearch(""); setCategories(new Set()); setGenders(new Set()); setStatuses(new Set()); setSelectedTraits(new Set()); }}
-            className="btn-secondary text-sm"
+            className="btn-secondary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
             Wyczyść filtry
           </button>
@@ -231,15 +239,14 @@ export function CatBrowser({ cats, traits }: Props) {
  */
 function SortSelect({ value, onChange }: { value: CatSort; onChange: (v: CatSort) => void }) {
   const chevron =
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232b241f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")";
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231c1b18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")";
   return (
-    <label className="relative inline-flex items-center gap-2 text-xs uppercase tracking-wider text-gray-500 shrink-0">
+    <label className="relative inline-flex items-center gap-2 eyebrow shrink-0">
       <span className="hidden sm:inline">Sortuj</span>
-      <select
+      <select aria-label="Sortowanie listy kotów"
         value={value}
         onChange={(e) => onChange(e.target.value as CatSort)}
-        aria-label="Sortowanie"
-        className="appearance-none rounded-full border border-black/15 bg-transparent py-2 pl-4 pr-9 text-sm text-gray-900 font-medium transition hover:border-[color:var(--ps-primary)] focus:outline-none focus:border-[color:var(--ps-primary)] focus:ring-2 focus:ring-[color:var(--ps-primary)]/25 cursor-pointer"
+        className="appearance-none rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-1)] py-2 pl-4 pr-9 text-sm text-[var(--text-primary)] font-medium transition-colors motion-reduce:transition-none hover:border-[var(--accent)] focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         style={{
           backgroundImage: chevron,
           backgroundRepeat: "no-repeat",
@@ -257,8 +264,8 @@ function SortSelect({ value, onChange }: { value: CatSort; onChange: (v: CatSort
 
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-xs font-semibold text-gray-500 shrink-0">{label}:</span>
+    <div className="flex items-center gap-2 flex-wrap" role="group" aria-label={label}>
+      <span className="eyebrow shrink-0">{label}:</span>
       {children}
     </div>
   );
@@ -269,10 +276,12 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
     <button
       type="button"
       onClick={onClick}
-      className={`badge cursor-pointer transition border ${
-        active ? "text-white border-transparent" : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"
+      aria-pressed={active}
+      className={`badge cursor-pointer transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 border ${
+        active
+          ? "text-[var(--accent-foreground)] border-transparent bg-[var(--accent)]"
+          : "bg-[var(--surface-1)] text-[var(--text-primary)] border-[var(--border-subtle)] hover:border-[var(--text-muted)]"
       }`}
-      style={active ? { backgroundColor: "var(--ps-primary)", borderColor: "var(--ps-primary)" } : undefined}
     >
       {children}
     </button>

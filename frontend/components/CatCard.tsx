@@ -27,20 +27,29 @@ function CatCardImpl({ cat }: Props) {
 
   return (
     <>
-      <div className="card group cursor-pointer" onClick={() => setSlideoutOpen(true)}>
-        <div className="aspect-[4/3] relative bg-stone-100 overflow-hidden">
+      {/*
+        Semantic container. Prior version was `<div onClick>` with nested
+        interactive children (image button + two actions), which violates
+        both the button-in-button HTML rule and SLOP-UX-001. The card is
+        now a non-interactive <article> with two discoverable actions —
+        "Podgląd" opens the slideout, "Pełny profil" navigates. The whole
+        card is no longer a click target, which also lets users select
+        text on the tile.
+      */}
+      <article className="card group" aria-label={`Karta kota ${cat.name}`}>
+        <div className="aspect-[4/3] relative bg-[var(--interactive)] overflow-hidden">
           {mainPhoto ? (
             <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
               <Image
                 src={assetUrl(mainPhoto.id)}
-                alt={cat.name}
+                alt={`Zdjęcie kota ${cat.name}`}
                 fill
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
             </LightboxTrigger>
           ) : (
-            <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
+            <CatPlaceholder className="w-full h-full text-[var(--text-muted)]" label={cat.name} />
           )}
           <div className="absolute top-3 left-3 pointer-events-none">
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
@@ -49,13 +58,13 @@ function CatCardImpl({ cat }: Props) {
 
         <div className="p-5">
           <div className="flex items-baseline justify-between gap-3 mb-3">
-            <h3 className="leading-tight text-gray-900">{cat.name}</h3>
-            <span className="text-xs uppercase tracking-wider text-gray-500 shrink-0">
+            <h3 className="leading-tight text-[var(--text-primary)]">{cat.name}</h3>
+            <span className="eyebrow shrink-0">
               {CATEGORY_LABELS[cat.category]}
             </span>
           </div>
 
-          <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">
+          <p className="eyebrow mb-3 tabular-nums">
             {GENDER_LABELS[cat.gender]}
             {ageLabel && <span> · {ageLabel}</span>}
           </p>
@@ -65,37 +74,38 @@ function CatCardImpl({ cat }: Props) {
               {cat.traits.slice(0, 3).map((trait) => (
                 <span
                   key={trait.id}
-                  className="badge text-xs"
-                  style={{ backgroundColor: "var(--ps-primary-muted)", color: "var(--ps-primary-text)" }}
+                  className="badge text-xs bg-[var(--interactive)] text-[var(--text-primary)]"
                 >
                   {trait.icon} {trait.label}
                 </span>
               ))}
               {cat.traits.length > 3 && (
-                <span className="badge bg-stone-100 text-stone-600 text-xs">+{cat.traits.length - 3}</span>
+                <span className="badge text-xs bg-[var(--interactive)] text-[var(--text-muted)]">+{cat.traits.length - 3}</span>
               )}
             </div>
           )}
 
-          <p className="text-sm text-gray-600 line-clamp-2">{cat.description}</p>
+          <p className="text-sm text-[var(--text-muted)] line-clamp-2">{cat.description}</p>
 
           <div className="mt-5 flex gap-3">
             <button
-              className="flex-1 btn-secondary py-2 text-xs justify-center"
-              onClick={(e) => { e.stopPropagation(); setSlideoutOpen(true); }}
+              type="button"
+              className="flex-1 btn-secondary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              onClick={() => setSlideoutOpen(true)}
+              aria-label={`Podgląd kota ${cat.name}`}
             >
               Podgląd
             </button>
             <Link
               href={`/koty/${cat.slug}`}
-              className="flex-1 btn-primary py-2 text-xs justify-center"
-              onClick={(e) => e.stopPropagation()}
+              className="flex-1 btn-primary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              aria-label={`Pełny profil kota ${cat.name}`}
             >
               Pełny profil
             </Link>
           </div>
         </div>
-      </div>
+      </article>
 
       <CatSlideout cat={cat} open={slideoutOpen} onClose={() => setSlideoutOpen(false)} />
 

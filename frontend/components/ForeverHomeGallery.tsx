@@ -36,7 +36,10 @@ export function ForeverHomeGallery({ photos }: Props) {
 
   if (photos.length === 0) {
     return (
-      <div className="rounded-[2rem] border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center text-gray-500">
+      <div
+        role="status"
+        className="rounded-[var(--radius-xl)] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-1)] px-6 py-12 text-center text-[var(--text-muted)] max-w-prose mx-auto"
+      >
         Brak opublikowanych zdjęć z domów stałych.
       </div>
     );
@@ -50,27 +53,27 @@ export function ForeverHomeGallery({ photos }: Props) {
 
           return (
             <div key={item.id} className="w-full">
-              <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-gray-100">
+              <div className="aspect-[4/3] relative overflow-hidden rounded-[var(--radius-xl)] bg-[var(--interactive)] border border-[var(--border-subtle)]">
                 <LightboxTrigger onOpen={() => setLightboxIndex(index)} className="absolute inset-0">
                   <Image
                     src={assetUrl(item.photo.id)}
                     alt={item.caption ?? (item.cat ? `${item.cat.name} w domu stałym` : "Kot w domu stałym")}
                     fill
-                    className="object-cover transition duration-300 hover:scale-105"
+                    className="object-cover transition-transform duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
                     sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                 </LightboxTrigger>
 
                 {publishedAt && (
-                  <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-gray-700 shadow-sm pointer-events-none">
+                  <div className="absolute top-3 left-3 rounded-[var(--radius-full)] bg-[var(--surface-1)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)] pointer-events-none tabular-nums">
                     {publishedAt}
                   </div>
                 )}
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white pointer-events-none">
-                  <p className="text-lg font-semibold leading-tight">{item.cat?.name ?? "Kot w domu stałym"}</p>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 text-white pointer-events-none">
+                  <p className="text-lg font-semibold leading-snug">{item.cat?.name ?? "Kot w domu stałym"}</p>
                   {item.caption && (
-                    <p className="mt-1 text-sm text-white/80 line-clamp-2">{item.caption}</p>
+                    <p className="mt-1 text-sm text-white/85 line-clamp-2">{item.caption}</p>
                   )}
                 </div>
               </div>

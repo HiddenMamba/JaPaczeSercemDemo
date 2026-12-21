@@ -41,11 +41,11 @@ export function DocumentList({ documents }: Props) {
   return (
     <div className="space-y-8">
       {Object.entries(grouped).map(([cat, items]) => (
-        <div key={cat}>
-          <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
+        <section key={cat} aria-labelledby={`doc-cat-${cat}`}>
+          <h3 id={`doc-cat-${cat}`} className="eyebrow mb-3 font-sans font-semibold" style={{ letterSpacing: "0.08em" }}>
             {t(`category_${cat}` as "category_financial" | "category_adoption" | "category_other")}
           </h3>
-          <div className="divide-y divide-gray-100 rounded-xl border border-gray-200 overflow-hidden">
+          <div className="divide-y divide-[var(--border-subtle)] rounded-[var(--radius-xl)] border border-[var(--border-subtle)] overflow-hidden bg-[var(--surface-1)]">
             {items.map((doc) => (
               <a
                 key={doc.id}
@@ -53,24 +53,25 @@ export function DocumentList({ documents }: Props) {
                 download={doc.file.filename_download}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 px-4 py-3 bg-white transition group doc-list-row"
+                className="flex items-center gap-4 px-4 py-3 bg-[var(--surface-1)] transition-colors motion-reduce:transition-none group doc-list-row active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+                aria-label={`Pobierz dokument ${doc.name} (${formatSize(doc.file.filesize)})`}
               >
-                <span className="text-2xl shrink-0">
+                <span className="text-2xl shrink-0" aria-hidden="true">
                   {FILE_ICON[doc.file.type] ?? FILE_ICON.default}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-gray-900 truncate">
+                  <p className="font-medium text-[var(--text-primary)] truncate">
                     {doc.name}
                   </p>
-                  <p className="text-xs text-gray-400">{formatSize(doc.file.filesize)}</p>
+                  <p className="text-xs text-[var(--text-muted)] tabular-nums">{formatSize(doc.file.filesize)}</p>
                 </div>
-                <span className="btn-secondary py-1.5 px-3 text-xs shrink-0">
+                <span className="btn-secondary py-1.5 px-3 text-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60">
                   {t("download")} ↓
                 </span>
               </a>
             ))}
           </div>
-        </div>
+        </section>
       ))}
     </div>
   );

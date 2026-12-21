@@ -198,33 +198,41 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
     const mailSubject = catName ? `Adopcja - ${catName}` : "Formularz adopcyjny";
     return (
       <div>
-        <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
-          <p className="text-green-800 font-semibold mb-1">✅ Gotowe!</p>
-          <p className="text-green-700 text-sm">
+        <div
+          role="status"
+          className="mb-6 p-4 bg-[color-mix(in_srgb,var(--success)_12%,var(--surface-1))] border border-[var(--success)] rounded-[var(--radius-xl)]"
+        >
+          <div className="eyebrow mb-1" style={{ color: "var(--success)" }}>Gotowe</div>
+          <p className="text-[var(--text-primary)] text-sm max-w-prose">
             Skopiuj poniższą wiadomość i wyślij ją do nas przez e-mail lub media społecznościowe.
           </p>
         </div>
 
-        <div className="bg-gray-50 rounded-xl p-4 font-mono text-sm text-gray-800 whitespace-pre-wrap border border-gray-200 mb-4 max-h-80 overflow-y-auto">
+        <div className="bg-[var(--surface-1)] rounded-[var(--radius-xl)] p-4 font-mono text-sm text-[var(--text-primary)] whitespace-pre-wrap border border-[var(--border-subtle)] mb-4 max-h-80 overflow-y-auto">
           {result}
         </div>
 
         <div className="flex flex-wrap gap-3 mb-6">
-          <button onClick={copyToClipboard} className="btn-primary">
-            {copied ? "✅ Skopiowano!" : "📋 Kopiuj wiadomość"}
+          <button
+            type="button"
+            onClick={copyToClipboard}
+            aria-label={copied ? "Wiadomość skopiowana do schowka" : "Kopiuj wiadomość do schowka"}
+            className="btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {copied ? "Skopiowano" : "Kopiuj wiadomość"}
           </button>
           <a
             href={`mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(result)}`}
-            className="btn-secondary"
+            className="btn-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
-            ✉️ Otwórz w e-mailu
+            Otwórz w e-mailu
           </a>
         </div>
 
         {/* Social links */}
         {socialLinks.length > 0 && (
-          <div className="border rounded-xl p-5 mb-6" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)", borderColor: "var(--ps-primary-muted,#ffe8db)" }}>
-            <p className="font-semibold text-gray-800 mb-3">Wyślij wiadomość przez media społecznościowe:</p>
+          <div className="border border-[var(--border-subtle)] bg-[var(--surface-1)] rounded-[var(--radius-xl)] p-5 mb-6">
+            <p className="font-semibold text-[var(--text-primary)] mb-3">Wyślij wiadomość przez media społecznościowe:</p>
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((link) => (
                 <a
@@ -232,22 +240,23 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary py-2 px-4 text-sm flex items-center gap-2"
+                  className="btn-secondary py-2 px-4 text-sm flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <span>{link.icon || SOCIAL_ICONS[link.platform.toLowerCase()] || SOCIAL_ICONS.default}</span>
+                  <span aria-hidden="true">{link.icon || SOCIAL_ICONS[link.platform.toLowerCase()] || SOCIAL_ICONS.default}</span>
                   <span className="capitalize">{link.platform}</span>
                 </a>
               ))}
             </div>
-            <p className="text-xs text-gray-400 mt-3">
+            <p className="text-xs text-[var(--text-muted)] mt-3">
               Skopiuj wiadomość i wklej ją w wiadomości prywatnej.
             </p>
           </div>
         )}
 
         <button
+          type="button"
           onClick={() => { setResult(null); setAnswers({}); }}
-          className="text-sm text-gray-500 hover:text-gray-700 underline"
+          className="link-accent text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60"
         >
           ← Wróć do formularza
         </button>
@@ -259,88 +268,131 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       {catName && (
-        <div className="border rounded-xl px-4 py-3 text-sm font-medium" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)", borderColor: "var(--ps-primary-muted,#ffe8db)", color: "var(--ps-primary-text,#9a3210)" }}>
-          🐱 Formularz dla: <strong>{catName}</strong>
+        <div
+          className="border border-[var(--border-subtle)] bg-[var(--surface-1)] text-[var(--text-primary)] rounded-[var(--radius-xl)] px-4 py-3 text-sm font-medium"
+          role="note"
+        >
+          Formularz dla: <strong>{catName}</strong>
         </div>
       )}
 
-      {activeQuestions.map((q) => (
-        <div key={q.id}>
-          <label className="block text-sm font-semibold text-gray-800 mb-2">
-            {q.question}
-            {q.required && <span className="ml-1" style={{ color: "var(--ps-primary)" }}>*</span>}
-          </label>
+      {activeQuestions.map((q) => {
+        const fieldId = `adoption-${q.id}`;
+        const errorId = `${fieldId}-error`;
+        const hasError = Boolean(errors[q.id]);
+        return (
+          <div key={q.id}>
+            <label
+              htmlFor={q.field_type === "radio" || q.field_type === "multiselect" ? undefined : fieldId}
+              id={q.field_type === "radio" || q.field_type === "multiselect" ? `${fieldId}-group-label` : undefined}
+              className="block text-sm font-semibold text-[var(--text-primary)] mb-2"
+            >
+              {q.question}
+              {q.required && (
+                <>
+                  <span aria-hidden="true" className="ml-1 text-[var(--accent)]">*</span>
+                  <span className="sr-only">(pole wymagane)</span>
+                </>
+              )}
+            </label>
 
-          {q.field_type === "text" && (
-            <input
-              type="text"
-              placeholder={q.placeholder ?? ""}
-              value={(answers[q.id] as string) ?? ""}
-              onChange={(e) => setAnswer(q.id, e.target.value)}
-              className="input"
-            />
-          )}
+            {q.field_type === "text" && (
+              <input aria-label={q.label}
+                id={fieldId}
+                type="text"
+                placeholder={q.placeholder ?? ""}
+                value={(answers[q.id] as string) ?? ""}
+                onChange={(e) => setAnswer(q.id, e.target.value)}
+                aria-invalid={hasError}
+                aria-describedby={hasError ? errorId : undefined}
+                className="input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            )}
 
-          {q.field_type === "textarea" && (
-            <textarea
-              rows={4}
-              placeholder={q.placeholder ?? ""}
-              value={(answers[q.id] as string) ?? ""}
-              onChange={(e) => setAnswer(q.id, e.target.value)}
-              className="input resize-none"
-            />
-          )}
+            {q.field_type === "textarea" && (
+              <textarea aria-label={q.label}
+                id={fieldId}
+                rows={4}
+                placeholder={q.placeholder ?? ""}
+                value={(answers[q.id] as string) ?? ""}
+                onChange={(e) => setAnswer(q.id, e.target.value)}
+                aria-invalid={hasError}
+                aria-describedby={hasError ? errorId : undefined}
+                className="input resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            )}
 
-          {q.field_type === "radio" && q.options.length > 0 && (
-            <div className="flex flex-col gap-2">
-              {q.options.map((opt) => (
-                <label key={opt.value} className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="radio"
-                    name={q.id}
-                    value={opt.value}
-                    checked={answers[q.id] === opt.value}
-                    onChange={() => setAnswer(q.id, opt.value)}
-                    className="w-4 h-4 shrink-0" style={{ accentColor: "var(--ps-primary)" } as React.CSSProperties}
-                  />
-                  <span className="text-sm text-gray-700 group-hover:text-gray-900">{opt.label}</span>
-                </label>
-              ))}
-            </div>
-          )}
+            {q.field_type === "radio" && q.options.length > 0 && (
+              <div
+                role="radiogroup"
+                aria-labelledby={`${fieldId}-group-label`}
+                aria-invalid={hasError}
+                aria-describedby={hasError ? errorId : undefined}
+                className="flex flex-col gap-2"
+              >
+                {q.options.map((opt) => (
+                  <label key={opt.value} className="flex items-center gap-3 cursor-pointer group">
+                    <input aria-label={opt.label}
+                      type="radio"
+                      name={q.id}
+                      value={opt.value}
+                      checked={answers[q.id] === opt.value}
+                      onChange={() => setAnswer(q.id, opt.value)}
+                      className="w-4 h-4 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+                      style={{ accentColor: "var(--accent)" } as React.CSSProperties}
+                    />
+                    <span className="text-sm text-[var(--text-primary)]">{opt.label}</span>
+                  </label>
+                ))}
+              </div>
+            )}
 
-          {q.field_type === "multiselect" && q.options.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {q.options.map((opt) => {
-                const selected = ((answers[q.id] as string[]) ?? []).includes(opt.value);
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => toggleMulti(q.id, opt.value)}
-                    className={`badge cursor-pointer border transition ${
-                      selected ? "text-white border-transparent" : "bg-white text-gray-600 border-gray-200"
-                    }`}
-                    style={selected ? { backgroundColor: "var(--ps-primary)", borderColor: "var(--ps-primary)" } : undefined}
-                  >
-                    {selected ? "✓ " : ""}{opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+            {q.field_type === "multiselect" && q.options.length > 0 && (
+              <div
+                role="group"
+                aria-labelledby={`${fieldId}-group-label`}
+                aria-invalid={hasError}
+                aria-describedby={hasError ? errorId : undefined}
+                className="flex flex-wrap gap-2"
+              >
+                {q.options.map((opt) => {
+                  const selected = ((answers[q.id] as string[]) ?? []).includes(opt.value);
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => toggleMulti(q.id, opt.value)}
+                      className={`badge cursor-pointer border transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${
+                        selected
+                          ? "border-transparent text-[var(--accent-foreground)] bg-[var(--accent)]"
+                          : "bg-[var(--surface-1)] text-[var(--text-primary)] border-[var(--border-subtle)]"
+                      }`}
+                    >
+                      {selected ? "✓ " : ""}{opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-          {errors[q.id] && (
-            <p className="text-red-500 text-xs mt-1">{errors[q.id]}</p>
-          )}
-        </div>
-      ))}
+            {hasError && (
+              <p id={errorId} role="alert" className="text-[var(--danger)] text-xs mt-1">
+                {errors[q.id]}
+              </p>
+            )}
+          </div>
+        );
+      })}
 
-      <div className="pt-4 border-t border-gray-100">
-        <button type="submit" className="btn-primary w-full justify-center py-4 text-base">
+      <div className="pt-4 border-t border-[var(--border-subtle)]">
+        <button
+          type="submit"
+          className="btn-primary w-full justify-center py-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+        >
           Wygeneruj wiadomość →
         </button>
-        <p className="text-xs text-gray-400 text-center mt-2">
+        <p className="text-xs text-[var(--text-muted)] text-center mt-2">
           Formularz wygeneruje gotową wiadomość do skopiowania i wysłania do nas.
         </p>
       </div>

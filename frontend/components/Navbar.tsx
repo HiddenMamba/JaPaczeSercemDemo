@@ -46,13 +46,20 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
             // Fixed-size wrapper keeps horizontal layout stable so the CTA
             // button next to the logo never wraps when no image is set.
             <CatPlaceholder
-              className="h-9 w-9 shrink-0 text-[color:var(--ps-primary,#b65d3c)]"
+              className="h-9 w-9 shrink-0 text-[var(--accent)]"
               label={siteName}
             />
           )}
+          {/*
+            Wordmark intentionally uses the legacy Amatic SC brand voice
+            (`.font-brand`) rather than the Swiss Editorial display face.
+            Headings elsewhere pivot to Source Serif 4; the foundation
+            name keeps its hand-lettered identity as the one bit of warm
+            character in the top chrome.
+          */}
           <span
-            className="font-display text-2xl md:text-3xl leading-none whitespace-nowrap"
-            style={{ color: "var(--ps-primary)" }}
+            className="font-brand text-3xl md:text-4xl leading-none whitespace-nowrap tracking-normal"
+            style={{ color: "var(--accent)" }}
           >
             {siteName}
           </span>
@@ -67,8 +74,11 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
               <li key={item.id}>
                 <Link
                   href={item.url}
-                  className={`px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${
-                    isActive ? "nav-active" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  aria-current={isActive ? "page" : undefined}
+                  className={`px-3 py-2 rounded-[var(--radius-md)] text-sm font-medium whitespace-nowrap transition-colors motion-reduce:transition-none ${
+                    isActive
+                      ? "nav-active"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                   }`}
                 >
                   {item.label}
@@ -82,16 +92,19 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
         <div className="flex items-center gap-3">
           <Link
             href="/koty"
-            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap"
+            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
             Adoptuj kota
           </Link>
           <button
-            className="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100"
+            type="button"
+            className="lg:hidden p-2 rounded-[var(--radius-md)] text-[var(--text-muted)] hover:bg-[var(--interactive)] transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Otwórz menu"
+            aria-label={mobileOpen ? "Zamknij menu" : "Otwórz menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               {mobileOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -104,26 +117,35 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 px-4 py-3" style={{ backgroundColor: "var(--ps-nav-bg, #ffffff)" }}>
+        <div
+          id="mobile-menu"
+          className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--surface-0)] px-4 py-3"
+        >
           <div className="space-y-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.id}
-                href={item.url}
-                className="block px-4 py-2 rounded-lg text-sm font-medium text-gray-700 transition hover:text-white"
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = "var(--ps-primary)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = ""; }}
-                onClick={() => setMobileOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = pathname === item.url;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.url}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`block px-4 py-2 rounded-[var(--radius-md)] text-sm font-medium transition-colors motion-reduce:transition-none ${
+                    isActive
+                      ? "text-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]"
+                      : "text-[var(--text-primary)] hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                  }`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
 
-          <div className="mt-4 border-t border-gray-100 pt-4">
+          <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
             <Link
               href="/koty"
-              className="btn-primary flex w-full justify-center py-3 text-sm"
+              className="btn-primary flex w-full justify-center py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setMobileOpen(false)}
             >
               Adoptuj kota

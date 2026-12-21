@@ -54,33 +54,41 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={onClose}
             />
+          {/*
+            Slideout panel: swiss-editorial elevation = hairline border on
+            the LHS anchoring the panel to the viewport edge + layered
+            shadow pair (sm ambient + md penumbra) rather than raw shadow-2xl.
+            Body colour tokens replace the previous hex inline styles.
+          */}
           <motion.div
-            className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Podgląd kota ${cat.name}`}
+            className="fixed right-0 top-0 h-full w-full max-w-md z-50 flex flex-col overflow-y-auto bg-[var(--surface-1)] border-l border-[var(--border-subtle)] shadow-[var(--shadow-md)]"
             initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
           >
-            <div
-              className="sticky top-0 border-b px-6 py-4 flex items-center justify-between z-10"
-              style={{
-                backgroundColor: "var(--ps-bg, #faf6f0)",
-                borderColor: "color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent)",
-              }}
-            >
+            <div className="sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-0)] px-6 py-4 flex items-center justify-between z-10">
               <h2 className="text-2xl">{cat.name}</h2>
-              <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 transition text-gray-500" aria-label="Zamknij">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 rounded-[var(--radius-full)] text-[var(--text-muted)] hover:bg-[var(--interactive)] hover:text-[var(--text-primary)] transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                aria-label="Zamknij podgląd"
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            <div className="aspect-[4/3] relative bg-stone-100 shrink-0">
+            <div className="aspect-[4/3] relative bg-[var(--interactive)] shrink-0">
               {mainPhoto ? (
                 <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
-                  <Image src={assetUrl(mainPhoto.id)} alt={cat.name} fill className="object-cover" sizes="448px" />
+                  <Image src={assetUrl(mainPhoto.id)} alt={`Zdjęcie kota ${cat.name}`} fill className="object-cover" sizes="448px" />
                 </LightboxTrigger>
               ) : (
-                <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
+                <CatPlaceholder className="w-full h-full text-[var(--text-muted)]" label={cat.name} />
               )}
               <div className="absolute top-3 left-3 pointer-events-none">
                 <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
@@ -88,7 +96,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
             </div>
 
             <div className="p-6 flex-1">
-              <p className="text-xs uppercase tracking-wider text-gray-500 mb-5">
+              <p className="eyebrow mb-5 tabular-nums">
                 {CATEGORY_LABELS[cat.category]} · {GENDER_LABELS[cat.gender]}
                 {cat.date_of_birth && (
                   <> · {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.</>
@@ -97,13 +105,12 @@ export function CatSlideout({ cat, open, onClose }: Props) {
 
               {cat.traits.length > 0 && (
                 <div className="mb-6">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Cechy szczególne</p>
+                  <p className="eyebrow mb-2">Cechy szczególne</p>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.traits.map((trait) => (
                       <span
                         key={trait.id}
-                        className="badge"
-                        style={{ backgroundColor: "var(--ps-primary-muted)", color: "var(--ps-primary-text)" }}
+                        className="badge bg-[var(--interactive)] text-[var(--text-primary)]"
                       >
                         {trait.icon} {trait.label}
                       </span>
@@ -112,13 +119,10 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 </div>
               )}
 
-              <p className="text-gray-700 leading-relaxed mb-4">{cat.description}</p>
+              <p className="text-[var(--text-primary)] leading-relaxed mb-4 max-w-[65ch]">{cat.description}</p>
 
               {cat.story && (
-                <blockquote
-                  className="border-l-2 pl-4 italic text-gray-700 text-sm leading-relaxed my-6"
-                  style={{ borderColor: "var(--ps-primary)" }}
-                >
+                <blockquote className="border-l-2 border-[var(--accent)] pl-4 italic text-[var(--text-primary)] text-sm leading-relaxed my-6 max-w-[65ch]">
                   {cat.story}
                 </blockquote>
               )}
@@ -126,9 +130,9 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               {cat.photos.length > 1 && (
                 <div className="grid grid-cols-4 gap-2 mb-6">
                   {cat.photos.slice(1, 5).map((photo, i) => (
-                    <div key={photo.id} className="aspect-square relative rounded-lg overflow-hidden bg-gray-100">
+                    <div key={photo.id} className="aspect-square relative rounded-[var(--radius-md)] overflow-hidden bg-[var(--interactive)]">
                       <LightboxTrigger onOpen={() => setLightboxIndex(i + 1)} className="absolute inset-0">
-                        <Image src={assetUrl(photo.id)} alt={cat.name} fill className="object-cover" sizes="100px" />
+                        <Image src={assetUrl(photo.id)} alt={`Zdjęcie ${i + 2} kota ${cat.name}`} fill className="object-cover" sizes="100px" />
                       </LightboxTrigger>
                     </div>
                   ))}
@@ -136,11 +140,19 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               )}
 
               <div className="flex gap-3">
-                <Link href={`/koty/${cat.slug}`} className="btn-secondary flex-1 justify-center" onClick={onClose}>
+                <Link
+                  href={`/koty/${cat.slug}`}
+                  className="btn-secondary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                  onClick={onClose}
+                >
                   Pełny profil
                 </Link>
                 {isAdoptable(cat.status) && (
-                  <Link href={`/adoptuj?cat=${cat.slug}`} className="btn-primary flex-1 justify-center" onClick={onClose}>
+                  <Link
+                    href={`/adoptuj?cat=${cat.slug}`}
+                    className="btn-primary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                    onClick={onClose}
+                  >
                     Chcę adoptować
                   </Link>
                 )}

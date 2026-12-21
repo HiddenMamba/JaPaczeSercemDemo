@@ -15,12 +15,12 @@ export default async function KotyPage() {
 
   return (
     <div className="section">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-2xl">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--border-subtle)] pb-6">
+        <div className="max-w-[65ch]">
           <h1>{page?.title ?? "Adoptuj kota"}</h1>
           {page?.content && (
             <div
-              className="prose-content mt-3 text-gray-600 leading-relaxed"
+              className="prose-content mt-3 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: page.content }}
             />
           )}

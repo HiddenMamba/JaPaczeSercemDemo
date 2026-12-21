@@ -24,22 +24,33 @@ export function Footer({ socialLinks }: Props) {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME ?? "Ja Pacze Sercem";
 
   return (
-    <footer className="text-neutral-400 mt-auto" style={{ backgroundColor: "var(--ps-footer-bg, #221b15)" }}>
+    <footer
+      className="text-neutral-400 mt-auto"
+      style={{ backgroundColor: "var(--ps-footer-bg)" }}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
           <div>
-            <p className="font-serif text-2xl text-neutral-100 mb-3">{siteName}</p>
-            <p className="text-sm text-neutral-400 max-w-xs leading-relaxed">
+            {/*
+              Footer wordmark keeps the Amatic SC brand voice (same as the
+              top-nav wordmark) — one consistent handwritten signature
+              bookending the page.
+            */}
+            <p className="font-brand text-3xl leading-snug text-neutral-100 mb-3">{siteName}</p>
+            <p className="text-sm text-neutral-400 max-w-prose leading-relaxed">
               Szukamy domów dla kotów potrzebujących miłości.
             </p>
           </div>
 
           <div>
-            <h3 className="text-neutral-200 font-medium mb-3 text-xs uppercase tracking-[0.2em]">Strony</h3>
+            <h3 className="text-neutral-200 mb-3 text-xs uppercase tracking-widest font-sans font-bold" style={{ letterSpacing: "0.12em" }}>Strony</h3>
             <ul className="space-y-2 text-sm">
               {NAV_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href} className="footer-link transition">
+                  <Link
+                    href={href}
+                    className="footer-link transition-colors motion-reduce:transition-none"
+                  >
                     {label}
                   </Link>
                 </li>
@@ -49,7 +60,7 @@ export function Footer({ socialLinks }: Props) {
 
           {socialLinks.length > 0 && (
             <div>
-              <h3 className="text-neutral-200 font-medium mb-3 text-xs uppercase tracking-[0.2em]">Obserwuj nas</h3>
+              <h3 className="text-neutral-200 mb-3 text-xs uppercase tracking-widest font-sans font-semibold" style={{ letterSpacing: "0.12em" }}>Obserwuj nas</h3>
               <div className="flex flex-wrap gap-4">
                 {socialLinks.map((link) => (
                   <a
@@ -57,7 +68,7 @@ export function Footer({ socialLinks }: Props) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="footer-link inline-flex items-center gap-2 text-sm transition"
+                    className="footer-link inline-flex items-center gap-2 text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211715] hover:text-[var(--accent)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                     aria-label={platformLabel(link.platform)}
                   >
                     <SocialIcon platform={link.platform} size={18} />
@@ -69,7 +80,7 @@ export function Footer({ socialLinks }: Props) {
           )}
         </div>
 
-        <div className="border-t border-neutral-800 pt-6 text-xs text-neutral-500 flex flex-wrap justify-between gap-3">
+        <div className="border-t border-neutral-800 pt-6 text-xs text-neutral-500 flex flex-wrap justify-between gap-3 tabular-nums">
           <span>© {year} {siteName}</span>
           <span>Wszelkie prawa zastrzeżone</span>
         </div>

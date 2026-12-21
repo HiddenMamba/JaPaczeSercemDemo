@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Amatic_SC, Inter } from "next/font/google";
+import { Amatic_SC, Inter, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { getMenuItems, getSocialLinks, getSiteSettings, getPageStyle, buildStyleVars, assetUrl } from "@/lib/directus";
 import { Navbar } from "@/components/Navbar";
@@ -9,9 +9,15 @@ import { SiteBanner } from "@/components/SiteBanner";
 export const dynamic = "force-dynamic";
 
 // ── Typography ────────────────────────────────────────────────────────────────
-// Amatic SC is the brand display font used for the logo and page titles;
-// Inter carries body copy. Both subsets include Latin Extended for Polish
-// diacritics so e.g. "ę" and "ł" render correctly.
+// Swiss-editorial preset font stack:
+//   - Source Serif 4 → display headings (replaces Amatic SC as the primary
+//     display face). Carries the editorial voice.
+//   - Inter → body copy and UI chrome.
+//   - IBM Plex Mono → tabular numerics, timestamps, metadata.
+//   - Amatic SC kept as a legacy handwritten accent for the logo wordmark
+//     and anywhere the foundation voice specifically wants a hand-lettered
+//     feel; not used for body/UI headings anymore.
+// All subsets include Latin Extended so Polish diacritics render correctly.
 // NB: these CSS variable names must NOT collide with Tailwind's own
 // `--font-sans` / `--font-serif` theme tokens, otherwise the @theme block
 // in globals.css would reference itself.
@@ -26,6 +32,20 @@ const inter = Inter({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -66,11 +86,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <style dangerouslySetInnerHTML={{ __html: cssVarBlock }} />
         )}
       </head>
-      <body className={`${amaticSc.variable} ${inter.variable} font-sans`}>
-        <div className="min-h-screen flex flex-col bg-[var(--ps-bg,#ffffff)] text-[var(--ps-text,#111827)] antialiased">
+      <body
+        className={`${amaticSc.variable} ${inter.variable} ${sourceSerif.variable} ${ibmPlexMono.variable} font-sans`}
+      >
+        <div className="min-h-screen flex flex-col bg-[var(--surface-0)] text-[var(--text-primary)] antialiased">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 btn-primary z-50"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 btn-primary z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
             Przejdź do treści
           </a>
@@ -80,7 +102,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             siteName={siteSettings.site_name}
             logoUrl={logoUrl}
           />
-          <main id="main-content" className="flex-1">
+          <main
+            id="main-content"
+            className="flex-1 mx-auto w-full max-w-[var(--content-max,1320px)] px-[var(--content-inset,24px)]"
+          >
             {children}
           </main>
           <Footer socialLinks={socialLinks} />

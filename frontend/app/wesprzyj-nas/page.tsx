@@ -15,22 +15,22 @@ export default async function WesprzyJNasPage() {
 
       {page?.content && (
         <div
-          className="prose-content mt-4 mb-12 text-gray-600 leading-relaxed"
+          className="prose-content mt-4 mb-12 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: page.content }}
         />
       )}
 
       {methods.length > 0 && (
-        <ul className="divide-y divide-black/10 border-y border-black/10">
+        <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
           {methods.map((method) => (
             <li key={method.id} className="py-8">
               <div className="flex items-baseline justify-between gap-4 mb-3">
                 <h2 className="text-2xl">{method.title}</h2>
-                {method.icon && <span className="text-xs uppercase tracking-wider text-gray-500">{method.icon}</span>}
+                {method.icon && <span className="eyebrow">{method.icon}</span>}
               </div>
               {method.description && (
                 <div
-                  className="prose-content text-gray-700 text-sm mb-4"
+                  className="prose-content text-[var(--text-primary)] text-sm mb-4"
                   dangerouslySetInnerHTML={{ __html: method.description }}
                 />
               )}
@@ -39,7 +39,7 @@ export default async function WesprzyJNasPage() {
                   href={method.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary inline-flex py-2 px-5 text-sm"
+                  className="btn-primary inline-flex py-2 px-5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {method.button_label || "Przejdź →"}
                 </a>
