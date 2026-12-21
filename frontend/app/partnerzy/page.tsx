@@ -12,7 +12,7 @@ export default async function PartnerzyPage() {
   ]);
 
   return (
-    <div className="section max-w-4xl mx-auto">
+    <div className="section-reading">
       <h1 className="mb-3">Partnerzy</h1>
       <p className="text-[var(--text-muted)] mb-10 max-w-prose">
         Organizacje i firmy, które wspierają naszą misję.

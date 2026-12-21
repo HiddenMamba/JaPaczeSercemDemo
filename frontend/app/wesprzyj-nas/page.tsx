@@ -10,7 +10,7 @@ export default async function WesprzyJNasPage() {
   ]);
 
   return (
-    <div className="section max-w-3xl mx-auto">
+    <div className="section-reading">
       <h1>{page?.title ?? "Wesprzyj nas"}</h1>
 
       {page?.content && (

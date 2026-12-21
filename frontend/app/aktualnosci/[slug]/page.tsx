@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import { getArticles, getArticle, assetUrl } from "@/lib/directus";
+import { BackLink } from "@/components/BackLink";
 
 export const dynamicParams = true;
 
@@ -34,10 +34,8 @@ export default async function ArticlePage({ params }: Props) {
   }).format(new Date(article.published_at));
 
   return (
-    <article className="section max-w-3xl mx-auto">
-      <Link href="/aktualnosci" className="link-accent text-sm mb-6 inline-block">
-        ← Wszystkie aktualności
-      </Link>
+    <article className="section-reading">
+      <BackLink href="/aktualnosci">Wszystkie aktualności</BackLink>
 
       {article.cover_image && (
         <div className="aspect-video relative bg-[var(--interactive)] rounded-[var(--radius-xl)] overflow-hidden mb-8 border border-[var(--border-subtle)]">
@@ -51,11 +49,13 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       )}
 
-      <p className="eyebrow mb-3 tabular-nums">
-        Opublikowano{" "}
-        <time dateTime={new Date(article.published_at).toISOString()}>{publishedDate}</time>
-      </p>
-      <h1 className="mb-6">{article.title}</h1>
+      <header className="mb-10">
+        <p className="eyebrow mb-3 tabular-nums">
+          Opublikowano{" "}
+          <time dateTime={new Date(article.published_at).toISOString()}>{publishedDate}</time>
+        </p>
+        <h1>{article.title}</h1>
+      </header>
 
       <div
         className="prose-content"

@@ -18,7 +18,7 @@ export default async function AdoptujPage({ searchParams }: Props) {
   ]);
 
   return (
-    <div className="section max-w-2xl mx-auto">
+    <div className="section-reading">
       <h1 className="mb-3">Formularz adopcyjny</h1>
       <p className="text-[var(--text-muted)] mb-10 max-w-prose">
         Wypełnij formularz, a wygenerujemy gotową wiadomość do wysłania.

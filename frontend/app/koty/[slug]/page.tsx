@@ -33,7 +33,7 @@ export default async function CatPage({ params }: Props) {
   if (!cat) notFound();
 
   return (
-    <div className="section max-w-4xl mx-auto">
+    <div className="section-reading">
       <Link href="/koty" className="link-accent text-sm mb-6 inline-block">
         ← Powrót do listy
       </Link>

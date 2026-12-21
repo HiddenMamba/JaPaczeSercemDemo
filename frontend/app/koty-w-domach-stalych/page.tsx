@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { getCats, getForeverHomePhotos } from "@/lib/directus";
 import { CatGridWithSearch } from "@/components/CatGridWithSearch";
 import { ForeverHomeStrip } from "@/components/ForeverHomeStrip";
+import { BackLink } from "@/components/BackLink";
 
 export const dynamic = "force-dynamic";
 
@@ -24,21 +24,14 @@ export default async function ForeverHomePage() {
 
   return (
     <section className="section">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="eyebrow">Galeria</p>
-          <h1 className="mt-1">Koty w domach stałych</h1>
-          <p className="mt-3 max-w-prose text-[var(--text-primary)] leading-relaxed">
-            Nasi podopieczni, którzy znaleźli już swoje miejsce na zawsze. Kliknij w zdjęcie,
-            aby poznać ich historię.
-          </p>
-        </div>
-        <Link
-          href="/koty"
-          className="btn-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          Wróć do adopcji
-        </Link>
+      <BackLink href="/koty">Wróć do adopcji</BackLink>
+      <div className="mb-10">
+        <p className="eyebrow">Galeria</p>
+        <h1 className="mt-1">Koty w domach stałych</h1>
+        <p className="mt-3 max-w-prose text-[var(--text-primary)] leading-relaxed">
+          Nasi podopieczni, którzy znaleźli już swoje miejsce na zawsze. Kliknij w zdjęcie,
+          aby poznać ich historię.
+        </p>
       </div>
 
       <CatGridWithSearch

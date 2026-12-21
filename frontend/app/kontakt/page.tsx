@@ -13,7 +13,7 @@ export default async function KontaktPage() {
   ]);
 
   return (
-    <div className="section max-w-2xl mx-auto">
+    <div className="section-reading">
       <h1>{page?.title ?? "Kontakt"}</h1>
 
       {page?.content && (

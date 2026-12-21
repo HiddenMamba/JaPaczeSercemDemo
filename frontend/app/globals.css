@@ -38,27 +38,24 @@
 
 :root {
   /*
-   * ── Legacy aliases ────────────────────────────────────────────────────────
-   * Map the historic `--ps-*` tokens onto the swiss-editorial semantic
-   * tokens defined in `./unslop-tokens.css`. Existing components keep
-   * reading `--ps-primary`, `--ps-text`, … and get the new palette for free.
-   * Any Directus `page_style` row can still override these aliases at runtime.
+   * ── Derivative `--ps-*` tokens ────────────────────────────────────────
+   * Primary `--ps-*` overrides (bg, surface, text, primary, border …) are
+   * defined in `./unslop-tokens.css` so the semantic layer can read them
+   * as its source. Directus `page_style` writes those same names at
+   * runtime via an inline <style> block and the cascade picks them up.
+   *
+   * The entries below are *derived* values — tints, link colour, nav/footer
+   * chrome. They read from the primary `--ps-*` layer (never from `--accent`
+   * etc.) to avoid a circular reference.
    */
-  --ps-primary:       var(--accent, #a83228);
-  --ps-primary-dark:  color-mix(in srgb, var(--accent, #a83228) 85%, black);
-  --ps-primary-soft:  var(--surface-1, #faf8f2);
-  --ps-primary-muted: var(--interactive, #e2dccf);
-  --ps-primary-text:  var(--text-primary, #1c1b18);
-  --ps-secondary:     var(--interactive, #e2dccf);
-  --ps-accent:        var(--accent, #a83228);
-  --ps-bg:            var(--surface-0, #f3f0e8);
-  --ps-surface:       var(--surface-1, #faf8f2);
-  --ps-surface-alt:   var(--surface-elevated, #fffdf8);
-  --ps-text:          var(--text-primary, #1c1b18);
-  --ps-text-muted:    var(--text-muted, #68635b);
-  --ps-nav-bg:        var(--surface-0, #f3f0e8);
+  --ps-primary-dark:  color-mix(in srgb, var(--ps-primary, #a83228) 85%, black);
+  --ps-primary-soft:  color-mix(in srgb, var(--ps-primary, #a83228) 8%, var(--ps-bg, #f3f0e8));
+  --ps-primary-muted: color-mix(in srgb, var(--ps-primary, #a83228) 14%, var(--ps-bg, #f3f0e8));
+  --ps-primary-text:  var(--ps-text, #1c1b18);
+  --ps-secondary:     color-mix(in srgb, var(--ps-text, #1c1b18) 12%, var(--ps-bg, #f3f0e8));
+  --ps-nav-bg:        var(--ps-bg, #f3f0e8);
   --ps-footer-bg:     #211715;
-  --ps-link:          var(--accent, #a83228);   /* signal red on paper ≈ 7:1, clears AAA */
+  --ps-link:          var(--ps-primary, #a83228);   /* signal red on paper ≈ 7:1, clears AAA */
   --ps-base-font-size: 17px;
 
   /*
@@ -140,12 +137,20 @@
     }
   }
 
+  /*
+   * Root font-size drives the entire rem-based scale (text-sm, text-xs,
+   * input padding, spacing, …). Setting it on `html` — not `body` —
+   * is what makes `--ps-base-font-size` from Directus `page_style`
+   * ripple through every page, including form inputs on /kontakt.
+   */
+  html {
+    font-size: var(--ps-base-font-size, 17px);
+  }
   body {
     @apply antialiased;
     background-color: var(--surface-0, #f3f0e8);
     color: var(--text-primary, #1c1b18);
     font-family: var(--font-sans-stack);
-    font-size: var(--ps-base-font-size, 17px);
     line-height: 1.65;
     letter-spacing: var(--tracking-body, 0);
     font-feature-settings: "ss01", "ss02";
@@ -165,7 +170,13 @@
     color: var(--text-primary, #1c1b18);
     text-wrap: balance;
   }
-  h1 { letter-spacing: -0.035em; font-size: var(--text-4xl, clamp(2.25rem, 5vw, 4rem)); }
+  /*
+   * H1 pivots back to Amatic SC (brand voice). Amatic is a narrow
+   * handwritten display face — needs ~1.4× the point size of Source
+   * Serif to hold visual weight, and *positive* tracking to breathe.
+   * Lower-level headings keep Source Serif so hierarchy still reads.
+   */
+  h1 { letter-spacing: -0.005em; font-family: var(--font-brand-stack); font-weight: 700; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; }
   h2 { letter-spacing: -0.03em; font-size: var(--text-3xl, clamp(1.75rem, 2.4vw, 2.25rem)); line-height: 1.1; }
   h3 { letter-spacing: -0.025em; font-size: var(--text-2xl, 1.5rem); line-height: 1.15; }
   h4 { letter-spacing: -0.02em; font-size: var(--text-xl, 1.25rem); line-height: 1.2; }
@@ -299,6 +310,16 @@
 
   .section {
     @apply py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto;
+  }
+  /*
+   * Reading container — single measure across all long-form pages
+   * (`kontakt`, `wesprzyj-nas`, `partnerzy`, `o-nas`, `aktualnosci/[slug]`,
+   * `koty/[slug]`). Keeps paragraphs on one optical measure (~70 chars
+   * at 17px root) so swiss/editorial hierarchy stays coherent. Grid and
+   * list pages keep the wider `.section` container.
+   */
+  .section-reading {
+    @apply py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto;
   }
 
   .prose-content {

@@ -11,7 +11,7 @@ export default async function ONasPage() {
   ]);
 
   return (
-    <div className="section max-w-4xl mx-auto">
+    <div className="section-reading">
       <h1 className="mb-8">
         {page?.title ?? "O nas"}
       </h1>
