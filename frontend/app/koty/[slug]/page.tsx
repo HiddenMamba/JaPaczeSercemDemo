@@ -20,6 +20,7 @@ export async function generateStaticParams() {
 
 interface Props {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ from?: string }>;
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -28,14 +29,16 @@ export async function generateMetadata({ params }: Props) {
   return { title: cat?.name ?? "Kot" };
 }
 
-export default async function CatPage({ params }: Props) {
+export default async function CatPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { from } = await searchParams;
   const cat = await getCat(slug);
   if (!cat) notFound();
 
-  // Back link target follows the cat's status — opens the gallery the
-  // visitor most likely came from (adoption list / forever-home / rainbow).
-  const origin = getCatListOrigin(cat.status);
+  // Back link target: honour explicit `?from=<list-path>` if the listing
+  // component attached one; otherwise fall back to status-based routing.
+  // The helper whitelists `from`, so this can't be used as open-redirect.
+  const origin = getCatListOrigin(cat.status, from);
 
   return (
     <div className="section-reading">

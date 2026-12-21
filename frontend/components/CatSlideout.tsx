@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { assetUrl } from "@/lib/directus";
 import { ImageLightbox, LightboxTrigger } from "./ImageLightbox";
 import { CatPlaceholder } from "./CatPlaceholder";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
-import { STATUS_LABELS, isAdoptable } from "@/lib/cat-status";
+import { STATUS_LABELS, isAdoptable, buildCatProfileHref } from "@/lib/cat-status";
 
 interface Props {
   cat: CatResolved;
@@ -20,6 +21,9 @@ interface Props {
 
 export function CatSlideout({ cat, open, onClose }: Props) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  // Carry the list we were opened from so /koty/[slug]'s back-link
+  // returns there instead of defaulting to /koty by status.
+  const profileHref = buildCatProfileHref(cat.slug, usePathname());
 
   useEffect(() => {
     if (!open) setLightboxIndex(null);
@@ -141,7 +145,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
 
               <div className="flex gap-3">
                 <Link
-                  href={`/koty/${cat.slug}`}
+                  href={profileHref}
                   className="btn-secondary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
                   onClick={onClose}
                 >

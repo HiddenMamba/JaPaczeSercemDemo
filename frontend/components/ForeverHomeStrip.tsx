@@ -21,8 +21,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { assetUrl } from "@/lib/directus";
 import { ImageLightbox, LightboxTrigger } from "./ImageLightbox";
+import { buildCatProfileHref } from "@/lib/cat-status";
 import type { ForeverHomePhoto } from "@/lib/types";
 
 interface Props {
@@ -44,15 +46,16 @@ export function ForeverHomeStrip({ photos }: Props) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const pathname = usePathname();
 
   const lightboxPhotos = useMemo(
     () => photos.map((item) => ({
       id: item.photo.id,
       alt: item.caption ?? (item.cat ? `${item.cat.name} w domu stałym` : "Kot w domu stałym"),
       title: item.cat?.name ?? "Kot w domu stałym",
-      href: item.cat ? `/koty/${item.cat.slug}` : null,
+      href: item.cat ? buildCatProfileHref(item.cat.slug, pathname) : null,
     })),
-    [photos]
+    [photos, pathname]
   );
 
   const shouldAnimate = photos.length > 1;

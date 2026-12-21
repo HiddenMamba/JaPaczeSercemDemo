@@ -3,6 +3,7 @@
 import { memo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { assetUrl } from "@/lib/directus";
 import { CatSlideout } from "./CatSlideout";
 import { CatPlaceholder } from "./CatPlaceholder";
@@ -10,7 +11,7 @@ import { ImageLightbox, LightboxTrigger } from "./ImageLightbox";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
-import { STATUS_LABELS } from "@/lib/cat-status";
+import { STATUS_LABELS, buildCatProfileHref } from "@/lib/cat-status";
 
 interface Props {
   cat: CatResolved;
@@ -20,6 +21,9 @@ function CatCardImpl({ cat }: Props) {
   const [slideoutOpen, setSlideoutOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const mainPhoto = cat.photos[0];
+  // Carry current list path through to the profile so its back-link
+  // returns here, even when the same status lives on multiple lists.
+  const profileHref = buildCatProfileHref(cat.slug, usePathname());
 
   const ageLabel = cat.date_of_birth
     ? `${cat.age_years > 0 ? `${cat.age_years} l. ` : ""}${cat.age_months} mies.`
@@ -97,7 +101,7 @@ function CatCardImpl({ cat }: Props) {
               Podgląd
             </button>
             <Link
-              href={`/koty/${cat.slug}`}
+              href={profileHref}
               className="flex-1 btn-primary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
               aria-label={`Pełny profil kota ${cat.name}`}
             >
