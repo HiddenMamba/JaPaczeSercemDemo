@@ -45,26 +45,63 @@ export function isAdoptable(status: CatStatus): boolean {
 }
 
 /**
- * The list page a cat profile logically came from, based on its status.
- * Used by the back-link on `/koty/[slug]` so that opening a profile from
- * the memorial gallery or the forever-home gallery returns to that gallery,
- * not the main adoption list.
+ * The list page a cat profile logically came from. Used by the back-link
+ * on `/koty/[slug]` so that opening a profile from the memorial gallery or
+ * the forever-home gallery returns to that gallery, not the main adoption
+ * list.
  *
- * Kept as pure data (no referrer sniffing, no client-side history) so the
- * server renders the correct link on first paint and SEO/share links work.
+ * Resolution order:
+ *   1. Explicit `from` query param — set by the listing pages via
+ *      `?from=/koty-w-domach-stalych` etc. Honours what the visitor
+ *      actually navigated from, which matters when the same status
+ *      (e.g. `adopted`) is reachable from multiple lists.
+ *   2. Status-based fallback — covers deep-links, direct URL entry,
+ *      share links, and SEO crawls that have no `from`.
+ *
+ * The explicit `from` is whitelisted against known list paths so it can't
+ * be used as an open-redirect vector.
  */
 export interface CatListOrigin {
   href: string;
   label: string;
 }
 
-export function getCatListOrigin(status: CatStatus): CatListOrigin {
+const KNOWN_ORIGINS: Record<string, CatListOrigin> = {
+  "/koty":                    { href: "/koty",                    label: "Powrót do listy" },
+  "/koty-w-domach-stalych":   { href: "/koty-w-domach-stalych",   label: "Koty w domach stałych" },
+  "/koty-za-teczowym-mostem": { href: "/koty-za-teczowym-mostem", label: "Za tęczowym mostem" },
+};
+
+/** Paths from which a cat profile link should carry a `from` query. */
+export const CAT_LIST_PATHS = Object.keys(KNOWN_ORIGINS) as readonly string[];
+
+export function getCatListOrigin(
+  status: CatStatus,
+  from?: string | string[] | null,
+): CatListOrigin {
+  // 1. honour explicit, whitelisted `from`
+  if (typeof from === "string" && from in KNOWN_ORIGINS) {
+    return KNOWN_ORIGINS[from];
+  }
+  // 2. status-based fallback
   switch (status) {
     case "rainbow":
-      return { href: "/koty-za-teczowym-mostem", label: "Za tęczowym mostem" };
+      return KNOWN_ORIGINS["/koty-za-teczowym-mostem"];
     case "adopted":
-      return { href: "/koty-w-domach-stalych", label: "Koty w domach stałych" };
+      return KNOWN_ORIGINS["/koty-w-domach-stalych"];
     default:
-      return { href: "/koty", label: "Powrót do listy" };
+      return KNOWN_ORIGINS["/koty"];
   }
+}
+
+/**
+ * Build a `/koty/<slug>` href that carries the visitor's current list
+ * path as a `from=` query, so the profile's back-link can return to it.
+ * Returns the bare href when the current pathname isn't a known list.
+ */
+export function buildCatProfileHref(slug: string, fromPath: string | null): string {
+  if (fromPath && CAT_LIST_PATHS.includes(fromPath)) {
+    return `/koty/${slug}?from=${encodeURIComponent(fromPath)}`;
+  }
+  return `/koty/${slug}`;
 }
