@@ -78,7 +78,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
                   className={`px-3 py-2 rounded-[var(--radius-md)] text-sm font-medium whitespace-nowrap transition-colors motion-reduce:transition-none ${
                     isActive
                       ? "nav-active"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                   }`}
                 >
                   {item.label}
@@ -92,13 +92,13 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
         <div className="flex items-center gap-3">
           <Link
             href="/koty"
-            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Adoptuj kota
           </Link>
           <button
             type="button"
-            className="lg:hidden p-2 rounded-[var(--radius-md)] text-[var(--text-muted)] hover:bg-[var(--interactive)] transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+            className="lg:hidden p-2 rounded-[var(--radius-md)] text-[var(--text-muted)] hover:bg-[var(--interactive)] transition-colors transition-transform motion-reduce:transition-none motion-reduce:transform-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Zamknij menu" : "Otwórz menu"}
             aria-expanded={mobileOpen}
@@ -132,7 +132,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
                   className={`block px-4 py-2 rounded-[var(--radius-md)] text-sm font-medium transition-colors motion-reduce:transition-none ${
                     isActive
                       ? "text-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]"
-                      : "text-[var(--text-primary)] hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                      : "text-[var(--text-primary)] hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                   }`}
                   onClick={() => setMobileOpen(false)}
                 >
@@ -145,7 +145,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
           <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
             <Link
               href="/koty"
-              className="btn-primary flex w-full justify-center py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary flex w-full justify-center py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setMobileOpen(false)}
             >
               Adoptuj kota

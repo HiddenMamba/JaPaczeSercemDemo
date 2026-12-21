@@ -105,7 +105,7 @@ export function ImageLightbox({ photos, alt, index, onIndexChange, showTitle = f
             <button
               type="button"
               onClick={close}
-              className="pointer-events-auto absolute top-4 right-4 p-2 rounded-[var(--radius-full)] bg-black/80 hover:bg-black/90 border border-white/20 active:translate-y-px transition-colors motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="pointer-events-auto absolute top-4 right-4 p-2 rounded-[var(--radius-full)] bg-black/80 hover:bg-black/90 border border-white/20 transition-colors transition-transform motion-reduce:transition-none motion-reduce:transform-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               style={{ color: "var(--text-on-dark)" }}
               aria-label="Zamknij galerię"
             >
@@ -119,7 +119,7 @@ export function ImageLightbox({ photos, alt, index, onIndexChange, showTitle = f
                 <button
                   type="button"
                   onClick={() => go(-1)}
-                  className="pointer-events-auto absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-3 rounded-[var(--radius-full)] bg-black/80 hover:bg-black/90 border border-white/20 active:translate-y-px transition-colors motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="pointer-events-auto absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-3 rounded-[var(--radius-full)] bg-black/80 hover:bg-black/90 border border-white/20 transition-colors motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                   style={{ color: "var(--text-on-dark)" }}
                   aria-label="Poprzednie zdjęcie"
                 >
@@ -130,7 +130,7 @@ export function ImageLightbox({ photos, alt, index, onIndexChange, showTitle = f
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  className="pointer-events-auto absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-3 rounded-[var(--radius-full)] bg-black/80 hover:bg-black/90 border border-white/20 active:translate-y-px transition-colors motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="pointer-events-auto absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-3 rounded-[var(--radius-full)] bg-black/80 hover:bg-black/90 border border-white/20 transition-colors motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                   style={{ color: "var(--text-on-dark)" }}
                   aria-label="Następne zdjęcie"
                 >
@@ -194,7 +194,7 @@ export function LightboxTrigger({
         e.stopPropagation();
         onOpen();
       }}
-      className={`group/lightbox relative block w-full h-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none motion-reduce:transform-none hover:opacity-95 ${className}`}
+      className={`group/lightbox relative block w-full h-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none motion-reduce:transform-none hover:opacity-95 ${className}`}
       style={{ "--tw-ring-color": "var(--accent)" } as CSSProperties}
       aria-label="Powiększ zdjęcie"
     >

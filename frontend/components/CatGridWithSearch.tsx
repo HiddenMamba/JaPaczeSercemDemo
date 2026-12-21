@@ -71,7 +71,7 @@ export function CatGridWithSearch({
           placeholder={searchPlaceholder}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
+          className="input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] motion-reduce:transition-none motion-reduce:transform-none"
         />
       </div>
 
@@ -124,7 +124,7 @@ function CatTile({ cat, caption, onOpen }: TileProps) {
     <button
       type="button"
       onClick={onOpen}
-      className="group flex flex-col items-stretch text-left rounded-[var(--radius-xl)] active:translate-y-px motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60"
+      className="group flex flex-col items-stretch text-left rounded-[var(--radius-xl)] motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60"
       aria-label={`Otwórz profil kota ${cat.name}`}
     >
       <div className="relative aspect-square overflow-hidden rounded-[var(--radius-xl)] bg-[var(--interactive)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)] transition-shadow transition-transform motion-reduce:transition-none motion-reduce:transform-none group-hover:shadow-[var(--shadow-md)] group-hover:-translate-y-0.5">

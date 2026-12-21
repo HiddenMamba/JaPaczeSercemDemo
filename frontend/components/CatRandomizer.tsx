@@ -30,7 +30,7 @@ export function CatRandomizerButton({ label }: Props) {
       <button
         onClick={handleClick}
         disabled={loading}
-        className="btn-secondary px-8 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-secondary px-8 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Szukam…" : label}
       </button>

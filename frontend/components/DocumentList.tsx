@@ -53,7 +53,7 @@ export function DocumentList({ documents }: Props) {
                 download={doc.file.filename_download}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 px-4 py-3 bg-[var(--surface-1)] transition-colors motion-reduce:transition-none group doc-list-row active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+                className="flex items-center gap-4 px-4 py-3 bg-[var(--surface-1)] transition-colors motion-reduce:transition-none group doc-list-row disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
                 aria-label={`Pobierz dokument ${doc.name} (${formatSize(doc.file.filesize)})`}
               >
                 <span className="text-2xl shrink-0" aria-hidden="true">
@@ -65,7 +65,7 @@ export function DocumentList({ documents }: Props) {
                   </p>
                   <p className="text-xs text-[var(--text-muted)] tabular-nums">{formatSize(doc.file.filesize)}</p>
                 </div>
-                <span className="btn-secondary py-1.5 px-3 text-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60">
+                <span className="btn-secondary py-1.5 px-3 text-xs shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60">
                   {t("download")} ↓
                 </span>
               </a>

@@ -56,7 +56,7 @@ export default async function PartnerzyPage() {
                   href={partner.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary text-sm py-2 px-4 mt-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-secondary text-sm py-2 px-4 mt-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Odwiedź stronę →
                 </a>

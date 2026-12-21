@@ -68,7 +68,7 @@ export function Footer({ socialLinks }: Props) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="footer-link inline-flex items-center gap-2 text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211715] hover:text-[var(--accent)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                    className="footer-link inline-flex items-center gap-2 text-sm transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211715] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
                     aria-label={platformLabel(link.platform)}
                   >
                     <SocialIcon platform={link.platform} size={18} />

@@ -93,7 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="min-h-screen flex flex-col bg-[var(--surface-0)] text-[var(--text-primary)] antialiased">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 btn-primary z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 btn-primary z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Przejdź do treści
           </a>

@@ -88,7 +88,7 @@ export default async function CatPage({ params, searchParams }: Props) {
           {isAdoptable(cat.status) && (
             <Link
               href={`/adoptuj?cat=${cat.slug}`}
-              className="btn-primary w-full justify-center py-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary w-full justify-center py-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               Chcę adoptować
             </Link>

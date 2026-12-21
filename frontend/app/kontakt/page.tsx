@@ -34,7 +34,7 @@ export default async function KontaktPage() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 py-4 group transition-colors motion-reduce:transition-none active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 hover:text-[var(--accent)]"
+                  className="flex items-center gap-4 py-4 group transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 hover:text-[var(--accent)]"
                   aria-label={`${platformLabel(link.platform)} — otwiera w nowej karcie`}
                 >
                   <SocialIcon

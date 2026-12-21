@@ -217,13 +217,13 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
             type="button"
             onClick={copyToClipboard}
             aria-label={copied ? "Wiadomość skopiowana do schowka" : "Kopiuj wiadomość do schowka"}
-            className="btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {copied ? "Skopiowano" : "Kopiuj wiadomość"}
           </button>
           <a
             href={`mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(result)}`}
-            className="btn-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Otwórz w e-mailu
           </a>
@@ -240,7 +240,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary py-2 px-4 text-sm flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-secondary py-2 px-4 text-sm flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <span aria-hidden="true">{link.icon || SOCIAL_ICONS[link.platform.toLowerCase()] || SOCIAL_ICONS.default}</span>
                   <span className="capitalize">{link.platform}</span>
@@ -256,7 +256,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
         <button
           type="button"
           onClick={() => { setResult(null); setAnswers({}); }}
-          className="link-accent text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60"
+          className="link-accent text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:transform-none disabled:cursor-not-allowed disabled:opacity-60"
         >
           ← Wróć do formularza
         </button>
@@ -305,7 +305,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                 onChange={(e) => setAnswer(q.id, e.target.value)}
                 aria-invalid={hasError}
                 aria-describedby={hasError ? errorId : undefined}
-                className="input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
+                className="input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] motion-reduce:transition-none motion-reduce:transform-none"
               />
             )}
 
@@ -318,7 +318,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                 onChange={(e) => setAnswer(q.id, e.target.value)}
                 aria-invalid={hasError}
                 aria-describedby={hasError ? errorId : undefined}
-                className="input resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
+                className="input resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] motion-reduce:transition-none motion-reduce:transform-none"
               />
             )}
 
@@ -363,7 +363,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                       type="button"
                       aria-pressed={selected}
                       onClick={() => toggleMulti(q.id, opt.value)}
-                      className={`badge cursor-pointer border transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${
+                      className={`badge cursor-pointer border transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60 ${
                         selected
                           ? "border-transparent text-[var(--accent-foreground)] bg-[var(--accent)]"
                           : "bg-[var(--surface-1)] text-[var(--text-primary)] border-[var(--border-subtle)]"
@@ -388,7 +388,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
       <div className="pt-4 border-t border-[var(--border-subtle)]">
         <button
           type="submit"
-          className="btn-primary w-full justify-center py-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-primary w-full justify-center py-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           Wygeneruj wiadomość →
         </button>

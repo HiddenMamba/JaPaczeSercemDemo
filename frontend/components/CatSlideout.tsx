@@ -77,7 +77,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-[var(--radius-full)] text-[var(--text-muted)] hover:bg-[var(--interactive)] hover:text-[var(--text-primary)] transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                className="p-2 rounded-[var(--radius-full)] text-[var(--text-muted)] hover:bg-[var(--interactive)] hover:text-[var(--text-primary)] transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60"
                 aria-label="Zamknij podgląd"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -146,7 +146,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               <div className="flex gap-3">
                 <Link
                   href={profileHref}
-                  className="btn-secondary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-secondary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                   onClick={onClose}
                 >
                   Pełny profil
@@ -154,7 +154,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 {isAdoptable(cat.status) && (
                   <Link
                     href={`/adoptuj?cat=${cat.slug}`}
-                    className="btn-primary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn-primary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                     onClick={onClose}
                   >
                     Chcę adoptować

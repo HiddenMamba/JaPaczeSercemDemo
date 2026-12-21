@@ -51,7 +51,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 href="/koty"
-                className="btn-primary px-8 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-primary px-8 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {content.hero_cta_primary_label}
               </Link>

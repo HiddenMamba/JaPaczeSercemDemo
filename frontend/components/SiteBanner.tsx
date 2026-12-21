@@ -60,7 +60,7 @@ export function SiteBanner({ settings }: Props) {
         <button
           type="button"
           onClick={() => setDismissed(true)}
-          className="absolute top-3 right-3 bg-black/50 text-white rounded-[var(--radius-full)] w-8 h-8 flex items-center justify-center hover:bg-black/70 transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="absolute top-3 right-3 bg-black/50 text-white rounded-[var(--radius-full)] w-8 h-8 flex items-center justify-center hover:bg-black/70 transition-colors transition-transform motion-reduce:transition-none motion-reduce:transform-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           aria-label="Zamknij baner"
         >
           <span aria-hidden="true">✕</span>
@@ -81,7 +81,7 @@ export function SiteBanner({ settings }: Props) {
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        className="absolute right-4 top-1/2 -translate-y-1/2 opacity-80 hover:opacity-100 transition-opacity motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2"
+        className="absolute right-4 top-1/2 -translate-y-1/2 opacity-80 hover:opacity-100 transition-opacity transition-transform motion-reduce:transition-none motion-reduce:transform-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2"
         aria-label="Zamknij baner"
       >
         <span aria-hidden="true">✕</span>

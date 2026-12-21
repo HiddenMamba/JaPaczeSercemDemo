@@ -102,13 +102,13 @@ export function CatBrowser({ cats, traits }: Props) {
             placeholder="Szukaj po imieniu…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="input flex-1 min-w-[160px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px motion-reduce:transition-none motion-reduce:transform-none"
+            className="input flex-1 min-w-[160px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] motion-reduce:transition-none motion-reduce:transform-none"
           />
           <SortSelect value={sort} onChange={setSort} />
           <button
             type="button"
             onClick={randomCat}
-            className="btn-secondary py-2 px-4 text-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-secondary py-2 px-4 text-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
             aria-label="Wylosuj kota z aktualnie wyfiltrowanej listy"
           >
             Losowy kot
@@ -214,7 +214,7 @@ export function CatBrowser({ cats, traits }: Props) {
           <button
             type="button"
             onClick={() => { setSearch(""); setCategories(new Set()); setGenders(new Set()); setStatuses(new Set()); setSelectedTraits(new Set()); }}
-            className="btn-secondary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-secondary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Wyczyść filtry
           </button>
@@ -277,7 +277,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`badge cursor-pointer transition-colors motion-reduce:transition-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 border ${
+      className={`badge cursor-pointer transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60 border ${
         active
           ? "text-[var(--accent-foreground)] border-transparent bg-[var(--accent)]"
           : "bg-[var(--surface-1)] text-[var(--text-primary)] border-[var(--border-subtle)] hover:border-[var(--text-muted)]"

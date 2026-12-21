@@ -94,7 +94,7 @@ function CatCardImpl({ cat }: Props) {
           <div className="mt-5 flex gap-3">
             <button
               type="button"
-              className="flex-1 btn-secondary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex-1 btn-secondary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setSlideoutOpen(true)}
               aria-label={`Podgląd kota ${cat.name}`}
             >
@@ -102,7 +102,7 @@ function CatCardImpl({ cat }: Props) {
             </button>
             <Link
               href={profileHref}
-              className="flex-1 btn-primary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex-1 btn-primary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
               aria-label={`Pełny profil kota ${cat.name}`}
             >
               Pełny profil

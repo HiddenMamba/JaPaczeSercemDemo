@@ -132,7 +132,7 @@ export function ForeverHomeStrip({ photos }: Props) {
                      bg-[var(--surface-1)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)]
                      opacity-0 group-hover:opacity-100 focus:opacity-100
                      transition-opacity transition-transform motion-reduce:transition-none motion-reduce:transform-none
-                     hover:scale-105 active:translate-y-px
+                     hover:scale-105
                      disabled:cursor-not-allowed disabled:opacity-60
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
         >
@@ -149,7 +149,7 @@ export function ForeverHomeStrip({ photos }: Props) {
                      bg-[var(--surface-1)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-sm)]
                      opacity-0 group-hover:opacity-100 focus:opacity-100
                      transition-opacity transition-transform motion-reduce:transition-none motion-reduce:transform-none
-                     hover:scale-105 active:translate-y-px
+                     hover:scale-105
                      disabled:cursor-not-allowed disabled:opacity-60
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
         >
