@@ -66,7 +66,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <style dangerouslySetInnerHTML={{ __html: cssVarBlock }} />
         )}
       </head>
-      <body className={`${amaticSc.variable} ${inter.variable} font-sans`}>
+      <body
+        className={`${amaticSc.variable} ${inter.variable} font-sans`}
+        suppressHydrationWarning
+      >
         <div className="min-h-screen flex flex-col bg-[var(--ps-bg,#ffffff)] text-[var(--ps-text,#111827)] antialiased">
           <a
             href="#main-content"
