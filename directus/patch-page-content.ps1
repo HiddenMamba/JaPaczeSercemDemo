@@ -1,4 +1,4 @@
-# ── Patch homepage singleton ──────────────────────────────────────────────
+﻿# ── Patch homepage singleton ──────────────────────────────────────────────
 # The homepage has a structural layout (Hero + stats + section headers) that
 # doesn't fit the free-form `pages` collection, so it gets its own singleton.
 # Every OTHER page uses `pages` with slug + title + rich HTML.

@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # directus/setup.ps1
 # Full one-shot setup: schema → extra fields → permissions → seed singletons
 # Mirror of setup.sh. Idempotent — safe to re-run.

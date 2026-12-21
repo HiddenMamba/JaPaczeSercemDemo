@@ -1,4 +1,4 @@
-# ── Patch site_settings — add newer optional fields ─────────────────────────
+﻿# ── Patch site_settings — add newer optional fields ─────────────────────────
 # Mirror of patch-site-settings.sh. Adds not_found_image + relation to
 # directus_files without touching existing content.
 #

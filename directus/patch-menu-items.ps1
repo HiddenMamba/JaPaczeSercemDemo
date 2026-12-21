@@ -1,4 +1,4 @@
-# ── Patch menu_items on an existing Directus instance ────────────────────────
+﻿# ── Patch menu_items on an existing Directus instance ────────────────────────
 # PowerShell mirror of patch-menu-items.sh — same DESIRED list, same URL
 # normalisation (strip leading/trailing slash + lowercase), same idempotency.
 #

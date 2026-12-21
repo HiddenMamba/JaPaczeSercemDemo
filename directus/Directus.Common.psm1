@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # directus/Directus.Common.psm1
 # Shared helpers for the PowerShell patch/seed scripts. Mirrors the inline
 # bash helpers in patch-*.sh so the two toolchains behave identically.

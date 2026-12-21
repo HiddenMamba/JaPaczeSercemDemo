@@ -1,4 +1,4 @@
-# ── Add forever_home_photos collection ───────────────────────────────────────
+﻿# ── Add forever_home_photos collection ───────────────────────────────────────
 # Mirror of patch-forever-home-photos.sh.
 #
 # Usage:

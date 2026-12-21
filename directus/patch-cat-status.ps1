@@ -1,4 +1,4 @@
-# ── Remove `reserved` from cats.status choices ───────────────────────────────
+﻿# ── Remove `reserved` from cats.status choices ───────────────────────────────
 # Mirror of patch-cat-status.sh. Refactored to use Directus.Common so it
 # inherits the UTF-8 body encoding fix (older inline Invoke-RestMethod calls
 # mangled Polish choice labels like "Dostępny" on PowerShell 5.1).

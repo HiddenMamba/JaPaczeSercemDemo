@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # directus/migrate.ps1
 # Apply ALL patch-*.ps1 scripts in the correct order against a live Directus
 # instance. Mirror of migrate.sh.
