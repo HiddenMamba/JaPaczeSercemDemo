@@ -43,3 +43,28 @@ export const DEFAULT_BROWSE_STATUSES: readonly CatStatus[] = [
 export function isAdoptable(status: CatStatus): boolean {
   return status === "available" || status === "virtual";
 }
+
+/**
+ * The list page a cat profile logically came from, based on its status.
+ * Used by the back-link on `/koty/[slug]` so that opening a profile from
+ * the memorial gallery or the forever-home gallery returns to that gallery,
+ * not the main adoption list.
+ *
+ * Kept as pure data (no referrer sniffing, no client-side history) so the
+ * server renders the correct link on first paint and SEO/share links work.
+ */
+export interface CatListOrigin {
+  href: string;
+  label: string;
+}
+
+export function getCatListOrigin(status: CatStatus): CatListOrigin {
+  switch (status) {
+    case "rainbow":
+      return { href: "/koty-za-teczowym-mostem", label: "Za tęczowym mostem" };
+    case "adopted":
+      return { href: "/koty-w-domach-stalych", label: "Koty w domach stałych" };
+    default:
+      return { href: "/koty", label: "Powrót do listy" };
+  }
+}
