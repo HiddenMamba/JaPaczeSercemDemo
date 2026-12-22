@@ -21,9 +21,9 @@ export default async function RainbowBridgePage() {
     <section className="section">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-sm font-medium uppercase tracking-wider text-gray-500">In memoriam</p>
+          <p className="text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">In memoriam</p>
           <h1 className="mt-1">Za tęczowym mostem</h1>
-          <p className="mt-3 max-w-2xl text-gray-600 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-[var(--text-muted)] leading-relaxed">
             Koty, które na zawsze zostaną w naszych sercach. Dziękujemy im za każdą chwilę,
             którą dane nam było spędzić razem. Kliknij w zdjęcie, aby poznać ich historię.
           </p>

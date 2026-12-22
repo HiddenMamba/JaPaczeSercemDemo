@@ -102,7 +102,7 @@ export function ContactForm() {
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1.5">
+      <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">
         {label} {required && <span style={{ color: "var(--ps-primary)" }}>*</span>}
       </label>
       {children}

@@ -18,7 +18,7 @@ export default async function KontaktPage() {
 
       {page?.content && (
         <div
-          className="prose-content mt-3 mb-10 text-gray-600 leading-relaxed"
+          className="prose-content mt-3 mb-10 text-[var(--text-muted)] leading-relaxed"
           dangerouslySetInnerHTML={{ __html: page.content }}
         />
       )}
@@ -26,8 +26,8 @@ export default async function KontaktPage() {
       {/* Social links */}
       {socialLinks.length > 0 && (
         <div className="mb-12">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Znajdź nas w sieci</h2>
-          <ul className="divide-y divide-black/10 border-y border-black/10">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Znajdź nas w sieci</h2>
+          <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
             {socialLinks.map((link) => (
               <li key={link.id}>
                 <a
@@ -39,17 +39,17 @@ export default async function KontaktPage() {
                   <SocialIcon
                     platform={link.platform}
                     size={22}
-                    className="text-gray-500 group-hover:text-[color:var(--ps-primary)] transition shrink-0"
+                    className="text-[var(--text-muted)] group-hover:text-[color:var(--ps-primary)] transition shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-gray-900 group-hover:text-[color:var(--ps-primary)] transition">
+                    <p className="font-medium text-[var(--text-primary)] group-hover:text-[color:var(--ps-primary)] transition">
                       {platformLabel(link.platform)}
                     </p>
-                    <p className="text-xs text-gray-500 truncate">
+                    <p className="text-xs text-[var(--text-muted)] truncate">
                       {link.url.replace(/^https?:\/\//, "")}
                     </p>
                   </div>
-                  <span className="text-sm text-gray-400 group-hover:text-[color:var(--ps-primary)] transition">→</span>
+                  <span className="text-sm text-[var(--text-muted)] group-hover:text-[color:var(--ps-primary)] transition">→</span>
                 </a>
               </li>
             ))}
@@ -60,7 +60,7 @@ export default async function KontaktPage() {
       {/* Contact form */}
       {siteSettings.contact_form_enabled && (
         <div>
-          <h2 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Napisz do nas</h2>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Napisz do nas</h2>
           <ContactForm />
         </div>
       )}

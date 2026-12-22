@@ -1,8 +1,7 @@
 ﻿# ── Patch page_style collection + fields ─────────────────────────────────────
 # Mirror of patch-page-style.sh.
-# Safe incremental patch for existing Directus instances. Adds the page_style
-# collection + colour/surface fields + public read permission without
-# touching existing collections, data, or permissions.
+# Adds the page_style collection + theme field + public read permission. Removes
+# the old page_style colour pickers together with their saved values.
 #
 # Usage:
 #   .\directus\patch-page-style.ps1
@@ -66,7 +65,7 @@ Add-CollectionIfMissing -Ctx $ctx -Collection "page_style" -Payload @{
   collection = "page_style"
   meta       = @{
     icon             = "palette"
-    note             = "Styl strony – kolory i podstawowa typografia (singleton)"
+    note             = "Styl strony – motyw kolorystyczny i rozmiar tekstu (singleton)"
     display_template = "Styl strony"
     singleton        = $true
     translations     = @(@{ language = "pl-PL"; translation = "Styl strony" })
@@ -74,34 +73,30 @@ Add-CollectionIfMissing -Ctx $ctx -Collection "page_style" -Payload @{
   schema     = @{ name = "page_style" }
 }
 
-# ── 2. Add page_style fields (DRY: driven by a table of field specs) ─────────
+# ── 2. Theme field, legacy colour cleanup ────────────────────────────────────
 Write-Host ""
 Write-Host "=== 2. page_style fields ==="
 
-$colorFields = @(
-  @{ field = "primary_color";           label = "Kolor główny";                      note = "Główny kolor marki – przyciski, akcenty" }
-  @{ field = "secondary_color";         label = "Kolor pomocniczy";                  note = "Kolor pomocniczy – tła sekcji" }
-  @{ field = "accent_color";            label = "Kolor akcentu";                     note = "Kolor akcentu – hover, ramki" }
-  @{ field = "background_color";        label = "Kolor tła";                         note = "Kolor tła strony" }
-  @{ field = "text_color";              label = "Kolor tekstu";                      note = "Kolor tekstu" }
-  @{ field = "nav_background_color";    label = "Kolor tła nawigacji";               note = "Kolor tła nawigacji" }
-  @{ field = "footer_background_color"; label = "Kolor tła stopki";                  note = "Kolor tła stopki" }
-  @{ field = "surface_color";           label = "Kolor powierzchni (karty, formularze)"; note = "Kolor powierzchni kart i formularzy (domyślnie biały)" }
-  @{ field = "surface_alt_color";       label = "Alternatywny kolor powierzchni";    note = "Alternatywny kolor powierzchni dla sekcji grupowanych" }
-)
+# Theme choices are defined once, in schema-snapshot.json. Update-Field refreshes
+# the dropdown on instances where the field already exists.
+$snapshot   = Get-Content "$PSScriptRoot/schema-snapshot.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$themeField = $snapshot.fields | Where-Object { $_.collection -eq "page_style" -and $_.field -eq "theme" }
+$themePayload = @{
+  field  = $themeField.field
+  type   = $themeField.type
+  schema = $themeField.schema
+  meta   = $themeField.meta
+}
+Add-FieldIfMissing -Ctx $ctx -Collection "page_style" -Field "theme" -Payload $themePayload
+Update-Field       -Ctx $ctx -Collection "page_style" -Field "theme" -Payload $themePayload
 
-foreach ($c in $colorFields) {
-  Add-FieldIfMissing -Ctx $ctx -Collection "page_style" -Field $c.field -Payload @{
-    field  = $c.field
-    type   = "string"
-    schema = @{ is_nullable = $true }
-    meta   = @{
-      interface    = "select-color"
-      note         = $c.note
-      width        = "half"
-      translations = @(@{ language = "pl-PL"; translation = $c.label })
-    }
-  }
+# Free-form colour pickers replaced by themes. Removes their saved values too.
+$legacyColorFields = @(
+  "primary_color", "secondary_color", "accent_color", "background_color", "text_color",
+  "nav_background_color", "footer_background_color", "surface_color", "surface_alt_color"
+)
+foreach ($f in $legacyColorFields) {
+  Remove-FieldIfExists -Ctx $ctx -Collection "page_style" -Field $f
 }
 
 # Legacy font fields removed from older installs.

@@ -99,7 +99,7 @@ export function ForeverHomeStrip({ photos }: Props) {
 
   if (photos.length === 0) {
     return (
-      <div className="rounded-[2rem] border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center text-gray-500">
+      <div className="rounded-[2rem] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-1)] px-6 py-12 text-center text-[var(--text-muted)]">
         Brak opublikowanych zdjęć z domów stałych.
       </div>
     );
@@ -123,10 +123,10 @@ export function ForeverHomeStrip({ photos }: Props) {
           onClick={() => scrollByAmount(-1)}
           className="absolute left-2 top-1/2 -translate-y-1/2 z-10
                      flex h-11 w-11 items-center justify-center rounded-full
-                     bg-white/90 text-gray-800 shadow-md backdrop-blur
+                     bg-[var(--surface-1)]/90 text-[var(--text-primary)] shadow-md backdrop-blur
                      opacity-0 group-hover:opacity-100 focus:opacity-100
-                     transition hover:bg-white hover:scale-105
-                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary,#b65d3c)]"
+                     transition hover:bg-[var(--surface-1)] hover:scale-105
+                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary)]"
         >
           <span aria-hidden="true" className="text-xl leading-none">←</span>
         </button>
@@ -138,10 +138,10 @@ export function ForeverHomeStrip({ photos }: Props) {
           onClick={() => scrollByAmount(1)}
           className="absolute right-2 top-1/2 -translate-y-1/2 z-10
                      flex h-11 w-11 items-center justify-center rounded-full
-                     bg-white/90 text-gray-800 shadow-md backdrop-blur
+                     bg-[var(--surface-1)]/90 text-[var(--text-primary)] shadow-md backdrop-blur
                      opacity-0 group-hover:opacity-100 focus:opacity-100
-                     transition hover:bg-white hover:scale-105
-                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary,#b65d3c)]"
+                     transition hover:bg-[var(--surface-1)] hover:scale-105
+                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--ps-primary)]"
         >
           <span aria-hidden="true" className="text-xl leading-none">→</span>
         </button>
@@ -150,12 +150,12 @@ export function ForeverHomeStrip({ photos }: Props) {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-12 z-10
-                     bg-gradient-to-r from-[color:var(--ps-bg,#fbf6ee)] to-transparent"
+                     bg-gradient-to-r from-[color:var(--ps-bg)] to-transparent"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-12 z-10
-                     bg-gradient-to-l from-[color:var(--ps-bg,#fbf6ee)] to-transparent"
+                     bg-gradient-to-l from-[color:var(--ps-bg)] to-transparent"
         />
 
         {/* The actual scroller. CSS scroll-snap keeps tiles aligned with
@@ -176,7 +176,7 @@ export function ForeverHomeStrip({ photos }: Props) {
               const publishedAt = formatPublishedAt(item.published_at);
               return (
                 <div key={`${item.id}-${index}`} className="w-72 shrink-0 snap-start">
-                  <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-gray-100 shadow-sm ring-1 ring-black/5">
+                  <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-[var(--interactive)] shadow-sm ring-1 ring-[var(--border-subtle)]">
                     <LightboxTrigger onOpen={() => setLightboxIndex(index)} className="absolute inset-0">
                       <Image
                         src={assetUrl(item.photo.id)}
@@ -188,7 +188,7 @@ export function ForeverHomeStrip({ photos }: Props) {
                     </LightboxTrigger>
 
                     {publishedAt && (
-                      <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-gray-700 shadow-sm pointer-events-none">
+                      <div className="absolute top-3 left-3 rounded-full bg-[var(--surface-1)]/90 px-3 py-1 text-[11px] font-medium text-[var(--text-primary)] shadow-sm pointer-events-none">
                         {publishedAt}
                       </div>
                     )}

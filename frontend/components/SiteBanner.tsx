@@ -4,14 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import type { SiteSettings } from "@/lib/directus";
 
-const BG_COLORS: Record<string, string> = {
-  orange: "",
-  red:    "bg-red-600 text-white",
-  green:  "bg-green-600 text-white",
-  blue:   "bg-blue-600 text-white",
-  purple: "bg-purple-600 text-white",
-};
-
 const directusUrl = process.env.NEXT_PUBLIC_DIRECTUS_URL ?? "http://localhost:8055";
 
 interface Props {
@@ -23,8 +15,6 @@ export function SiteBanner({ settings }: Props) {
 
   if (!settings.banner_enabled || dismissed) return null;
   if (!settings.banner_text && !settings.banner_image) return null;
-
-  const colorClass = BG_COLORS[settings.banner_color] ?? BG_COLORS.orange;
 
   // Full-width image banner
   if (settings.banner_image?.id) {
@@ -57,11 +47,10 @@ export function SiteBanner({ settings }: Props) {
   }
 
   // Text-only banner
-  const isOrange = !colorClass; // orange uses CSS var inline
   return (
     <div
-      className={`${colorClass || "text-white"} py-2 px-4 text-center text-sm font-medium relative`}
-      style={isOrange ? { backgroundColor: "var(--ps-primary)" } : undefined}
+      className="py-2 px-4 text-center text-sm font-medium relative"
+      style={{ backgroundColor: "var(--accent)", color: "var(--accent-foreground)" }}
     >
       {settings.banner_text}
       <button

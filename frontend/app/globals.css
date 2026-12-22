@@ -1,50 +1,13 @@
 @import "tailwindcss";
+@import "./theme-tokens.css";
 @plugin "@tailwindcss/typography";
 
 /*
  * ─── Page Style tokens ────────────────────────────────────────────────────────
- * These CSS custom properties are the single source of truth for brand colour
- * throughout the site. The defaults below are the warm-editorial fallback
- * palette; Directus `page_style` overrides them at runtime via inline style
- * in `app/layout.tsx`.
- *
- *   --ps-primary        main brand accent (CTA background, badges, links)
- *   --ps-primary-dark   hover/active state of primary
- *   --ps-primary-soft   very light tint (section backgrounds)
- *   --ps-primary-muted  light tint (chips, pills)
- *   --ps-primary-text   accessible dark text on soft/muted backgrounds
- *   --ps-secondary      secondary surface colour (rarely used directly)
- *   --ps-accent         decorative accent
- *   --ps-bg             page background
- *   --ps-text           primary text colour
- *   --ps-nav-bg         navbar background
- *   --ps-footer-bg      footer background
- *   --ps-base-font-size body font-size in px
+ * Colours come from the active theme: values in `lib/themes.ts`, semantic
+ * mapping in `./theme-tokens.css`. Only non-colour defaults live here.
  */
 :root {
-  --ps-primary:      #b65d3c;   /* warm terracotta — surfaces, badges, CTAs */
-  --ps-primary-dark: #8c4324;
-  --ps-primary-soft: #fbf5ee;   /* cream, used for section backgrounds */
-  --ps-primary-muted:#f0e2d0;   /* soft sand, used for chips */
-  --ps-primary-text: #5a2a12;   /* dark sienna, for text on muted backgrounds */
-  /*
-   * Accessible link colour for body text on light surfaces.
-   * --ps-primary (#b65d3c) only reaches 4.22:1 contrast on white and fails
-   * WCAG 2.1 AA for normal-weight text. --ps-primary-dark (#8c4324) hits
-   * ~5.8:1 and keeps the warm terracotta reading. Use for text links.
-   */
-  --ps-link:         var(--ps-primary-dark, #8c4324);
-  --ps-secondary:    #f6ebdc;
-  --ps-accent:       #8c4324;
-  --ps-bg:           #faf6f0;   /* warm off-white page background */
-  --ps-surface:      #ffffff;   /* cards, inputs, filter panels — one shared
-                                   neutral so panels don't fight each other */
-  --ps-surface-alt:  #fbf6ee;   /* subtly warmer surface, used for section
-                                   groupings that need to sit on top of
-                                   --ps-bg without disappearing */
-  --ps-text:         #2b241f;   /* near-black with a brown undertone */
-  --ps-nav-bg:       #faf6f0;
-  --ps-footer-bg:    #221b15;   /* deep warm brown */
   --ps-base-font-size: 16px;
 
   /*
@@ -59,24 +22,8 @@
                         "Comic Sans MS", cursive;
 }
 
-/*
- * ─── Brand ramp (Tailwind v4 @theme) ──────────────────────────────────────────
- * Used by Tailwind utility classes (bg-brand-500, text-brand-700, …). Also
- * referenced sparingly in component styles. Palette is a warm terracotta
- * scale that pairs with the cream page background.
- */
+/* ─── Tailwind theme overrides ──────────────────────────────────────────────── */
 @theme {
-  --color-brand-50:  #fbf5ee;
-  --color-brand-100: #f6ebdc;
-  --color-brand-200: #ecd4b8;
-  --color-brand-300: #e0b891;
-  --color-brand-400: #cf8f63;
-  --color-brand-500: #b65d3c;
-  --color-brand-600: #9a4a2e;
-  --color-brand-700: #7f3a24;
-  --color-brand-800: #5a2a12;
-  --color-brand-900: #3a1b0b;
-
   /*
    * Override Tailwind's font utilities so `font-sans`, `font-serif`, and the
    * custom `font-display` alias all map to our brand stack. Without this
@@ -101,7 +48,7 @@
    * having to add `focus-visible:` utilities everywhere.
    */
   :focus-visible {
-    outline: 2px solid var(--ps-primary, #b65d3c);
+    outline: 2px solid var(--ps-primary);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -123,8 +70,8 @@
 
   body {
     @apply antialiased;
-    background-color: var(--ps-bg, #faf6f0);
-    color: var(--ps-text, #2b241f);
+    background-color: var(--ps-bg);
+    color: var(--ps-text);
     font-family: var(--font-sans-stack);
     font-size: var(--ps-base-font-size, 16px);
     line-height: 1.65;
@@ -135,7 +82,7 @@
     font-weight: 700;
     letter-spacing: 0.01em;
     line-height: 1.05;
-    color: var(--ps-text, #2b241f);
+    color: var(--ps-text);
   }
   /* Amatic SC renders narrow and tall; bump each heading up one step so the
      optical size matches Inter body copy at the same semantic level. */
@@ -161,22 +108,23 @@
 @layer components {
   /* ── Buttons ── */
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition disabled:opacity-50 disabled:cursor-not-allowed;
-    background-color: var(--ps-primary, #b65d3c);
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
     box-shadow: 0 1px 2px rgba(60, 30, 15, 0.08);
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--ps-primary-dark, var(--ps-accent, #8c4324));
+    background-color: var(--ps-primary-dark);
   }
   .btn-secondary {
     @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition;
     background-color: transparent;
-    color: var(--ps-text, #2b241f);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 20%, transparent);
+    color: var(--ps-text);
+    border: 1px solid color-mix(in srgb, var(--ps-text) 20%, transparent);
   }
   .btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 8%, transparent);
-    border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 40%, transparent);
+    background-color: color-mix(in srgb, var(--ps-primary) 8%, transparent);
+    border-color: color-mix(in srgb, var(--ps-primary) 40%, transparent);
   }
 
   /* ── Badges ── */
@@ -192,21 +140,21 @@
   /* ── Cards & surfaces ── */
   .card {
     @apply rounded-2xl overflow-hidden transition;
-    background-color: var(--ps-surface, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 8%, transparent);
+    background-color: var(--ps-surface);
+    border: 1px solid color-mix(in srgb, var(--ps-text) 8%, transparent);
   }
   /* Section-level container that groups multiple cards or controls (e.g.
      the filter panel on /koty). Shares the same neutral as `.card` so they
      visually read as one coherent surface. */
   .surface {
-    background-color: var(--ps-surface, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 6%, transparent);
+    background-color: var(--ps-surface);
+    border: 1px solid color-mix(in srgb, var(--ps-text) 6%, transparent);
     @apply rounded-2xl;
   }
   .card:hover {
     /* Anchored elevation: hairline border shift + two layered shadows
        (close/ambient and far/penumbra) instead of one heavy drop. */
-    border-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 25%, transparent);
+    border-color: color-mix(in srgb, var(--ps-primary) 25%, transparent);
     box-shadow:
       0 1px 2px rgba(60, 30, 15, 0.06),
       0 8px 24px -16px rgba(60, 30, 15, 0.22);
@@ -222,20 +170,20 @@
     font-weight: 700;
     letter-spacing: 0.01em;
   }
-  .prose-content a       { color: var(--ps-link, #8c4324); text-decoration-color: color-mix(in srgb, var(--ps-link, #8c4324) 40%, transparent); }
-  .prose-content a:hover { color: var(--ps-primary-dark, #8c4324); text-decoration-color: currentColor; }
+  .prose-content a       { color: var(--ps-link); text-decoration-color: color-mix(in srgb, var(--ps-link) 40%, transparent); }
+  .prose-content a:hover { color: var(--ps-primary-dark); text-decoration-color: currentColor; }
 
   /* ── Form controls ── */
   .input {
     @apply w-full rounded-full px-5 py-2.5 text-sm transition;
-    background-color: var(--ps-surface, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 15%, transparent);
-    color: var(--ps-text, #2b241f);
+    background-color: var(--ps-surface);
+    border: 1px solid color-mix(in srgb, var(--ps-text) 15%, transparent);
+    color: var(--ps-text);
   }
   .input:focus {
     outline: none;
-    border-color: var(--ps-primary, #b65d3c);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary, #b65d3c) 20%, transparent);
+    border-color: var(--ps-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary) 20%, transparent);
   }
 
   /* ── Scrollbar utilities ──
@@ -249,38 +197,35 @@
   .scrollbar-hide::-webkit-scrollbar { display: none; }
 
   /* ── Links ──
-     Uses --ps-link (darker terracotta) instead of raw --ps-primary so body
-     link text clears WCAG 2.1 AA (4.5:1) on cream/white surfaces. */
+     Uses --ps-link, not raw --ps-primary: themes with a light accent supply a
+     darker link colour so body text clears WCAG 2.1 AA (4.5:1). */
   .link-accent {
     @apply font-medium transition-colors;
-    color: var(--ps-link, #8c4324);
+    color: var(--ps-link);
   }
-  .link-accent:hover { color: var(--ps-primary-dark, #8c4324); }
+  .link-accent:hover { color: var(--ps-primary-dark); }
 
   /* ── Navbar ── */
   .nav-header {
-    background-color: color-mix(in srgb, var(--ps-nav-bg, #faf6f0) 92%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent);
+    background-color: color-mix(in srgb, var(--ps-nav-bg) 92%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--ps-text) 10%, transparent);
   }
   .nav-active {
-    /* Darker terracotta so active nav text meets AA against both the solid
-       nav background and the 10%-tinted pill underneath it. */
-    color: var(--ps-link, #8c4324);
-    background-color: color-mix(in srgb, var(--ps-primary, #b65d3c) 10%, transparent);
+    /* Link colour so active nav text meets AA against both the solid nav
+       background and the 10%-tinted pill underneath it. */
+    color: var(--ps-link);
+    background-color: color-mix(in srgb, var(--ps-primary) 10%, transparent);
   }
 
   /* ── Footer link hover (CSS-only, no JS) ──
-     NOTE: --ps-primary (#b65d3c) only clears 4.22:1 on white, but the
-     footer sits on --ps-footer-bg (#221b15 deep brown) where it reaches
-     ~5.9:1 and passes AA. Static audits that assume a white background
-     will flag this; the real contrast is fine. */
+     The footer is dark in every theme, so it uses the lightened accent. */
   .footer-link:hover {
-    color: var(--ps-primary, #b65d3c) !important;
+    color: var(--accent-on-dark) !important;
   }
 
   /* ── Document list row hover ── */
   .doc-list-row:hover {
-    background-color: var(--ps-primary-soft, #fbf5ee);
+    background-color: var(--ps-primary-soft);
   }
 }
 

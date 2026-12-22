@@ -157,7 +157,7 @@ export function CatBrowser({ cats, traits }: Props) {
 
         {traits.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-gray-500 mb-2">Cechy szczególne</p>
+            <p className="text-xs font-semibold text-[var(--text-muted)] mb-2">Cechy szczególne</p>
             <div className="flex flex-wrap gap-1.5">
               {traits.map((trait) => (
                 <Chip key={trait.id} active={selectedTraits.has(trait.id)} onClick={() => toggleTrait(trait.id)}>
@@ -180,7 +180,7 @@ export function CatBrowser({ cats, traits }: Props) {
               setStatuses(new Set());
               setSelectedTraits(new Set());
             }}
-            className="text-xs text-gray-400 hover:text-gray-600 underline"
+            className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] underline"
           >
             Wyczyść filtry
           </button>
@@ -195,14 +195,14 @@ export function CatBrowser({ cats, traits }: Props) {
         />
       )}
 
-      <p className="text-sm text-gray-500 mb-4">
+      <p className="text-sm text-[var(--text-muted)] mb-4">
         Znaleziono: <strong>{filtered.length}</strong> {filtered.length === 1 ? "kot" : "kotów"}
       </p>
 
       {filtered.length === 0 ? (
         <div className="text-center py-16">
           <div className="text-6xl mb-4">😿</div>
-          <p className="text-gray-500 mb-3">Nie znaleziono kotów z wybranymi filtrami.</p>
+          <p className="text-[var(--text-muted)] mb-3">Nie znaleziono kotów z wybranymi filtrami.</p>
           <button
             type="button"
             onClick={() => { setSearch(""); setCategories(new Set()); setGenders(new Set()); setStatuses(new Set()); setSelectedTraits(new Set()); }}
@@ -233,13 +233,13 @@ function SortSelect({ value, onChange }: { value: CatSort; onChange: (v: CatSort
   const chevron =
     "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232b241f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")";
   return (
-    <label className="relative inline-flex items-center gap-2 text-xs uppercase tracking-wider text-gray-500 shrink-0">
+    <label className="relative inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[var(--text-muted)] shrink-0">
       <span className="hidden sm:inline">Sortuj</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as CatSort)}
         aria-label="Sortowanie"
-        className="appearance-none rounded-full border border-black/15 bg-transparent py-2 pl-4 pr-9 text-sm text-gray-900 font-medium transition hover:border-[color:var(--ps-primary)] focus:outline-none focus:border-[color:var(--ps-primary)] focus:ring-2 focus:ring-[color:var(--ps-primary)]/25 cursor-pointer"
+        className="appearance-none rounded-full border border-[var(--border-subtle)] bg-transparent py-2 pl-4 pr-9 text-sm text-[var(--text-primary)] font-medium transition hover:border-[color:var(--ps-primary)] focus:outline-none focus:border-[color:var(--ps-primary)] focus:ring-2 focus:ring-[color:var(--ps-primary)]/25 cursor-pointer"
         style={{
           backgroundImage: chevron,
           backgroundRepeat: "no-repeat",
@@ -258,7 +258,7 @@ function SortSelect({ value, onChange }: { value: CatSort; onChange: (v: CatSort
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-xs font-semibold text-gray-500 shrink-0">{label}:</span>
+      <span className="text-xs font-semibold text-[var(--text-muted)] shrink-0">{label}:</span>
       {children}
     </div>
   );
@@ -270,7 +270,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       onClick={onClick}
       className={`badge cursor-pointer transition border ${
-        active ? "text-white border-transparent" : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"
+        active ? "text-[var(--accent-foreground)] border-transparent" : "bg-[var(--surface-1)] text-[var(--text-muted)] border-[var(--border-subtle)] hover:border-[var(--text-muted)]"
       }`}
       style={active ? { backgroundColor: "var(--ps-primary)", borderColor: "var(--ps-primary)" } : undefined}
     >

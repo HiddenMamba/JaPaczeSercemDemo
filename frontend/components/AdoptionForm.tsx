@@ -205,7 +205,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
           </p>
         </div>
 
-        <div className="bg-gray-50 rounded-xl p-4 font-mono text-sm text-gray-800 whitespace-pre-wrap border border-gray-200 mb-4 max-h-80 overflow-y-auto">
+        <div className="bg-[var(--surface-1)] rounded-xl p-4 font-mono text-sm text-[var(--text-primary)] whitespace-pre-wrap border border-[var(--border-subtle)] mb-4 max-h-80 overflow-y-auto">
           {result}
         </div>
 
@@ -223,8 +223,8 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
 
         {/* Social links */}
         {socialLinks.length > 0 && (
-          <div className="border rounded-xl p-5 mb-6" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)", borderColor: "var(--ps-primary-muted,#ffe8db)" }}>
-            <p className="font-semibold text-gray-800 mb-3">Wyślij wiadomość przez media społecznościowe:</p>
+          <div className="border rounded-xl p-5 mb-6" style={{ backgroundColor: "var(--ps-primary-soft)", borderColor: "var(--ps-primary-muted)" }}>
+            <p className="font-semibold text-[var(--text-primary)] mb-3">Wyślij wiadomość przez media społecznościowe:</p>
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((link) => (
                 <a
@@ -239,7 +239,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                 </a>
               ))}
             </div>
-            <p className="text-xs text-gray-400 mt-3">
+            <p className="text-xs text-[var(--text-muted)] mt-3">
               Skopiuj wiadomość i wklej ją w wiadomości prywatnej.
             </p>
           </div>
@@ -247,7 +247,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
 
         <button
           onClick={() => { setResult(null); setAnswers({}); }}
-          className="text-sm text-gray-500 hover:text-gray-700 underline"
+          className="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] underline"
         >
           ← Wróć do formularza
         </button>
@@ -259,14 +259,14 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       {catName && (
-        <div className="border rounded-xl px-4 py-3 text-sm font-medium" style={{ backgroundColor: "var(--ps-primary-soft,#fff8f4)", borderColor: "var(--ps-primary-muted,#ffe8db)", color: "var(--ps-primary-text,#9a3210)" }}>
+        <div className="border rounded-xl px-4 py-3 text-sm font-medium" style={{ backgroundColor: "var(--ps-primary-soft)", borderColor: "var(--ps-primary-muted)", color: "var(--ps-primary-text)" }}>
           🐱 Formularz dla: <strong>{catName}</strong>
         </div>
       )}
 
       {activeQuestions.map((q) => (
         <div key={q.id}>
-          <label className="block text-sm font-semibold text-gray-800 mb-2">
+          <label className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
             {q.question}
             {q.required && <span className="ml-1" style={{ color: "var(--ps-primary)" }}>*</span>}
           </label>
@@ -303,7 +303,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                     onChange={() => setAnswer(q.id, opt.value)}
                     className="w-4 h-4 shrink-0" style={{ accentColor: "var(--ps-primary)" } as React.CSSProperties}
                   />
-                  <span className="text-sm text-gray-700 group-hover:text-gray-900">{opt.label}</span>
+                  <span className="text-sm text-[var(--text-primary)] group-hover:text-[var(--text-primary)]">{opt.label}</span>
                 </label>
               ))}
             </div>
@@ -319,7 +319,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
                     type="button"
                     onClick={() => toggleMulti(q.id, opt.value)}
                     className={`badge cursor-pointer border transition ${
-                      selected ? "text-white border-transparent" : "bg-white text-gray-600 border-gray-200"
+                      selected ? "text-[var(--accent-foreground)] border-transparent" : "bg-[var(--surface-1)] text-[var(--text-muted)] border-[var(--border-subtle)]"
                     }`}
                     style={selected ? { backgroundColor: "var(--ps-primary)", borderColor: "var(--ps-primary)" } : undefined}
                   >
@@ -336,11 +336,11 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
         </div>
       ))}
 
-      <div className="pt-4 border-t border-gray-100">
+      <div className="pt-4 border-t border-[var(--border-subtle)]">
         <button type="submit" className="btn-primary w-full justify-center py-4 text-base">
           Wygeneruj wiadomość →
         </button>
-        <p className="text-xs text-gray-400 text-center mt-2">
+        <p className="text-xs text-[var(--text-muted)] text-center mt-2">
           Formularz wygeneruje gotową wiadomość do skopiowania i wysłania do nas.
         </p>
       </div>

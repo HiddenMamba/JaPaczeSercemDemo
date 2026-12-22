@@ -20,7 +20,7 @@ export default async function AdoptujPage({ searchParams }: Props) {
   return (
     <div className="section max-w-2xl mx-auto">
       <h1 className="text-4xl mb-3">Formularz adopcyjny</h1>
-      <p className="text-gray-500 mb-10">Wypełnij formularz, a wygenerujemy gotową wiadomość do wysłania.</p>
+      <p className="text-[var(--text-muted)] mb-10">Wypełnij formularz, a wygenerujemy gotową wiadomość do wysłania.</p>
       <AdoptionForm
         questions={questions}
         catName={selectedCat?.name ?? null}

@@ -31,7 +31,7 @@ function CatCardImpl({ cat }: Props) {
   return (
     <>
       <div className="card group cursor-pointer" onClick={() => setSlideoutOpen(true)}>
-        <div className="aspect-[4/3] relative bg-stone-100 overflow-hidden">
+        <div className="aspect-[4/3] relative bg-[var(--interactive)] overflow-hidden">
           {mainPhoto ? (
             <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
               <Image
@@ -43,7 +43,7 @@ function CatCardImpl({ cat }: Props) {
               />
             </LightboxTrigger>
           ) : (
-            <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
+            <CatPlaceholder className="w-full h-full text-[var(--text-muted)]" label={cat.name} />
           )}
           <div className="absolute top-3 left-3 pointer-events-none">
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
@@ -52,13 +52,13 @@ function CatCardImpl({ cat }: Props) {
 
         <div className="p-5">
           <div className="flex items-baseline justify-between gap-3 mb-3">
-            <h3 className="leading-tight text-gray-900">{cat.name}</h3>
-            <span className="text-xs uppercase tracking-wider text-gray-500 shrink-0">
+            <h3 className="leading-tight text-[var(--text-primary)]">{cat.name}</h3>
+            <span className="text-xs uppercase tracking-wider text-[var(--text-muted)] shrink-0">
               {CATEGORY_LABELS[cat.category]}
             </span>
           </div>
 
-          <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">
+          <p className="text-xs uppercase tracking-wider text-[var(--text-muted)] mb-3">
             {GENDER_LABELS[cat.gender]}
             {ageLabel && <span> · {ageLabel}</span>}
           </p>
@@ -75,12 +75,12 @@ function CatCardImpl({ cat }: Props) {
                 </span>
               ))}
               {cat.traits.length > 3 && (
-                <span className="badge bg-stone-100 text-stone-600 text-xs">+{cat.traits.length - 3}</span>
+                <span className="badge bg-[var(--interactive)] text-[var(--text-primary)] text-xs">+{cat.traits.length - 3}</span>
               )}
             </div>
           )}
 
-          <p className="text-sm text-gray-600 line-clamp-2">{cat.description}</p>
+          <p className="text-sm text-[var(--text-muted)] line-clamp-2">{cat.description}</p>
 
           <div className="mt-5 flex gap-3">
             <button

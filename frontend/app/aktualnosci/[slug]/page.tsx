@@ -40,7 +40,7 @@ export default async function ArticlePage({ params }: Props) {
       </Link>
 
       {article.cover_image && (
-        <div className="aspect-video relative bg-gray-100 rounded-2xl overflow-hidden mb-8">
+        <div className="aspect-video relative bg-[var(--interactive)] rounded-2xl overflow-hidden mb-8">
           <Image
             src={assetUrl(article.cover_image.id)}
             alt={article.title}
@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       )}
 
-      <p className="text-sm text-gray-400 mb-3">Opublikowano {publishedDate}</p>
+      <p className="text-sm text-[var(--text-muted)] mb-3">Opublikowano {publishedDate}</p>
       <h1 className="text-3xl mb-6">{article.title}</h1>
 
       <div

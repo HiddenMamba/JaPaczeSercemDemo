@@ -52,25 +52,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     getPageStyle(),
   ]);
   const logoUrl = siteSettings.logo ? assetUrl(siteSettings.logo.id) : null;
-  const styleVars = buildStyleVars(pageStyle);
 
-  // Inject CSS vars as a <style> block so they apply before first paint (no flash)
-  const cssVarBlock = Object.entries(styleVars).length > 0
-    ? `:root{${Object.entries(styleVars).map(([k, v]) => `${k}:${v}`).join(";")}}`
-    : "";
+  // Inject CSS vars as a <style> block so they apply before first paint (no
+  // flash). `html:root` outranks the plain `:root` defaults in the stylesheets.
+  const cssVarBlock = `html:root{${Object.entries(buildStyleVars(pageStyle)).map(([k, v]) => `${k}:${v}`).join(";")}}`;
 
   return (
     <html lang="pl">
       <head>
-        {cssVarBlock && (
-          <style dangerouslySetInnerHTML={{ __html: cssVarBlock }} />
-        )}
+        <style dangerouslySetInnerHTML={{ __html: cssVarBlock }} />
       </head>
       <body
         className={`${amaticSc.variable} ${inter.variable} font-sans`}
         suppressHydrationWarning
       >
-        <div className="min-h-screen flex flex-col bg-[var(--ps-bg,#ffffff)] text-[var(--ps-text,#111827)] antialiased">
+        <div className="min-h-screen flex flex-col bg-[var(--ps-bg)] text-[var(--ps-text)] antialiased">
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 btn-primary z-50"

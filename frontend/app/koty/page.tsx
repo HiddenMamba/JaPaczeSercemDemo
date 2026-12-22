@@ -20,7 +20,7 @@ export default async function KotyPage() {
           <h1>{page?.title ?? "Adoptuj kota"}</h1>
           {page?.content && (
             <div
-              className="prose-content mt-3 text-gray-600 leading-relaxed"
+              className="prose-content mt-3 text-[var(--text-muted)] leading-relaxed"
               dangerouslySetInnerHTML={{ __html: page.content }}
             />
           )}

@@ -19,7 +19,7 @@ export function CatPhotoGallery({ photos, name }: Props) {
   return (
     <>
       <div>
-        <div className="aspect-[4/3] relative bg-gray-100 rounded-2xl overflow-hidden mb-3">
+        <div className="aspect-[4/3] relative bg-[var(--interactive)] rounded-2xl overflow-hidden mb-3">
           {mainPhoto ? (
             <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
               <Image
@@ -38,7 +38,7 @@ export function CatPhotoGallery({ photos, name }: Props) {
         {thumbs.length > 0 && (
           <div className="grid grid-cols-4 gap-2">
             {thumbs.map((photo, i) => (
-              <div key={photo.id} className="aspect-square relative rounded-lg overflow-hidden bg-gray-100">
+              <div key={photo.id} className="aspect-square relative rounded-lg overflow-hidden bg-[var(--interactive)]">
                 <LightboxTrigger onOpen={() => setLightboxIndex(i + 1)} className="absolute inset-0">
                   <Image
                     src={assetUrl(photo.id)}

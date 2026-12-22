@@ -139,7 +139,6 @@ Set-Singleton -Ctx $ctx -Collection "site_settings" -Payload @{
   site_name                   = "Ja Pacze Sercem"
   tagline                     = "Daj kotu dom na zawsze"
   banner_enabled              = $false
-  banner_color                = "orange"
   cats_adopted_before_website = 47
   contact_form_enabled        = $true
   contact_email_visible       = $false

@@ -26,9 +26,9 @@ export default async function ForeverHomePage() {
     <section className="section">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-sm font-medium uppercase tracking-wider text-gray-500">Galeria</p>
+          <p className="text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">Galeria</p>
           <h1 className="mt-1">Koty w domach stałych</h1>
-          <p className="mt-3 max-w-2xl text-gray-600 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-[var(--text-muted)] leading-relaxed">
             Nasi podopieczni, którzy znaleźli już swoje miejsce na zawsze. Kliknij w zdjęcie,
             aby poznać ich historię.
           </p>
@@ -47,9 +47,9 @@ export default async function ForeverHomePage() {
 
       {foreverHomePhotos.length > 0 && (
         <div className="mt-20">
-          <div className="mb-6 border-b border-black/10 pb-4">
+          <div className="mb-6 border-b border-[var(--border-subtle)] pb-4">
             <h2>Zdjęcia z nowych domów</h2>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
               Zdjęcia nadesłane przez rodziny adopcyjne.
             </p>
           </div>

@@ -12,11 +12,11 @@ export default async function AktualnosciPage() {
 
   return (
     <div className="section">
-      <div className="mb-10 border-b border-black/10 pb-6">
+      <div className="mb-10 border-b border-[var(--border-subtle)] pb-6">
         <h1>{page?.title ?? "Aktualności"}</h1>
         {page?.content && (
           <div
-            className="prose-content mt-3 max-w-2xl text-gray-600 leading-relaxed"
+            className="prose-content mt-3 max-w-2xl text-[var(--text-muted)] leading-relaxed"
             dangerouslySetInnerHTML={{ __html: page.content }}
           />
         )}

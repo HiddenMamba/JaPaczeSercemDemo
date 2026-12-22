@@ -58,32 +58,32 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               onClick={onClose}
             />
           <motion.div
-            className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col overflow-y-auto"
+            className="fixed right-0 top-0 h-full w-full max-w-md bg-[var(--surface-1)] z-50 shadow-2xl flex flex-col overflow-y-auto"
             initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
           >
             <div
               className="sticky top-0 border-b px-6 py-4 flex items-center justify-between z-10"
               style={{
-                backgroundColor: "var(--ps-bg, #faf6f0)",
-                borderColor: "color-mix(in srgb, var(--ps-text, #2b241f) 10%, transparent)",
+                backgroundColor: "var(--ps-bg)",
+                borderColor: "color-mix(in srgb, var(--ps-text) 10%, transparent)",
               }}
             >
               <h2 className="text-2xl">{cat.name}</h2>
-              <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 transition text-gray-500" aria-label="Zamknij">
+              <button onClick={onClose} className="p-2 rounded-full hover:bg-[var(--interactive)] transition text-[var(--text-muted)]" aria-label="Zamknij">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            <div className="aspect-[4/3] relative bg-stone-100 shrink-0">
+            <div className="aspect-[4/3] relative bg-[var(--interactive)] shrink-0">
               {mainPhoto ? (
                 <LightboxTrigger onOpen={() => setLightboxIndex(0)} className="absolute inset-0">
                   <Image src={assetUrl(mainPhoto.id)} alt={cat.name} fill className="object-cover" sizes="448px" />
                 </LightboxTrigger>
               ) : (
-                <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
+                <CatPlaceholder className="w-full h-full text-[var(--text-muted)]" label={cat.name} />
               )}
               <div className="absolute top-3 left-3 pointer-events-none">
                 <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
@@ -91,7 +91,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
             </div>
 
             <div className="p-6 flex-1">
-              <p className="text-xs uppercase tracking-wider text-gray-500 mb-5">
+              <p className="text-xs uppercase tracking-wider text-[var(--text-muted)] mb-5">
                 {CATEGORY_LABELS[cat.category]} · {GENDER_LABELS[cat.gender]}
                 {cat.date_of_birth && (
                   <> · {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.</>
@@ -100,7 +100,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
 
               {cat.traits.length > 0 && (
                 <div className="mb-6">
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Cechy szczególne</p>
+                  <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-2">Cechy szczególne</p>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.traits.map((trait) => (
                       <span
@@ -115,11 +115,11 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 </div>
               )}
 
-              <p className="text-gray-700 leading-relaxed mb-4">{cat.description}</p>
+              <p className="text-[var(--text-primary)] leading-relaxed mb-4">{cat.description}</p>
 
               {cat.story && (
                 <blockquote
-                  className="border-l-2 pl-4 italic text-gray-700 text-sm leading-relaxed my-6"
+                  className="border-l-2 pl-4 italic text-[var(--text-primary)] text-sm leading-relaxed my-6"
                   style={{ borderColor: "var(--ps-primary)" }}
                 >
                   {cat.story}
@@ -129,7 +129,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
               {cat.photos.length > 1 && (
                 <div className="grid grid-cols-4 gap-2 mb-6">
                   {cat.photos.slice(1, 5).map((photo, i) => (
-                    <div key={photo.id} className="aspect-square relative rounded-lg overflow-hidden bg-gray-100">
+                    <div key={photo.id} className="aspect-square relative rounded-lg overflow-hidden bg-[var(--interactive)]">
                       <LightboxTrigger onOpen={() => setLightboxIndex(i + 1)} className="absolute inset-0">
                         <Image src={assetUrl(photo.id)} alt={cat.name} fill className="object-cover" sizes="100px" />
                       </LightboxTrigger>

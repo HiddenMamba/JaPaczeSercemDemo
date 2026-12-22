@@ -39,7 +39,7 @@ export function ForeverHomeGallery({ photos }: Props) {
 
   if (photos.length === 0) {
     return (
-      <div className="rounded-[2rem] border border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center text-gray-500">
+      <div className="rounded-[2rem] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-1)] px-6 py-12 text-center text-[var(--text-muted)]">
         Brak opublikowanych zdjęć z domów stałych.
       </div>
     );
@@ -53,7 +53,7 @@ export function ForeverHomeGallery({ photos }: Props) {
 
           return (
             <div key={item.id} className="w-full">
-              <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-gray-100">
+              <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-[var(--interactive)]">
                 <LightboxTrigger onOpen={() => setLightboxIndex(index)} className="absolute inset-0">
                   <Image
                     src={assetUrl(item.photo.id)}
@@ -65,7 +65,7 @@ export function ForeverHomeGallery({ photos }: Props) {
                 </LightboxTrigger>
 
                 {publishedAt && (
-                  <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-gray-700 shadow-sm pointer-events-none">
+                  <div className="absolute top-3 left-3 rounded-full bg-[var(--surface-1)]/90 px-3 py-1 text-[11px] font-medium text-[var(--text-primary)] shadow-sm pointer-events-none">
                     {publishedAt}
                   </div>
                 )}

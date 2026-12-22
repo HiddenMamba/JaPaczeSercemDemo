@@ -3,8 +3,8 @@
 # directus/patch-page-style.sh
 #
 # Safe incremental patch for existing Directus instances.
-# Adds the page_style collection + fields + permissions WITHOUT touching
-# existing collections, data, or permissions.
+# Adds the page_style collection + theme field + permissions. Removes the old
+# page_style colour pickers together with their saved values.
 #
 # Also updates cat_traits.icon to the emoji dropdown interface.
 #
@@ -88,6 +88,20 @@ add_field() {
   fi
 }
 
+update_field() {
+  local COLLECTION="$1"
+  local FIELD="$2"
+  local PAYLOAD="$3"
+
+  RESULT=$(api -X PATCH "$BASE_URL/fields/$COLLECTION/$FIELD" -d "$PAYLOAD")
+  if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); exit(0 if 'data' in d else 1)" 2>/dev/null; then
+    ok "$COLLECTION.$FIELD updated"
+  else
+    fail "$COLLECTION.$FIELD update failed: $(echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('errors',[{}])[0].get('message','?'))" 2>/dev/null)"
+    exit 1
+  fi
+}
+
 delete_field() {
   local COLLECTION="$1"
   local FIELD="$2"
@@ -123,7 +137,7 @@ else
     "collection": "page_style",
     "meta": {
       "icon": "palette",
-      "note": "Styl strony – kolory i podstawowa typografia (singleton)",
+      "note": "Styl strony – motyw kolorystyczny i rozmiar tekstu (singleton)",
       "display_template": "Styl strony",
       "singleton": true,
       "translations": [{"language":"pl-PL","translation":"Styl strony"}]
@@ -142,52 +156,22 @@ fi
 echo ""
 echo "=== 2. page_style fields ==="
 
-add_field "page_style" "primary_color" '{
-  "field":"primary_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Główny kolor marki – przyciski, akcenty","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor główny"}]}}'
+# Theme choices are defined once, in schema-snapshot.json. The PATCH refreshes
+# the dropdown on instances where the field already exists.
+THEME_FIELD=$(python3 - "$(dirname "${BASH_SOURCE[0]}")/schema-snapshot.json" <<'PY'
+import json, sys
+fields = json.load(open(sys.argv[1], encoding="utf-8"))["fields"]
+print(json.dumps(next(f for f in fields if f["collection"] == "page_style" and f["field"] == "theme")))
+PY
+)
+add_field "page_style" "theme" "$THEME_FIELD"
+update_field "page_style" "theme" "$THEME_FIELD"
 
-add_field "page_style" "secondary_color" '{
-  "field":"secondary_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor pomocniczy – tła sekcji","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor pomocniczy"}]}}'
-
-add_field "page_style" "accent_color" '{
-  "field":"accent_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor akcentu – hover, ramki","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor akcentu"}]}}'
-
-add_field "page_style" "background_color" '{
-  "field":"background_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor tła strony","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor tła"}]}}'
-
-add_field "page_style" "text_color" '{
-  "field":"text_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor tekstu","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor tekstu"}]}}'
-
-add_field "page_style" "nav_background_color" '{
-  "field":"nav_background_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor tła nawigacji","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor tła nawigacji"}]}}'
-
-add_field "page_style" "footer_background_color" '{
-  "field":"footer_background_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor tła stopki","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor tła stopki"}]}}'
-
-# Shared surface used by cards, inputs, filter panels — one neutral so UI
-# panels don't fight each other. Default fallback (white) lives in globals.css.
-add_field "page_style" "surface_color" '{
-  "field":"surface_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Kolor powierzchni kart i formularzy (domyślnie biały)","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Kolor powierzchni (karty, formularze)"}]}}'
-
-add_field "page_style" "surface_alt_color" '{
-  "field":"surface_alt_color","type":"string","schema":{"is_nullable":true},
-  "meta":{"interface":"select-color","note":"Alternatywny kolor powierzchni dla sekcji grupowanych","width":"half",
-  "translations":[{"language":"pl-PL","translation":"Alternatywny kolor powierzchni"}]}}'
+# Free-form colour pickers replaced by themes. Removes their saved values too.
+for f in primary_color secondary_color accent_color background_color text_color \
+         nav_background_color footer_background_color surface_color surface_alt_color; do
+  delete_field "page_style" "$f"
+done
 
 delete_field "page_style" "page_font"
 delete_field "page_style" "heading_font"
@@ -283,4 +267,4 @@ echo "  cat_traits.icon now shows emoji picker"
 echo ""
 echo "  Next steps:"
 echo "  1. Deploy your updated frontend (Vercel will auto-deploy from git)"
-echo "  2. Go to Directus admin → Styl strony to set colours and base text size"
+echo "  2. Go to Directus admin → Styl strony to pick a theme and base text size"

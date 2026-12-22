@@ -46,7 +46,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
             // Fixed-size wrapper keeps horizontal layout stable so the CTA
             // button next to the logo never wraps when no image is set.
             <CatPlaceholder
-              className="h-9 w-9 shrink-0 text-[color:var(--ps-primary,#b65d3c)]"
+              className="h-9 w-9 shrink-0 text-[color:var(--ps-primary)]"
               label={siteName}
             />
           )}
@@ -68,7 +68,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
                 <Link
                   href={item.url}
                   className={`px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${
-                    isActive ? "nav-active" : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                    isActive ? "nav-active" : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--interactive)]"
                   }`}
                 >
                   {item.label}
@@ -87,7 +87,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
             Adoptuj kota
           </Link>
           <button
-            className="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100"
+            className="lg:hidden p-2 rounded-lg text-[var(--text-muted)] hover:bg-[var(--interactive)]"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Otwórz menu"
           >
@@ -104,13 +104,13 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-100 px-4 py-3" style={{ backgroundColor: "var(--ps-nav-bg, #ffffff)" }}>
+        <div className="lg:hidden border-t border-[var(--border-subtle)] px-4 py-3" style={{ backgroundColor: "var(--ps-nav-bg)" }}>
           <div className="space-y-1">
             {navItems.map((item) => (
               <Link
                 key={item.id}
                 href={item.url}
-                className="block px-4 py-2 rounded-lg text-sm font-medium text-gray-700 transition hover:text-white"
+                className="block px-4 py-2 rounded-lg text-sm font-medium text-[var(--text-primary)] transition hover:text-[var(--accent-foreground)]"
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = "var(--ps-primary)"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = ""; }}
                 onClick={() => setMobileOpen(false)}
@@ -120,7 +120,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
             ))}
           </div>
 
-          <div className="mt-4 border-t border-gray-100 pt-4">
+          <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
             <Link
               href="/koty"
               className="btn-primary flex w-full justify-center py-3 text-sm"

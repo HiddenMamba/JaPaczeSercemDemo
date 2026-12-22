@@ -55,7 +55,7 @@ export default async function CatPage({ params, searchParams }: Props) {
             <span className={`badge-${cat.status}`}>{STATUS_LABELS[cat.status]}</span>
           </div>
 
-          <p className="text-xs uppercase tracking-wider text-gray-500 mb-6">
+          <p className="text-xs uppercase tracking-wider text-[var(--text-muted)] mb-6">
             {CATEGORY_LABELS[cat.category]} · {GENDER_LABELS[cat.gender]}
             {cat.date_of_birth && (
               <> · {cat.age_years > 0 ? `${cat.age_years} l. ` : ""}{cat.age_months} mies.</>
@@ -64,7 +64,7 @@ export default async function CatPage({ params, searchParams }: Props) {
 
           {cat.traits.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Cechy szczególne</p>
+              <p className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-2">Cechy szczególne</p>
               <div className="flex flex-wrap gap-1.5">
                 {cat.traits.map((trait) => (
                   <span
@@ -79,11 +79,11 @@ export default async function CatPage({ params, searchParams }: Props) {
             </div>
           )}
 
-          <p className="text-gray-700 leading-relaxed mb-4">{cat.description}</p>
+          <p className="text-[var(--text-primary)] leading-relaxed mb-4">{cat.description}</p>
 
           {cat.story && (
             <blockquote
-              className="border-l-2 pl-4 italic text-gray-700 text-sm leading-relaxed my-6"
+              className="border-l-2 pl-4 italic text-[var(--text-primary)] text-sm leading-relaxed my-6"
               style={{ borderColor: "var(--ps-primary)" }}
             >
               {cat.story}
@@ -100,9 +100,9 @@ export default async function CatPage({ params, searchParams }: Props) {
 
       {cat.status === "adopted" && cat.forever_home_photos.length > 0 && (
         <section className="mt-16">
-          <div className="mb-6 border-b border-black/10 pb-4">
+          <div className="mb-6 border-b border-[var(--border-subtle)] pb-4">
             <h2 className="text-2xl">Zdjęcia z domu stałego</h2>
-            <p className="text-gray-500 mt-2">
+            <p className="text-[var(--text-muted)] mt-2">
               Zobacz, jak {cat.name} odnalazł się już w swoim nowym domu.
             </p>
           </div>

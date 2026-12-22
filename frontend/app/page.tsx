@@ -35,13 +35,13 @@ export default async function HomePage() {
       {/* ── Hero ── */}
       <section className="relative py-24 px-4 sm:px-6 lg:px-8">
         <div className="relative max-w-3xl mx-auto text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-gray-500">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
             {content.hero_eyebrow}
           </p>
           <h1 className="tracking-tight mt-4 mb-6">
             {content.hero_title}
           </h1>
-          <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto leading-relaxed">
+          <p className="text-lg text-[var(--text-muted)] mb-10 max-w-xl mx-auto leading-relaxed">
             {content.hero_subtitle}
           </p>
           <div className="flex flex-col items-center gap-4">
@@ -60,7 +60,7 @@ export default async function HomePage() {
 
       {/* ── Featured Cats ── */}
       <section className="section">
-        <div className="flex items-end justify-between mb-10 border-b border-black/10 pb-4">
+        <div className="flex items-end justify-between mb-10 border-b border-[var(--border-subtle)] pb-4">
           <h2 className="text-3xl">{content.featured_cats_heading}</h2>
           <Link href="/koty" className="link-accent text-sm">
             Wszystkie koty →
@@ -78,7 +78,7 @@ export default async function HomePage() {
       {/* ── Latest News ── */}
       {articles.length > 0 && (
         <section className="section">
-          <div className="flex items-end justify-between mb-10 border-b border-black/10 pb-4">
+          <div className="flex items-end justify-between mb-10 border-b border-[var(--border-subtle)] pb-4">
             <h2 className="text-3xl">{content.news_heading}</h2>
             <Link href="/aktualnosci" className="link-accent text-sm">
               Wszystkie aktualności →
@@ -96,8 +96,8 @@ export default async function HomePage() {
       <section
         className="border-y py-16 px-4"
         style={{
-          backgroundColor: "var(--ps-primary-soft, #fbf5ee)",
-          borderColor: "color-mix(in srgb, var(--ps-text, #2b241f) 8%, transparent)",
+          backgroundColor: "var(--ps-primary-soft)",
+          borderColor: "color-mix(in srgb, var(--ps-text) 8%, transparent)",
         }}
       >
         <div className={`max-w-4xl mx-auto grid gap-10 text-center ${yearsActive ? "grid-cols-3" : "grid-cols-2"}`}>
@@ -109,10 +109,10 @@ export default async function HomePage() {
 
       {/* ── Forever Home (always last) ── */}
       <section className="section">
-        <div className="flex items-end justify-between gap-4 mb-10 border-b border-black/10 pb-4">
+        <div className="flex items-end justify-between gap-4 mb-10 border-b border-[var(--border-subtle)] pb-4">
           <div>
             <h2 className="text-3xl">{content.forever_home_heading}</h2>
-            <p className="text-sm text-gray-500 mt-1">{content.forever_home_subtitle}</p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">{content.forever_home_subtitle}</p>
           </div>
           <Link href="/koty-w-domach-stalych" className="link-accent text-sm shrink-0">
             Wszystkie zdjęcia →
@@ -130,7 +130,7 @@ function Stat({ value, label }: { value: string; label: string }) {
       <div className="font-serif text-5xl" style={{ color: "var(--ps-primary)" }}>
         {value}
       </div>
-      <div className="text-gray-600 mt-2 text-sm uppercase tracking-wider">{label}</div>
+      <div className="text-[var(--text-muted)] mt-2 text-sm uppercase tracking-wider">{label}</div>
     </div>
   );
 }

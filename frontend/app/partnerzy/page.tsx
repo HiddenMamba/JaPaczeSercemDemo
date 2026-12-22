@@ -14,7 +14,7 @@ export default async function PartnerzyPage() {
   return (
     <div className="section max-w-4xl mx-auto">
       <h1 className="text-4xl mb-3">Partnerzy</h1>
-      <p className="text-gray-500 mb-10">Organizacje i firmy, które wspierają naszą misję.</p>
+      <p className="text-[var(--text-muted)] mb-10">Organizacje i firmy, które wspierają naszą misję.</p>
 
       {page?.content && (
         <div
@@ -24,7 +24,7 @@ export default async function PartnerzyPage() {
       )}
 
       {partners.length === 0 ? (
-        <div className="rounded-2xl p-10 text-center text-gray-500" style={{ backgroundColor: "var(--ps-primary-soft)" }}>
+        <div className="rounded-2xl p-10 text-center text-[var(--text-muted)]" style={{ backgroundColor: "var(--ps-primary-soft)" }}>
           <p>Informacje o partnerach zostaną wkrótce dodane.</p>
         </div>
       ) : (
@@ -43,7 +43,7 @@ export default async function PartnerzyPage() {
               <h3 className="text-lg mb-2">{partner.name}</h3>
 
               {partner.description && (
-                <p className="text-gray-500 text-sm mb-4 flex-1">{partner.description}</p>
+                <p className="text-[var(--text-muted)] text-sm mb-4 flex-1">{partner.description}</p>
               )}
 
               {partner.url && (

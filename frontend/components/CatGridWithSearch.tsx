@@ -52,7 +52,7 @@ export function CatGridWithSearch({
 
   if (cats.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-black/15 px-6 py-16 text-center text-gray-500">
+      <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] px-6 py-16 text-center text-[var(--text-muted)]">
         {emptyLabel}
       </div>
     );
@@ -72,7 +72,7 @@ export function CatGridWithSearch({
         />
       </div>
 
-      <p className="text-sm text-gray-500 mb-6">
+      <p className="text-sm text-[var(--text-muted)] mb-6">
         {filtered.length === 0
           ? "Nie znaleziono kotów o takim imieniu."
           : `${filtered.length} ${filtered.length === 1 ? "kot" : "kotów"}${countSuffix ? " " + countSuffix : ""}.`}
@@ -115,10 +115,10 @@ function CatTile({ cat, caption, onOpen }: TileProps) {
     <button
       type="button"
       onClick={onOpen}
-      className="group flex flex-col items-stretch text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ps-primary,#b65d3c)] rounded-xl"
+      className="group flex flex-col items-stretch text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ps-primary)] rounded-xl"
       aria-label={`Otwórz profil kota ${cat.name}`}
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-stone-100 shadow-sm ring-1 ring-stone-200 transition group-hover:shadow-md group-hover:-translate-y-0.5">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-[var(--interactive)] shadow-sm ring-1 ring-[var(--border-subtle)] transition group-hover:shadow-md group-hover:-translate-y-0.5">
         {photo ? (
           <Image
             src={assetUrl(photo.id)}
@@ -128,13 +128,13 @@ function CatTile({ cat, caption, onOpen }: TileProps) {
             sizes="(min-width:1280px) 20vw, (min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
           />
         ) : (
-          <CatPlaceholder className="w-full h-full text-stone-400" label={cat.name} />
+          <CatPlaceholder className="w-full h-full text-[var(--text-muted)]" label={cat.name} />
         )}
       </div>
 
       <div className="mt-3 text-center">
-        <p className="font-display text-2xl leading-tight text-gray-900">{cat.name}</p>
-        {caption && <p className="text-xs text-gray-500 mt-0.5">{caption}</p>}
+        <p className="font-display text-2xl leading-tight text-[var(--text-primary)]">{cat.name}</p>
+        {caption && <p className="text-xs text-[var(--text-muted)] mt-0.5">{caption}</p>}
       </div>
     </button>
   );

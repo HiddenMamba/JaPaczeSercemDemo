@@ -1,0 +1,30 @@
+/*
+ * ─── Theme tokens ─────────────────────────────────────────────────────────────
+ * Maps the `--ps-*` colours of the active theme onto semantic tokens. The
+ * values themselves live in `lib/themes.ts` and are written by
+ * `app/layout.tsx` on every request, so no colour is repeated here.
+ *
+ * Components should use the semantic tokens, never raw hex.
+ */
+:root {
+  /* Tints and shades derived from the theme accent. */
+  --ps-primary-dark:  color-mix(in srgb, var(--ps-link) 85%, black);
+  --ps-primary-soft:  color-mix(in srgb, var(--ps-primary) 8%, var(--ps-bg));
+  --ps-primary-muted: color-mix(in srgb, var(--ps-primary) 14%, var(--ps-bg));
+  --ps-primary-text:  var(--ps-text);
+  --ps-nav-bg:        var(--ps-bg);
+
+  --surface-0:         var(--ps-bg);
+  --surface-1:         var(--ps-surface);
+  --surface-elevated:  var(--ps-surface-alt);
+  --interactive:       var(--ps-interactive);
+  --text-primary:      var(--ps-text);
+  --text-muted:        var(--ps-text-muted);
+  --border-subtle:     var(--ps-border);
+  --accent:            var(--ps-primary);
+  --accent-foreground: var(--ps-accent-foreground);
+  --focus:             var(--ps-primary);
+
+  /* Dark accents (navy, burgundy, graphite) vanish on the footer; lighten. */
+  --accent-on-dark:    color-mix(in srgb, var(--ps-primary) 45%, white);
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ── Patch site_settings on an existing Directus instance ──────────────────────
-# Adds newer optional fields without touching existing content.
+# Adds newer optional fields and removes the retired banner_color field.
 #
 # Usage:
 #   DIRECTUS_URL=https://your-cms.onrender.com \
@@ -71,6 +71,27 @@ patch_field() {
     ok "$COLLECTION.$FIELD updated"
   else
     fail "$COLLECTION.$FIELD update failed: $(echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('errors',[{}])[0].get('message','?'))" 2>/dev/null)"
+    exit 1
+  fi
+}
+
+delete_field() {
+  local COLLECTION="$1"
+  local FIELD="$2"
+
+  EXISTS=$(api "$DIRECTUS_URL/fields/$COLLECTION/$FIELD" \
+    | python3 -c "import sys,json; d=json.load(sys.stdin); print('yes' if 'data' in d else 'no')" 2>/dev/null)
+
+  if [ "$EXISTS" != "yes" ]; then
+    warn "$COLLECTION.$FIELD already removed"
+    return
+  fi
+
+  RESULT=$(api -X DELETE "$DIRECTUS_URL/fields/$COLLECTION/$FIELD")
+  if [ -z "$RESULT" ]; then
+    ok "$COLLECTION.$FIELD removed"
+  else
+    fail "$COLLECTION.$FIELD removal failed: $(echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('errors',[{}])[0].get('message','?'))" 2>/dev/null)"
     exit 1
   fi
 }
@@ -148,6 +169,9 @@ patch_field "site_settings" "not_found_image" '{
 }'
 
 ensure_relation "site_settings" "not_found_image" "directus_files" "SET NULL"
+
+# The banner now follows the site theme (page_style.theme).
+delete_field "site_settings" "banner_color"
 
 echo ""
 echo -e "${GREEN}=== Done! ===${NC}"
