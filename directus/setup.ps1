@@ -140,8 +140,7 @@ Set-Singleton -Ctx $ctx -Collection "site_settings" -Payload @{
   tagline                     = "Daj kotu dom na zawsze"
   banner_enabled              = $false
   cats_adopted_before_website = 47
-  contact_form_enabled        = $true
-  contact_email_visible       = $false
+  contact_email_visible       = $true
   founded_year                = 2020
 }
 

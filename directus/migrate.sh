@@ -36,7 +36,7 @@ PATCHES=(
   "patch-page-style.sh"           # page_style collection + theme field (drops old colour pickers)
   "patch-cat-status.sh"           # drop legacy `reserved` status
   "patch-forever-home-photos.sh"  # forever_home_photos collection
-  "patch-site-settings.sh"        # not_found_image, drops banner_color
+  "patch-site-settings.sh"        # not_found_image, drops banner_color + contact form switch
   "patch-menu-items.sh"           # reconcile top-bar links
   "patch-page-content.sh"         # per-page copy singletons (homepage/koty/aktualnosci/wesprzyj/kontakt)
   "patch-labels.sh"               # Polish labels (must run after all collections exist)

@@ -1,4 +1,4 @@
-import { getAdoptionQuestions, getCat, getSocialLinks } from "@/lib/directus";
+import { getAdoptionQuestions, getCat, getSiteSettings, getSocialLinks } from "@/lib/directus";
 import { AdoptionForm } from "@/components/AdoptionForm";
 
 export const metadata = { title: "Formularz adopcyjny" };
@@ -11,10 +11,11 @@ interface Props {
 export default async function AdoptujPage({ searchParams }: Props) {
   const { cat: catSlug } = await searchParams;
 
-  const [questions, selectedCat, socialLinks] = await Promise.all([
+  const [questions, selectedCat, socialLinks, siteSettings] = await Promise.all([
     getAdoptionQuestions(),
     catSlug ? getCat(catSlug) : Promise.resolve(null),
     getSocialLinks(),
+    getSiteSettings(),
   ]);
 
   return (
@@ -29,6 +30,7 @@ export default async function AdoptujPage({ searchParams }: Props) {
         catSlug={catSlug ?? null}
         locale="pl"
         socialLinks={socialLinks}
+        contactEmail={siteSettings.contact_email}
       />
     </div>
   );

@@ -286,8 +286,6 @@ Uwaga o danych:
 | `NEXT_PUBLIC_DIRECTUS_URL` | `https://twoj-cms.onrender.com` |
 | `NEXT_PUBLIC_SITE_URL` | `https://twoja-domena.vercel.app` |
 | `NEXT_PUBLIC_SITE_NAME` | `Ja Pacze Sercem` |
-| `RESEND_API_KEY` | klucz z resend.com (opcjonalny) |
-| `CONTACT_EMAIL` | email do odbierania wiadomości |
 
 5. **Deploy** — strona dostępna pod adresem Vercel.
 
@@ -426,6 +424,12 @@ BACKUP_DIR=/tmp bash scripts/restore.sh 20261221-030000
 ### Zarządzanie banerem
 1. **Ustawienia strony** → `banner_enabled = true`
 2. Wpisz `banner_text` — pojawi się na górze strony
+
+### Kontakt
+1. **Ustawienia strony** → **E-mail kontaktowy** → wpisz adres
+2. **Pokaz e-mail publicznie** = włączone → adres widać na `/kontakt` (przyciski „Napisz e-mail” i „Kopiuj adres”) i trafia jako odbiorca do formularza adopcyjnego
+
+Strona sama nie wysyła maili — otwiera program pocztowy odwiedzającego.
 
 ### Zmiana kolorystyki strony
 1. **Styl strony** → **Motyw kolorystyczny** → wybierz jeden z 13 motywów → zapisz

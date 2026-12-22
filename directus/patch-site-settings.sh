@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ── Patch site_settings on an existing Directus instance ──────────────────────
-# Adds newer optional fields and removes the retired banner_color field.
+# Adds newer optional fields and removes the retired banner_color and
+# contact_form_enabled fields.
 #
 # Usage:
 #   DIRECTUS_URL=https://your-cms.onrender.com \
@@ -172,6 +173,26 @@ ensure_relation "site_settings" "not_found_image" "directus_files" "SET NULL"
 
 # The banner now follows the site theme (page_style.theme).
 delete_field "site_settings" "banner_color"
+
+patch_field "site_settings" "contact_email_visible" '{
+  "type":"boolean","schema":{"default_value":true},
+  "meta":{"interface":"boolean",
+  "note":"Pokazuj adres e-mail na stronie Kontakt i w formularzu adopcyjnym"}
+}'
+
+# The contact form was replaced by the public address. The visibility switch did
+# nothing until now, so turn it on once, while the old form switch still exists;
+# later runs keep whatever the editor chose.
+if api "$DIRECTUS_URL/fields/site_settings/contact_form_enabled" | grep -q '"data"'; then
+  RESULT=$(api -X PATCH "$DIRECTUS_URL/items/site_settings" -d '{"contact_email_visible":true}')
+  if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); exit(0 if 'data' in d else 1)" 2>/dev/null; then
+    ok "site_settings.contact_email_visible turned on"
+  else
+    fail "site_settings.contact_email_visible could not be turned on"
+    exit 1
+  fi
+fi
+delete_field "site_settings" "contact_form_enabled"
 
 echo ""
 echo -e "${GREEN}=== Done! ===${NC}"

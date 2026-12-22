@@ -610,8 +610,7 @@ export interface SiteSettings {
   not_found_image: DirectusFile | null;
   founded_year: number | null;
   cats_adopted_before_website: number;
-  contact_form_enabled: boolean;
-  contact_email_visible: boolean;
+  /** Public contact address; null when unset or hidden in Directus. */
   contact_email: string | null;
 }
 
@@ -626,8 +625,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     not_found_image: null,
     founded_year: null,
     cats_adopted_before_website: 0,
-    contact_form_enabled: true,
-    contact_email_visible: false,
     contact_email: null,
   };
   try {
@@ -637,7 +634,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       fields: [
         "site_name", "tagline", "banner_enabled", "banner_text",
         "founded_year", "cats_adopted_before_website",
-        "contact_form_enabled", "contact_email_visible", "contact_email",
+        "contact_email_visible", "contact_email",
         "logo.id", "logo.width", "logo.height", "logo.filename_download",
         "banner_image.id", "banner_image.width", "banner_image.height",
         "not_found_image.id", "not_found_image.width", "not_found_image.height", "not_found_image.filename_download",
@@ -665,9 +662,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
         : null,
       founded_year: s.founded_year ?? null,
       cats_adopted_before_website: Number(s.cats_adopted_before_website ?? 0),
-      contact_form_enabled: s.contact_form_enabled !== false,
-      contact_email_visible: s.contact_email_visible === true,
-      contact_email: s.contact_email ?? null,
+      contact_email: s.contact_email_visible !== false ? s.contact_email?.trim() || null : null,
     };
   } catch (e) {
     console.error("getSiteSettings error:", e);

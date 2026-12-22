@@ -1,5 +1,5 @@
 import { getPage, getSiteSettings, getSocialLinks } from "@/lib/directus";
-import { ContactForm } from "@/components/ContactForm";
+import { ContactEmail } from "@/components/ContactEmail";
 import { SocialIcon, platformLabel } from "@/components/SocialIcon";
 
 export const metadata = { title: "Kontakt" };
@@ -21,6 +21,13 @@ export default async function KontaktPage() {
           className="prose-content mt-3 mb-10 leading-relaxed"
           dangerouslySetInnerHTML={{ __html: page.content }}
         />
+      )}
+
+      {siteSettings.contact_email && (
+        <section className="mb-12" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className="eyebrow mb-4">Napisz do nas</h2>
+          <ContactEmail email={siteSettings.contact_email} />
+        </section>
       )}
 
       {/* Social links */}
@@ -55,14 +62,6 @@ export default async function KontaktPage() {
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {/* Contact form */}
-      {siteSettings.contact_form_enabled && (
-        <section aria-labelledby="contact-heading">
-          <h2 id="contact-heading" className="eyebrow mb-4">Napisz do nas</h2>
-          <ContactForm />
         </section>
       )}
     </div>

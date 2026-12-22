@@ -68,8 +68,7 @@ Set-Singleton -Ctx $ctx -Collection "site_settings" -Payload @{
   banner_text                 = "Adoptuj kota i daj mu dom na zawsze! Skontaktuj sie z nami juz dzis."
   founded_year                = 2020
   cats_adopted_before_website = 47
-  contact_form_enabled        = $true
-  contact_email_visible       = $false
+  contact_email_visible       = $true
   contact_email               = "japaczesercem@gmail.com"
 }
 

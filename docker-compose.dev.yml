@@ -72,8 +72,6 @@ services:
       DIRECTUS_URL: http://directus:8055
       DIRECTUS_TOKEN: ${DIRECTUS_TOKEN:-}
       DIRECTUS_HOST: localhost
-      RESEND_API_KEY: ${RESEND_API_KEY:-}
-      CONTACT_EMAIL: ${CONTACT_EMAIL:-hello@example.org}
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       NEXT_PUBLIC_SITE_NAME: "Ja Pacze Sercem"
       NEXT_PUBLIC_DIRECTUS_URL: http://localhost:8055
