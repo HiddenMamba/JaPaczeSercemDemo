@@ -260,77 +260,86 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [], con
         </div>
       )}
 
-      {activeQuestions.map((q) => (
-        <div key={q.id}>
-          <label className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
-            {q.question}
-            {q.required && <span className="ml-1" style={{ color: "var(--ps-primary)" }}>*</span>}
-          </label>
+      {activeQuestions.map((q) => {
+        const fieldId = `adoption-${q.id}`;
+        const labelId = `${fieldId}-label`;
+        const isGroup = q.field_type === "radio" || q.field_type === "multiselect";
+        return (
+          <div key={q.id}>
+            <label id={labelId} htmlFor={isGroup ? undefined : fieldId} className="block text-sm font-semibold text-[var(--text-primary)] mb-2">
+              {q.question}
+              {q.required && <span className="ml-1" style={{ color: "var(--ps-primary)" }}>*</span>}
+            </label>
 
-          {q.field_type === "text" && (
-            <input
-              type="text"
-              placeholder={q.placeholder ?? ""}
-              value={(answers[q.id] as string) ?? ""}
-              onChange={(e) => setAnswer(q.id, e.target.value)}
-              className="input"
-            />
-          )}
+            {q.field_type === "text" && (
+              <input
+                id={fieldId}
+                aria-labelledby={labelId}
+                type="text"
+                placeholder={q.placeholder ?? ""}
+                value={(answers[q.id] as string) ?? ""}
+                onChange={(e) => setAnswer(q.id, e.target.value)}
+                className="input"
+              />
+            )}
 
-          {q.field_type === "textarea" && (
-            <textarea
-              rows={4}
-              placeholder={q.placeholder ?? ""}
-              value={(answers[q.id] as string) ?? ""}
-              onChange={(e) => setAnswer(q.id, e.target.value)}
-              className="input resize-none"
-            />
-          )}
+            {q.field_type === "textarea" && (
+              <textarea
+                id={fieldId}
+                aria-labelledby={labelId}
+                rows={4}
+                placeholder={q.placeholder ?? ""}
+                value={(answers[q.id] as string) ?? ""}
+                onChange={(e) => setAnswer(q.id, e.target.value)}
+                className="input resize-none"
+              />
+            )}
 
-          {q.field_type === "radio" && q.options.length > 0 && (
-            <div className="flex flex-col gap-2">
-              {q.options.map((opt) => (
-                <label key={opt.value} className="flex items-center gap-3 cursor-pointer group">
-                  <input
-                    type="radio"
-                    name={q.id}
-                    value={opt.value}
-                    checked={answers[q.id] === opt.value}
-                    onChange={() => setAnswer(q.id, opt.value)}
-                    className="w-4 h-4 shrink-0" style={{ accentColor: "var(--ps-primary)" } as React.CSSProperties}
-                  />
-                  <span className="text-sm text-[var(--text-primary)] group-hover:text-[var(--text-primary)]">{opt.label}</span>
-                </label>
-              ))}
-            </div>
-          )}
+            {q.field_type === "radio" && q.options.length > 0 && (
+              <div role="radiogroup" aria-labelledby={labelId} className="flex flex-col gap-2">
+                {q.options.map((opt) => (
+                  <label key={opt.value} className="flex items-center gap-3 cursor-pointer group">
+                    <input
+                      type="radio"
+                      name={q.id}
+                      value={opt.value}
+                      checked={answers[q.id] === opt.value}
+                      onChange={() => setAnswer(q.id, opt.value)}
+                      className="w-4 h-4 shrink-0" style={{ accentColor: "var(--ps-primary)" } as React.CSSProperties}
+                    />
+                    <span className="text-sm text-[var(--text-primary)] group-hover:text-[var(--text-primary)]">{opt.label}</span>
+                  </label>
+                ))}
+              </div>
+            )}
 
-          {q.field_type === "multiselect" && q.options.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {q.options.map((opt) => {
-                const selected = ((answers[q.id] as string[]) ?? []).includes(opt.value);
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => toggleMulti(q.id, opt.value)}
-                    className={`badge cursor-pointer border transition ${
-                      selected ? "text-[var(--accent-foreground)] border-transparent" : "bg-[var(--surface-1)] text-[var(--text-muted)] border-[var(--border-subtle)]"
-                    }`}
-                    style={selected ? { backgroundColor: "var(--ps-primary)", borderColor: "var(--ps-primary)" } : undefined}
-                  >
-                    {selected ? "✓ " : ""}{opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+            {q.field_type === "multiselect" && q.options.length > 0 && (
+              <div role="group" aria-labelledby={labelId} className="flex flex-wrap gap-2">
+                {q.options.map((opt) => {
+                  const selected = ((answers[q.id] as string[]) ?? []).includes(opt.value);
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => toggleMulti(q.id, opt.value)}
+                      className={`badge cursor-pointer border transition ${
+                        selected ? "text-[var(--accent-foreground)] border-transparent" : "bg-[var(--surface-1)] text-[var(--text-muted)] border-[var(--border-subtle)]"
+                      }`}
+                      style={selected ? { backgroundColor: "var(--ps-primary)", borderColor: "var(--ps-primary)" } : undefined}
+                    >
+                      {selected ? "✓ " : ""}{opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-          {errors[q.id] && (
-            <p className="text-red-500 text-xs mt-1">{errors[q.id]}</p>
-          )}
-        </div>
-      ))}
+            {errors[q.id] && (
+              <p className="text-red-500 text-xs mt-1">{errors[q.id]}</p>
+            )}
+          </div>
+        );
+      })}
 
       <div className="pt-4 border-t border-[var(--border-subtle)]">
         <button type="submit" className="btn-primary w-full justify-center py-4 text-base">
