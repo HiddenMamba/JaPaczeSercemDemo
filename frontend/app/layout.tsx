@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           />
           <main
             id="main-content"
-            className="flex-1 mx-auto w-full max-w-[var(--content-max,1320px)] px-[var(--content-inset,24px)]"
+            className="flex-1 mx-auto w-full max-w-[var(--content-max,1320px)] sm:px-[var(--content-inset,24px)]"
           >
             {children}
           </main>

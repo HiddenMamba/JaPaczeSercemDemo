@@ -36,7 +36,7 @@ export default async function HomePage() {
           Swiss-editorial display: eyebrow kerned at 0.08em (not 0.2em
           fashion tracking), fluid clamp display heading via the base
           h1 rule, measure capped at 65ch for the subtitle. */}
-      <section className="relative py-24">
+      <section className="relative py-24 px-4 sm:px-0">
         <div className="relative max-w-3xl mx-auto text-center">
           <p className="eyebrow">
             {content.hero_eyebrow}
@@ -110,7 +110,7 @@ export default async function HomePage() {
       >
         <div
           className={`max-w-4xl mx-auto grid gap-10 text-center ${
-            yearsActive ? "grid-cols-3" : "grid-cols-2"
+            yearsActive ? "sm:grid-cols-3" : "sm:grid-cols-2"
           }`}
         >
           <Stat value={String(stats.available)}         label={content.stats_available_label} />
