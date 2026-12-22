@@ -36,7 +36,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur nav-header">
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           {logoUrl ? (
@@ -58,16 +58,16 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
             character in the top chrome.
           */}
           <span
-            className="font-brand text-3xl md:text-4xl leading-none whitespace-nowrap tracking-normal"
+            className="font-brand text-3xl leading-none whitespace-nowrap tracking-normal"
             style={{ color: "var(--accent)" }}
           >
             {siteName}
           </span>
         </Link>
 
-        {/* Desktop nav — shown from lg (≥1024px) because 5 Polish labels don't
-            fit next to the logo + CTA button in the md breakpoint. */}
-        <ul className="hidden lg:flex items-center gap-1">
+        {/* Desktop nav — shown from xl (≥1280px): the Polish labels don't
+            fit next to the logo + CTA button below that at the 17px root size. */}
+        <ul className="hidden xl:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = pathname === item.url;
             return (
@@ -75,7 +75,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
                 <Link
                   href={item.url}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-3 py-2 rounded-[var(--radius-md)] text-sm font-medium whitespace-nowrap transition-colors motion-reduce:transition-none ${
+                  className={`px-2 py-2 rounded-[var(--radius-md)] text-sm font-medium whitespace-nowrap transition-colors motion-reduce:transition-none ${
                     isActive
                       ? "nav-active"
                       : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
@@ -92,13 +92,13 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
         <div className="flex items-center gap-3">
           <Link
             href="/koty"
-            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="hidden xl:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             Adoptuj kota
           </Link>
           <button
             type="button"
-            className="lg:hidden p-2 rounded-[var(--radius-md)] text-[var(--text-muted)] hover:bg-[var(--interactive)] transition-colors transition-transform motion-reduce:transition-none motion-reduce:transform-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+            className="xl:hidden p-2 rounded-[var(--radius-md)] text-[var(--text-muted)] hover:bg-[var(--interactive)] transition-colors transition-transform motion-reduce:transition-none motion-reduce:transform-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Zamknij menu" : "Otwórz menu"}
             aria-expanded={mobileOpen}
@@ -119,7 +119,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--surface-0)] px-4 py-3"
+          className="xl:hidden border-t border-[var(--border-subtle)] bg-[var(--surface-0)] px-4 py-3"
         >
           <div className="space-y-1">
             {navItems.map((item) => {
