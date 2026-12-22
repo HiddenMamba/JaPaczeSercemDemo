@@ -3,6 +3,8 @@
 import { useState } from "react";
 import type { AdoptionQuestion } from "@/lib/directus";
 import type { SocialLink } from "@/lib/types";
+import { buildMailto } from "@/lib/mailto";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 
 const SOCIAL_ICONS: Record<string, string> = {
   facebook: "📘",
@@ -113,16 +115,17 @@ interface Props {
   catSlug: string | null;
   locale: string;
   socialLinks?: SocialLink[];
+  contactEmail?: string | null;
 }
 
 type Answers = Record<string, string | string[]>;
 
-export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: Props) {
+export function AdoptionForm({ questions, catName, locale, socialLinks = [], contactEmail = null }: Props) {
   const activeQuestions = questions.length > 0 ? questions : DEFAULT_QUESTIONS;
   const [answers, setAnswers] = useState<Answers>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyToClipboard();
   const pl = locale === "pl";
 
   function setAnswer(id: string, value: string | string[]) {
@@ -186,13 +189,6 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  async function copyToClipboard() {
-    if (!result) return;
-    await navigator.clipboard?.writeText(result);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-
   // ── Result screen ──────────────────────────────────────────────────────────
   if (result) {
     const mailSubject = catName ? `Adopcja - ${catName}` : "Formularz adopcyjny";
@@ -210,11 +206,11 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
         </div>
 
         <div className="flex flex-wrap gap-3 mb-6">
-          <button onClick={copyToClipboard} className="btn-primary">
+          <button onClick={() => copy(result)} className="btn-primary">
             {copied ? "✅ Skopiowano!" : "📋 Kopiuj wiadomość"}
           </button>
           <a
-            href={`mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(result)}`}
+            href={buildMailto({ to: contactEmail, subject: mailSubject, body: result })}
             className="btn-secondary"
           >
             ✉️ Otwórz w e-mailu

@@ -122,7 +122,6 @@ $fieldLabels = @{
     @{ f = "not_found_image";             l = "Obrazek strony 404" }
     @{ f = "founded_year";                l = "Rok zalozenia" }
     @{ f = "cats_adopted_before_website"; l = "Koty adoptowane przed strona" }
-    @{ f = "contact_form_enabled";        l = "Formularz kontaktowy wlaczony" }
     @{ f = "contact_email";               l = "E-mail kontaktowy" }
     @{ f = "contact_email_visible";       l = "Pokaz e-mail publicznie" }
   )

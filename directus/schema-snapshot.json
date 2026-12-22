@@ -198,8 +198,7 @@
     { "collection": "site_settings", "field": "not_found_image",           "type": "uuid",    "schema": { "is_nullable": true, "foreign_key_table": "directus_files", "foreign_key_column": "id" }, "meta": { "interface": "file-image", "note": "Opcjonalny obrazek na stronę 404 - gdy pusty, pozostaje domyślne emoji" } },
     { "collection": "site_settings", "field": "founded_year",              "type": "integer", "schema": { "is_nullable": true }, "meta": { "interface": "input-integer" } },
     { "collection": "site_settings", "field": "cats_adopted_before_website","type": "integer", "schema": { "default_value": 0 }, "meta": { "interface": "input-integer" } },
-    { "collection": "site_settings", "field": "contact_form_enabled",       "type": "boolean", "schema": { "default_value": true }, "meta": { "interface": "boolean", "note": "Pokazuj formularz kontaktowy na stronie /kontakt" } },
-    { "collection": "site_settings", "field": "contact_email_visible",      "type": "boolean", "schema": { "default_value": false }, "meta": { "interface": "boolean", "note": "Pokazuj adres e-mail publicznie na stronie kontaktowej" } },
+    { "collection": "site_settings", "field": "contact_email_visible",      "type": "boolean", "schema": { "default_value": true }, "meta": { "interface": "boolean", "note": "Pokazuj adres e-mail na stronie Kontakt i w formularzu adopcyjnym" } },
     { "collection": "site_settings", "field": "contact_email",              "type": "string",  "schema": { "is_nullable": true }, "meta": { "interface": "input", "note": "Publiczny adres e-mail kontaktowy" } }
   ],
   "relations": [

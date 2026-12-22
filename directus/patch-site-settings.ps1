@@ -1,6 +1,7 @@
 ﻿# ── Patch site_settings — add newer optional fields ─────────────────────────
 # Mirror of patch-site-settings.sh. Adds not_found_image + relation to
-# directus_files and removes the retired banner_color field.
+# directus_files and removes the retired banner_color and contact_form_enabled
+# fields.
 #
 # Usage:
 #   .\directus\patch-site-settings.ps1
@@ -52,6 +53,23 @@ Ensure-Relation -Ctx $ctx `
 
 # The banner now follows the site theme (page_style.theme).
 Remove-FieldIfExists -Ctx $ctx -Collection "site_settings" -Field "banner_color"
+
+Update-Field -Ctx $ctx -Collection "site_settings" -Field "contact_email_visible" -Payload @{
+  type   = "boolean"
+  schema = @{ default_value = $true }
+  meta   = @{
+    interface = "boolean"
+    note      = "Pokazuj adres e-mail na stronie Kontakt i w formularzu adopcyjnym"
+  }
+}
+
+# The contact form was replaced by the public address. The visibility switch did
+# nothing until now, so turn it on once, while the old form switch still exists;
+# later runs keep whatever the editor chose.
+if (Test-Field -Ctx $ctx -Collection "site_settings" -Field "contact_form_enabled") {
+  Set-Singleton -Ctx $ctx -Collection "site_settings" -Payload @{ contact_email_visible = $true }
+}
+Remove-FieldIfExists -Ctx $ctx -Collection "site_settings" -Field "contact_form_enabled"
 
 Write-Host ""
 Write-Host "=== Done! ===" -ForegroundColor Green

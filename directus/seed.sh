@@ -118,8 +118,7 @@ patch_singleton site_settings '{
   "banner_text": "Adoptuj kota i daj mu dom na zawsze! Skontaktuj sie z nami juz dzis.",
   "founded_year": 2020,
   "cats_adopted_before_website": 47,
-  "contact_form_enabled": true,
-  "contact_email_visible": false,
+  "contact_email_visible": true,
   "contact_email": "japaczesercem@gmail.com"
 }'
 
@@ -425,7 +424,6 @@ patch_field site_settings banner_text "Tekst bannera"
 patch_field site_settings not_found_image "Obrazek strony 404"
 patch_field site_settings founded_year "Rok zalozenia"
 patch_field site_settings cats_adopted_before_website "Koty adoptowane przed strona"
-patch_field site_settings contact_form_enabled "Formularz kontaktowy wlaczony"
 patch_field site_settings contact_email "E-mail kontaktowy"
 patch_field site_settings contact_email_visible "Pokaz e-mail publicznie"
 patch_field adoption_questions question "Pytanie"

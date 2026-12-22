@@ -33,7 +33,7 @@ $patches = @(
   "patch-page-style.ps1"           # page_style collection + theme field (drops old colour pickers)
   "patch-cat-status.ps1"           # drop legacy `reserved` status
   "patch-forever-home-photos.ps1"  # forever_home_photos collection
-  "patch-site-settings.ps1"        # not_found_image, drops banner_color
+  "patch-site-settings.ps1"        # not_found_image, drops banner_color + contact form switch
   "patch-menu-items.ps1"           # reconcile top-bar links
   "patch-page-content.ps1"         # per-page copy singletons (homepage/koty/aktualnosci/wesprzyj/kontakt)
   "patch-labels.ps1"               # Polish labels (must run after all collections exist)

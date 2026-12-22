@@ -106,7 +106,6 @@ pf site_settings banner_text "Tekst bannera"
 pf site_settings not_found_image "Obrazek strony 404"
 pf site_settings founded_year "Rok zalozenia"
 pf site_settings cats_adopted_before_website "Koty adoptowane przed strona"
-pf site_settings contact_form_enabled "Formularz kontaktowy wlaczony"
 pf site_settings contact_email "E-mail kontaktowy"
 pf site_settings contact_email_visible "Pokaz e-mail publicznie"
 
