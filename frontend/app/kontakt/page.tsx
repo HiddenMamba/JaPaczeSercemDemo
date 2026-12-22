@@ -24,8 +24,8 @@ export default async function KontaktPage() {
       )}
 
       {(siteSettings.contact_phone || siteSettings.contact_email) && (
-        <section className="mb-12" aria-labelledby="contact-heading">
-          <h2 id="contact-heading" className="eyebrow mb-4">Skontaktuj się z nami</h2>
+        <section className="mt-10 mb-16" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className="sr-only">Skontaktuj się z nami</h2>
           <ContactMethods phone={siteSettings.contact_phone} email={siteSettings.contact_email} />
         </section>
       )}
