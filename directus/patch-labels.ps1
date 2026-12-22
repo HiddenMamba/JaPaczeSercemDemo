@@ -199,24 +199,35 @@ Patch-FieldChoices -Collection "cats" -Field "gender" -Choices @(
 Write-Host ""
 Write-Host "=== Collection translations ==="
 
+# Named entries, not nested @(...): PowerShell flattens those, which once made
+# this loop create single-letter folders (c, K, n...).
 $collectionNames = @(
-  @("cats",                "Kot",                "Koty")
-  @("cat_traits",          "Cecha kota",         "Cechy kotow")
-  @("news",                "Aktualnosc",         "Aktualnosci")
-  @("pages",               "Strona",             "Strony")
-  @("documents",           "Dokument",           "Dokumenty")
-  @("menu_items",          "Element menu",       "Menu")
-  @("social_links",        "Link social media",  "Social media")
-  @("site_settings",       "Ustawienia",         "Ustawienia strony")
-  @("adoption_questions",  "Pytanie",            "Pytania adopcyjne")
-  @("partners",            "Partner",            "Partnerzy")
-  @("support_methods",     "Sposob wsparcia",    "Sposoby wsparcia")
-  @("forever_home_photos", "Zdjecie z domu stalego", "Zdjecia z domu stalego")
-  @("page_style",          "Styl strony",        "Styl strony")
+  @{ c = "cats";                s = "Kot";                    p = "Koty" }
+  @{ c = "cat_traits";          s = "Cecha kota";             p = "Cechy kotow" }
+  @{ c = "news";                s = "Aktualnosc";             p = "Aktualnosci" }
+  @{ c = "pages";               s = "Strona";                 p = "Strony" }
+  @{ c = "documents";           s = "Dokument";               p = "Dokumenty" }
+  @{ c = "menu_items";          s = "Element menu";           p = "Menu" }
+  @{ c = "social_links";        s = "Link social media";      p = "Social media" }
+  @{ c = "site_settings";       s = "Ustawienia";             p = "Ustawienia strony" }
+  @{ c = "adoption_questions";  s = "Pytanie";                p = "Pytania adopcyjne" }
+  @{ c = "partners";            s = "Partner";                p = "Partnerzy" }
+  @{ c = "support_methods";     s = "Sposob wsparcia";        p = "Sposoby wsparcia" }
+  @{ c = "forever_home_photos"; s = "Zdjecie z domu stalego"; p = "Zdjecia z domu stalego" }
+  @{ c = "page_style";          s = "Styl strony";            p = "Styl strony" }
 )
-foreach ($c in $collectionNames) {
-  Patch-CollectionName -Collection $c[0] -Singular $c[1] -Plural $c[2]
+foreach ($entry in $collectionNames) {
+  Patch-CollectionName -Collection $entry.c -Singular $entry.s -Plural $entry.p
 }
+
+# Remove the single-letter folders left behind by that bug. Folders have no
+# table (schema is empty), so no content can be deleted here.
+$strayFolders = @((Invoke-Directus -Ctx $ctx -Method GET -Path "/collections").data |
+  Where-Object { $_.collection.Length -eq 1 -and -not $_.schema })
+foreach ($folder in $strayFolders) {
+  Invoke-Directus -Ctx $ctx -Method DELETE -Path "/collections/$($folder.collection)" | Out-Null
+}
+if ($strayFolders.Count -gt 0) { OK "Removed $($strayFolders.Count) stray single-letter folders" }
 
 Write-Host ""
 Write-Host "Done!" -ForegroundColor Green
