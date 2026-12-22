@@ -426,8 +426,9 @@ BACKUP_DIR=/tmp bash scripts/restore.sh 20261221-030000
 2. Wpisz `banner_text` — pojawi się na górze strony
 
 ### Kontakt
-1. **Ustawienia strony** → **E-mail kontaktowy** → wpisz adres
-2. **Pokaz e-mail publicznie** = włączone → adres widać na `/kontakt` (przyciski „Napisz e-mail” i „Kopiuj adres”) i trafia jako odbiorca do formularza adopcyjnego
+1. **Ustawienia strony** → **Telefon kontaktowy** i **E-mail kontaktowy** → wpisz numer i adres
+2. **Pokaz telefon publicznie** / **Pokaz e-mail publicznie** = włączone → widać je na `/kontakt`. Puste pole też jest ukryte
+3. E-mail trafia dodatkowo jako odbiorca do formularza adopcyjnego
 
 Strona sama nie wysyła maili — otwiera program pocztowy odwiedzającego.
 

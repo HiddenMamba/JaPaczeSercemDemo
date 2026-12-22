@@ -71,6 +71,18 @@ if (Test-Field -Ctx $ctx -Collection "site_settings" -Field "contact_form_enable
 }
 Remove-FieldIfExists -Ctx $ctx -Collection "site_settings" -Field "contact_form_enabled"
 
+# Field definitions live in schema-snapshot.json.
+$snapshot = Get-Content "$PSScriptRoot/schema-snapshot.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($f in @("contact_phone_visible", "contact_phone")) {
+  $def = $snapshot.fields | Where-Object { $_.collection -eq "site_settings" -and $_.field -eq $f }
+  Add-FieldIfMissing -Ctx $ctx -Collection "site_settings" -Field $f -Payload @{
+    field  = $def.field
+    type   = $def.type
+    schema = $def.schema
+    meta   = $def.meta
+  }
+}
+
 Write-Host ""
 Write-Host "=== Done! ===" -ForegroundColor Green
 Write-Host "  site_settings is updated"

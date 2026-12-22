@@ -40,7 +40,7 @@
     "age_years": "{years, plural, one {# rok} few {# lata} other {# lat}}",
     "age_months": "{months, plural, one {# miesiąc} few {# miesiące} other {# miesięcy}}",
     "age_unknown": "Wiek nieznany",
-    "adopt_cta": "Chcę adoptować",
+    "adopt_cta": "Wypełnij ankietę przedadopcyjną",
     "back_to_list": "← Powrót do listy"
   },
   "news": {

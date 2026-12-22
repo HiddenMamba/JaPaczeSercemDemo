@@ -11,6 +11,7 @@ import { CatPlaceholder } from "./CatPlaceholder";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
+import { ADOPTION_CTA_LABEL, adoptionHref } from "@/lib/adoption";
 import { STATUS_LABELS, isAdoptable, buildCatProfileHref } from "@/lib/cat-status";
 
 interface Props {
@@ -143,21 +144,21 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 </div>
               )}
 
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3">
                 <Link
                   href={profileHref}
-                  className="btn-secondary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-secondary justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
                   onClick={onClose}
                 >
                   Pełny profil
                 </Link>
                 {isAdoptable(cat.status) && (
                   <Link
-                    href={`/adoptuj?cat=${cat.slug}`}
-                    className="btn-primary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                    href={adoptionHref(cat.slug)}
+                    className="btn-primary justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     onClick={onClose}
                   >
-                    Chcę adoptować
+                    {ADOPTION_CTA_LABEL}
                   </Link>
                 )}
               </div>

@@ -194,6 +194,17 @@ if api "$DIRECTUS_URL/fields/site_settings/contact_form_enabled" | grep -q '"dat
 fi
 delete_field "site_settings" "contact_form_enabled"
 
+# Field definitions live in schema-snapshot.json.
+for f in contact_phone_visible contact_phone; do
+  FIELD_DEF=$(python3 - "$(dirname "${BASH_SOURCE[0]}")/schema-snapshot.json" "$f" <<'PY'
+import json, sys
+fields = json.load(open(sys.argv[1], encoding="utf-8"))["fields"]
+print(json.dumps(next(x for x in fields if x["collection"] == "site_settings" and x["field"] == sys.argv[2])))
+PY
+)
+  add_field "site_settings" "$f" "$FIELD_DEF"
+done
+
 echo ""
 echo -e "${GREEN}=== Done! ===${NC}"
 echo "  site_settings is updated"

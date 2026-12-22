@@ -108,6 +108,8 @@ pf site_settings founded_year "Rok zalozenia"
 pf site_settings cats_adopted_before_website "Koty adoptowane przed strona"
 pf site_settings contact_email "E-mail kontaktowy"
 pf site_settings contact_email_visible "Pokaz e-mail publicznie"
+pf site_settings contact_phone "Telefon kontaktowy"
+pf site_settings contact_phone_visible "Pokaz telefon publicznie"
 
 echo "=== adoption_questions ==="
 pf adoption_questions question "Pytanie"
