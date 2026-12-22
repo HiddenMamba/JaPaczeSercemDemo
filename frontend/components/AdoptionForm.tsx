@@ -274,13 +274,15 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [], con
 
       {activeQuestions.map((q) => {
         const fieldId = `adoption-${q.id}`;
+        const labelId = `${fieldId}-label`;
+        const isGroup = q.field_type === "radio" || q.field_type === "multiselect";
         const errorId = `${fieldId}-error`;
         const hasError = Boolean(errors[q.id]);
         return (
           <div key={q.id}>
             <label
-              htmlFor={q.field_type === "radio" || q.field_type === "multiselect" ? undefined : fieldId}
-              id={q.field_type === "radio" || q.field_type === "multiselect" ? `${fieldId}-group-label` : undefined}
+              id={labelId}
+              htmlFor={isGroup ? undefined : fieldId}
               className="block text-sm font-semibold text-[var(--text-primary)] mb-2"
             >
               {q.question}
@@ -295,6 +297,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [], con
             {q.field_type === "text" && (
               <input
                 id={fieldId}
+                aria-labelledby={labelId}
                 type="text"
                 placeholder={q.placeholder ?? ""}
                 value={(answers[q.id] as string) ?? ""}
@@ -308,6 +311,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [], con
             {q.field_type === "textarea" && (
               <textarea
                 id={fieldId}
+                aria-labelledby={labelId}
                 rows={4}
                 placeholder={q.placeholder ?? ""}
                 value={(answers[q.id] as string) ?? ""}
@@ -321,7 +325,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [], con
             {q.field_type === "radio" && q.options.length > 0 && (
               <div
                 role="radiogroup"
-                aria-labelledby={`${fieldId}-group-label`}
+                aria-labelledby={labelId}
                 aria-invalid={hasError}
                 aria-describedby={hasError ? errorId : undefined}
                 className="flex flex-col gap-2"
@@ -346,7 +350,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [], con
             {q.field_type === "multiselect" && q.options.length > 0 && (
               <div
                 role="group"
-                aria-labelledby={`${fieldId}-group-label`}
+                aria-labelledby={labelId}
                 aria-invalid={hasError}
                 aria-describedby={hasError ? errorId : undefined}
                 className="flex flex-wrap gap-2"
