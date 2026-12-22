@@ -11,6 +11,7 @@ import { CatPlaceholder } from "./CatPlaceholder";
 import type { CatResolved } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
+import { ADOPTION_CTA_LABEL, adoptionHref } from "@/lib/adoption";
 import { STATUS_LABELS, isAdoptable, buildCatProfileHref } from "@/lib/cat-status";
 
 interface Props {
@@ -138,13 +139,13 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 </div>
               )}
 
-              <div className="flex gap-3">
-                <Link href={profileHref} className="btn-secondary flex-1 justify-center" onClick={onClose}>
+              <div className="flex flex-col gap-3">
+                <Link href={profileHref} className="btn-secondary justify-center" onClick={onClose}>
                   Pełny profil
                 </Link>
                 {isAdoptable(cat.status) && (
-                  <Link href={`/adoptuj?cat=${cat.slug}`} className="btn-primary flex-1 justify-center" onClick={onClose}>
-                    Chcę adoptować
+                  <Link href={adoptionHref(cat.slug)} className="btn-primary justify-center" onClick={onClose}>
+                    {ADOPTION_CTA_LABEL}
                   </Link>
                 )}
               </div>

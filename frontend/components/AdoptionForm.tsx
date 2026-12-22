@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { AdoptionQuestion } from "@/lib/directus";
 import type { SocialLink } from "@/lib/types";
-import { buildMailto } from "@/lib/mailto";
+import { buildMailto } from "@/lib/contact-links";
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
 
 const SOCIAL_ICONS: Record<string, string> = {

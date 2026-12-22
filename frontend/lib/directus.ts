@@ -612,6 +612,13 @@ export interface SiteSettings {
   cats_adopted_before_website: number;
   /** Public contact address; null when unset or hidden in Directus. */
   contact_email: string | null;
+  /** Public contact phone; null when unset or hidden in Directus. */
+  contact_phone: string | null;
+}
+
+/** A contact value the site may show: null when empty or switched off. */
+function publicValue(value: string | null | undefined, visible: boolean | null | undefined): string | null {
+  return visible === false ? null : value?.trim() || null;
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
@@ -626,15 +633,16 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     founded_year: null,
     cats_adopted_before_website: 0,
     contact_email: null,
+    contact_phone: null,
   };
   try {
     // site_settings is a singleton — use readSingleton
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const s = await directus.request(readSingleton("site_settings" as any, {
       fields: [
-        "site_name", "tagline", "banner_enabled", "banner_text",
-        "founded_year", "cats_adopted_before_website",
-        "contact_email_visible", "contact_email",
+        // "*" rather than names: one field missing from an older Directus would
+        // turn the whole request into a 403.
+        "*",
         "logo.id", "logo.width", "logo.height", "logo.filename_download",
         "banner_image.id", "banner_image.width", "banner_image.height",
         "not_found_image.id", "not_found_image.width", "not_found_image.height", "not_found_image.filename_download",
@@ -662,7 +670,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
         : null,
       founded_year: s.founded_year ?? null,
       cats_adopted_before_website: Number(s.cats_adopted_before_website ?? 0),
-      contact_email: s.contact_email_visible !== false ? s.contact_email?.trim() || null : null,
+      contact_email: publicValue(s.contact_email, s.contact_email_visible),
+      contact_phone: publicValue(s.contact_phone, s.contact_phone_visible),
     };
   } catch (e) {
     console.error("getSiteSettings error:", e);

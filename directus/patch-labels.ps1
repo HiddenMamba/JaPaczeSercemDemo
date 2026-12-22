@@ -124,6 +124,8 @@ $fieldLabels = @{
     @{ f = "cats_adopted_before_website"; l = "Koty adoptowane przed strona" }
     @{ f = "contact_email";               l = "E-mail kontaktowy" }
     @{ f = "contact_email_visible";       l = "Pokaz e-mail publicznie" }
+    @{ f = "contact_phone";               l = "Telefon kontaktowy" }
+    @{ f = "contact_phone_visible";       l = "Pokaz telefon publicznie" }
   )
   "adoption_questions"   = @(
     @{ f = "question";       l = "Pytanie" }

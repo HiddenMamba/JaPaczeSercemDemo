@@ -4,6 +4,7 @@ import { getCats, getCat } from "@/lib/directus";
 import { CatPhotoGallery } from "@/components/CatPhotoGallery";
 import { CATEGORY_LABELS } from "@/lib/cat-category";
 import { GENDER_LABELS } from "@/lib/cat-gender";
+import { ADOPTION_CTA_LABEL, adoptionHref } from "@/lib/adoption";
 import { STATUS_LABELS, isAdoptable, getCatListOrigin } from "@/lib/cat-status";
 
 export const dynamicParams = true;
@@ -91,8 +92,8 @@ export default async function CatPage({ params, searchParams }: Props) {
           )}
 
           {isAdoptable(cat.status) && (
-            <Link href={`/adoptuj?cat=${cat.slug}`} className="btn-primary w-full justify-center py-3 text-base">
-              Chcę adoptować
+            <Link href={adoptionHref(cat.slug)} className="btn-primary w-full justify-center py-3 text-base">
+              {ADOPTION_CTA_LABEL}
             </Link>
           )}
         </div>

@@ -1,5 +1,5 @@
 import { getPage, getSiteSettings, getSocialLinks } from "@/lib/directus";
-import { ContactEmail } from "@/components/ContactEmail";
+import { ContactMethods } from "@/components/ContactMethods";
 import { SocialIcon, platformLabel } from "@/components/SocialIcon";
 
 export const metadata = { title: "Kontakt" };
@@ -23,10 +23,10 @@ export default async function KontaktPage() {
         />
       )}
 
-      {siteSettings.contact_email && (
+      {(siteSettings.contact_phone || siteSettings.contact_email) && (
         <div className="mb-12">
-          <h2 className="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Napisz do nas</h2>
-          <ContactEmail email={siteSettings.contact_email} />
+          <h2 className="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4">Skontaktuj się z nami</h2>
+          <ContactMethods phone={siteSettings.contact_phone} email={siteSettings.contact_email} />
         </div>
       )}
 

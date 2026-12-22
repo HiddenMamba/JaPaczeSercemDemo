@@ -199,7 +199,9 @@
     { "collection": "site_settings", "field": "founded_year",              "type": "integer", "schema": { "is_nullable": true }, "meta": { "interface": "input-integer" } },
     { "collection": "site_settings", "field": "cats_adopted_before_website","type": "integer", "schema": { "default_value": 0 }, "meta": { "interface": "input-integer" } },
     { "collection": "site_settings", "field": "contact_email_visible",      "type": "boolean", "schema": { "default_value": true }, "meta": { "interface": "boolean", "note": "Pokazuj adres e-mail na stronie Kontakt i w formularzu adopcyjnym" } },
-    { "collection": "site_settings", "field": "contact_email",              "type": "string",  "schema": { "is_nullable": true }, "meta": { "interface": "input", "note": "Publiczny adres e-mail kontaktowy" } }
+    { "collection": "site_settings", "field": "contact_email",              "type": "string",  "schema": { "is_nullable": true }, "meta": { "interface": "input", "note": "Publiczny adres e-mail kontaktowy" } },
+    { "collection": "site_settings", "field": "contact_phone_visible",      "type": "boolean", "schema": { "default_value": true }, "meta": { "interface": "boolean", "note": "Pokazuj numer telefonu na stronie Kontakt", "translations": [{"language":"pl-PL","translation":"Pokaz telefon publicznie"}] } },
+    { "collection": "site_settings", "field": "contact_phone",              "type": "string",  "schema": { "is_nullable": true }, "meta": { "interface": "input", "options": { "placeholder": "+48 123 456 789" }, "note": "Publiczny numer telefonu kontaktowego", "translations": [{"language":"pl-PL","translation":"Telefon kontaktowy"}] } }
   ],
   "relations": [
     { "collection": "cats_traits", "field": "cats_id",       "related_collection": "cats",       "meta": { "one_field": "traits",  "junction_field": "cat_traits_id" }, "schema": { "on_delete": "CASCADE" } },
