@@ -180,6 +180,8 @@
     border: 1px solid color-mix(in srgb, var(--ps-text) 15%, transparent);
     color: var(--ps-text);
   }
+  /* Pill corners clip multi-line text. */
+  textarea.input { @apply rounded-2xl; }
   .input:focus {
     outline: none;
     border-color: var(--ps-primary);
