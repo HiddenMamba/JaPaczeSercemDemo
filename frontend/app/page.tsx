@@ -100,7 +100,7 @@ export default async function HomePage() {
           borderColor: "color-mix(in srgb, var(--ps-text) 8%, transparent)",
         }}
       >
-        <div className={`max-w-4xl mx-auto grid gap-10 text-center ${yearsActive ? "grid-cols-3" : "grid-cols-2"}`}>
+        <div className={`max-w-4xl mx-auto grid gap-10 text-center ${yearsActive ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
           <Stat value={String(stats.available)}         label={content.stats_available_label} />
           <Stat value={`${stats.adopted}+`}             label={content.stats_adopted_label} />
           {yearsActive && <Stat value={`${yearsActive}+`} label={content.stats_years_label} />}
