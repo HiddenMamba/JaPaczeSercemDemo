@@ -92,7 +92,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
         <div className="flex items-center gap-3">
           <Link
             href="/koty"
-            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="hidden lg:inline-flex btn-primary py-2 px-4 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             Adoptuj kota
           </Link>
@@ -145,7 +145,7 @@ export function Navbar({ menuItems, siteName, logoUrl }: Props) {
           <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
             <Link
               href="/koty"
-              className="btn-primary flex w-full justify-center py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary flex w-full justify-center py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => setMobileOpen(false)}
             >
               Adoptuj kota

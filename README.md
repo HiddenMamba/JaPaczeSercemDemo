@@ -88,7 +88,7 @@ JaPaczeSercemDemo/
 │   ├── import-cats.{sh,ps1,mjs}       # Import z posortowane_koty/ (Node 20+)
 │   ├── patch-labels.{sh,ps1}          # Polskie etykiety
 │   ├── patch-cat-status.{sh,ps1}      # Choices cats.status
-│   ├── patch-page-style.{sh,ps1}      # Kolory + surface_color
+│   ├── patch-page-style.{sh,ps1}      # Motyw kolorystyczny (page_style.theme)
 │   ├── patch-forever-home-photos.{sh,ps1} # Kolekcja forever_home_photos
 │   ├── patch-site-settings.{sh,ps1}   # Nowe pola site_settings
 │   ├── patch-menu-items.{sh,ps1}      # Top-bar (reconcile)
@@ -427,6 +427,15 @@ BACKUP_DIR=/tmp bash scripts/restore.sh 20261221-030000
 1. **Ustawienia strony** → `banner_enabled = true`
 2. Wpisz `banner_text` — pojawi się na górze strony
 
+### Zmiana kolorystyki strony
+1. **Styl strony** → **Motyw kolorystyczny** → wybierz jeden z 13 motywów → zapisz
+2. Baner tekstowy, przyciski, linki, tła i stopka zmieniają się razem z motywem
+3. Puste pole = motyw domyślny (`DEFAULT_THEME_ID` w `frontend/lib/themes.ts`)
+
+Nowy motyw: dodaj wpis w `frontend/lib/themes.ts` i ten sam identyfikator w polu `page_style.theme` w `directus/schema-snapshot.json`, potem uruchom `patch-page-style`.
+
+> Kolejność wdrożenia: najpierw nowy frontend, potem `patch-page-style` i `patch-site-settings`. Stary frontend pyta o usunięte pola i dostałby błąd 403.
+
 ### Formularz adopcyjny
 1. **Pytania adopcyjne** → dodaj/edytuj/ukryj pytania
 2. Typy: Tekst, Długi tekst, Jednokrotny wybór (radio), Wielokrotny wybór
@@ -468,7 +477,7 @@ Każdy skrypt ma bliźniaka w PowerShell (`.ps1`) o identycznym zachowaniu — j
 | Bash | PowerShell | Opis |
 |---|---|---|
 | `patch-menu-items.sh` | `patch-menu-items.ps1` | Reconcile top-bara (6 linków, poprawna kolejność). |
-| `patch-page-style.sh` | `patch-page-style.ps1` | Kolekcja `page_style` + pola kolorów + `surface_color`. |
+| `patch-page-style.sh` | `patch-page-style.ps1` | Kolekcja `page_style` + pole `theme` (motyw kolorystyczny). Usuwa stare pola kolorów wraz z wartościami. |
 | `patch-cat-status.sh` | `patch-cat-status.ps1` | Synchronizuje choices `cats.status` (usuwa `reserved`). |
 | `patch-forever-home-photos.sh` | `patch-forever-home-photos.ps1` | Kolekcja `forever_home_photos` + relacje. |
 | `patch-site-settings.sh` | `patch-site-settings.ps1` | Nowsze pola `site_settings` (np. obrazek 404). |

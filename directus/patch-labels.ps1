@@ -119,7 +119,6 @@ $fieldLabels = @{
     @{ f = "tagline";                     l = "Slogan" }
     @{ f = "banner_enabled";              l = "Banner wlaczony" }
     @{ f = "banner_text";                 l = "Tekst bannera" }
-    @{ f = "banner_color";                l = "Kolor bannera" }
     @{ f = "not_found_image";             l = "Obrazek strony 404" }
     @{ f = "founded_year";                l = "Rok zalozenia" }
     @{ f = "cats_adopted_before_website"; l = "Koty adoptowane przed strona" }
@@ -161,15 +160,7 @@ $fieldLabels = @{
     @{ f = "published_at";   l = "Data publikacji" }
   )
   "page_style"           = @(
-    @{ f = "primary_color";           l = "Kolor glowny" }
-    @{ f = "secondary_color";         l = "Kolor pomocniczy" }
-    @{ f = "accent_color";            l = "Kolor akcentu" }
-    @{ f = "background_color";        l = "Kolor tla" }
-    @{ f = "text_color";              l = "Kolor tekstu" }
-    @{ f = "nav_background_color";    l = "Kolor tla nawigacji" }
-    @{ f = "footer_background_color"; l = "Kolor tla stopki" }
-    @{ f = "surface_color";           l = "Kolor powierzchni (karty, formularze)" }
-    @{ f = "surface_alt_color";       l = "Alternatywny kolor powierzchni" }
+    @{ f = "theme";                   l = "Motyw kolorystyczny" }
     @{ f = "base_font_size";          l = "Bazowy rozmiar tekstu (px)" }
   )
 }

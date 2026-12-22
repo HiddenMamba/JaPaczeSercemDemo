@@ -3,6 +3,7 @@
 import type { CatCategory } from "./cat-category";
 import type { CatGender } from "./cat-gender";
 import type { CatStatus } from "./cat-status";
+import type { ThemeId } from "./themes";
 
 export interface DirectusFile {
   id: string;
@@ -54,21 +55,7 @@ export interface Page {
 }
 
 export interface PageStyle {
-  primary_color: string | null;
-  secondary_color: string | null;
-  accent_color: string | null;
-  background_color: string | null;
-  text_color: string | null;
-  nav_background_color: string | null;
-  footer_background_color: string | null;
-  /**
-   * Card/input/filter-panel surface. Falls back to pure white so UI panels
-   * don't fight the warm page background. Exposed in Directus so the
-   * foundation can switch to a tinted surface without a redeploy.
-   */
-  surface_color: string | null;
-  /** Alternative surface for grouped sections (rarely tweaked). */
-  surface_alt_color: string | null;
+  theme: ThemeId;
   base_font_size: number | null;
 }
 

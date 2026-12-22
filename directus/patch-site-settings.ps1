@@ -1,6 +1,6 @@
 ﻿# ── Patch site_settings — add newer optional fields ─────────────────────────
 # Mirror of patch-site-settings.sh. Adds not_found_image + relation to
-# directus_files without touching existing content.
+# directus_files and removes the retired banner_color field.
 #
 # Usage:
 #   .\directus\patch-site-settings.ps1
@@ -49,6 +49,9 @@ Update-Field -Ctx $ctx -Collection "site_settings" -Field "not_found_image" -Pay
 Ensure-Relation -Ctx $ctx `
   -Collection "site_settings" -Field "not_found_image" `
   -RelatedCollection "directus_files" -OnDelete "SET NULL"
+
+# The banner now follows the site theme (page_style.theme).
+Remove-FieldIfExists -Ctx $ctx -Collection "site_settings" -Field "banner_color"
 
 Write-Host ""
 Write-Host "=== Done! ===" -ForegroundColor Green

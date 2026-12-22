@@ -4,26 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import type { SiteSettings } from "@/lib/directus";
 
-/*
- * Semantic role mapping for the banner background colour.
- *
- * Directus still exposes the historic colour names (`orange`, `red`,
- * `green`, `blue`, `purple`) in the CMS select to avoid a schema change
- * mid-rewrite, but internally each name is routed to one of the five
- * swiss-editorial semantic roles so editors cannot accidentally emit an
- * uncontrolled accent. `orange` → promo (brand), `red` → danger,
- * `green` → success, `blue` → info, `purple` → info (no distinct
- * semantic role in this preset; purple collapses into info).
- */
-const BANNER_ROLES: Record<string, { bg: string; fg: string }> = {
-  // Default promo style uses the brand accent via CSS vars.
-  orange: { bg: "var(--accent)",  fg: "var(--accent-foreground)" },
-  red:    { bg: "var(--danger)",  fg: "var(--accent-foreground)" },
-  green:  { bg: "var(--success)", fg: "var(--accent-foreground)" },
-  blue:   { bg: "var(--info)",    fg: "var(--accent-foreground)" },
-  purple: { bg: "var(--info)",    fg: "var(--accent-foreground)" },
-};
-
 const directusUrl = process.env.NEXT_PUBLIC_DIRECTUS_URL ?? "http://localhost:8055";
 
 interface Props {
@@ -35,8 +15,6 @@ export function SiteBanner({ settings }: Props) {
 
   if (!settings.banner_enabled || dismissed) return null;
   if (!settings.banner_text && !settings.banner_image) return null;
-
-  const role = BANNER_ROLES[settings.banner_color] ?? BANNER_ROLES.orange;
 
   // Full-width image banner
   if (settings.banner_image?.id) {
@@ -75,7 +53,7 @@ export function SiteBanner({ settings }: Props) {
       role="region"
       aria-label="Baner informacyjny"
       className="py-2 px-4 text-center text-sm font-medium relative"
-      style={{ backgroundColor: role.bg, color: role.fg }}
+      style={{ backgroundColor: "var(--accent)", color: "var(--accent-foreground)" }}
     >
       {settings.banner_text}
       <button

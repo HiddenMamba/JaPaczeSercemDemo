@@ -39,7 +39,7 @@ export default async function WesprzyJNasPage() {
                   href={method.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary inline-flex py-2 px-5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-primary inline-flex py-2 px-5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {method.button_label || "Przejdź →"}
                 </a>

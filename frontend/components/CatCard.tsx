@@ -84,7 +84,7 @@ function CatCardImpl({ cat }: Props) {
                 </span>
               ))}
               {cat.traits.length > 3 && (
-                <span className="badge text-xs bg-[var(--interactive)] text-[var(--text-muted)]">+{cat.traits.length - 3}</span>
+                <span className="badge text-xs bg-[var(--interactive)] text-[var(--text-primary)]">+{cat.traits.length - 3}</span>
               )}
             </div>
           )}
@@ -102,7 +102,7 @@ function CatCardImpl({ cat }: Props) {
             </button>
             <Link
               href={profileHref}
-              className="flex-1 btn-primary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex-1 btn-primary py-2 text-xs justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               aria-label={`Pełny profil kota ${cat.name}`}
             >
               Pełny profil

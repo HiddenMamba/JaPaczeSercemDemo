@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./unslop-tokens.css";
+@import "./theme-tokens.css";
 @plugin "@tailwindcss/typography";
 
 /*
@@ -12,11 +13,8 @@
  * foundation-specific personality on top (warm paper palette, serif display,
  * monospace numerics, hairline rules over cards).
  *
- * Legacy `--ps-*` tokens are re-exported here as semantic aliases of the
- * unslop tokens so that:
- *   1. Directus `page_style` overrides in `app/layout.tsx` keep working
- *      without schema changes, and
- *   2. existing component styles keep rendering during the transition.
+ * Colours come from the active theme: values in `lib/themes.ts`, semantic
+ * mapping in `./theme-tokens.css`.
  *
  * Component rules (`.btn-primary`, `.card`, …) are intentionally small and
  * bake every interaction state (default/hover/focus-visible/active/disabled
@@ -37,25 +35,6 @@
 }
 
 :root {
-  /*
-   * ── Derivative `--ps-*` tokens ────────────────────────────────────────
-   * Primary `--ps-*` overrides (bg, surface, text, primary, border …) are
-   * defined in `./unslop-tokens.css` so the semantic layer can read them
-   * as its source. Directus `page_style` writes those same names at
-   * runtime via an inline <style> block and the cascade picks them up.
-   *
-   * The entries below are *derived* values — tints, link colour, nav/footer
-   * chrome. They read from the primary `--ps-*` layer (never from `--accent`
-   * etc.) to avoid a circular reference.
-   */
-  --ps-primary-dark:  color-mix(in srgb, var(--ps-primary, #a83228) 85%, black);
-  --ps-primary-soft:  color-mix(in srgb, var(--ps-primary, #a83228) 8%, var(--ps-bg, #f3f0e8));
-  --ps-primary-muted: color-mix(in srgb, var(--ps-primary, #a83228) 14%, var(--ps-bg, #f3f0e8));
-  --ps-primary-text:  var(--ps-text, #1c1b18);
-  --ps-secondary:     color-mix(in srgb, var(--ps-text, #1c1b18) 12%, var(--ps-bg, #f3f0e8));
-  --ps-nav-bg:        var(--ps-bg, #f3f0e8);
-  --ps-footer-bg:     #211715;
-  --ps-link:          var(--ps-primary, #a83228);   /* signal red on paper ≈ 7:1, clears AAA */
   --ps-base-font-size: 17px;
 
   /*
@@ -75,29 +54,13 @@
   --font-brand-stack:   var(--font-amatic, "Amatic SC"), "Caveat", "Comic Sans MS", cursive;
 }
 
-/*
- * ─── Brand ramp (Tailwind v4 @theme) ──────────────────────────────────────────
- * Warm-paper neutrals built on the swiss accent. Used by any lingering
- * `bg-brand-*` / `text-brand-*` utilities; new work prefers semantic tokens
- * (`bg-[var(--surface-1)]`, `text-[var(--accent)]`, …).
- */
+/* ─── Tailwind theme overrides ──────────────────────────────────────────────── */
 @theme {
-  --color-brand-50:  #faf8f2;
-  --color-brand-100: #f0ead9;
-  --color-brand-200: #e2dccf;
-  --color-brand-300: #c8c1b4;
-  --color-brand-400: #a83228;
-  --color-brand-500: #a83228;   /* signal red = canonical accent */
-  --color-brand-600: #8c251c;
-  --color-brand-700: #6d1c15;
-  --color-brand-800: #4a1210;
-  --color-brand-900: #2a0a08;
-
   /*
    * Override Tailwind's font utilities so `font-sans`, `font-serif`,
    * `font-display`, `font-mono` map to our swiss stacks.
    */
-  --color-accent:    var(--accent, #a83228);
+  --color-accent:    var(--accent);
   --font-sans:       var(--font-sans-stack);
   --font-serif:      var(--font-display-stack);
   --font-display:    var(--font-display-stack);
@@ -118,7 +81,7 @@
    * accent-coloured surface.
    */
   :focus-visible {
-    outline: 2px solid var(--focus, #a83228);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: var(--radius-md, 2px);
   }
@@ -148,8 +111,8 @@
   }
   body {
     @apply antialiased;
-    background-color: var(--surface-0, #f3f0e8);
-    color: var(--text-primary, #1c1b18);
+    background-color: var(--surface-0);
+    color: var(--text-primary);
     font-family: var(--font-sans-stack);
     line-height: 1.65;
     letter-spacing: var(--tracking-body, 0);
@@ -167,7 +130,7 @@
     font-weight: var(--font-weight-semibold, 600);
     letter-spacing: var(--tracking-display, -0.035em);
     line-height: 1.05;
-    color: var(--text-primary, #1c1b18);
+    color: var(--text-primary);
     text-wrap: balance;
   }
   /*
@@ -211,7 +174,7 @@
     font-weight: var(--font-weight-medium, 500);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-muted, #68635b);
+    color: var(--text-muted);
   }
 }
 
@@ -235,15 +198,15 @@
            active:translate-y-px
            disabled:cursor-not-allowed disabled:opacity-60;
     border-radius: var(--radius-lg, 4px);
-    background-color: var(--accent, #a83228);
-    color: var(--accent-foreground, #fffaf2);
+    background-color: var(--accent);
+    color: var(--accent-foreground);
     box-shadow: var(--shadow-sm, 0 1px 0 rgba(28,27,24,0.08));
     border: var(--border-width, 1px) solid transparent;
     transition-duration: var(--duration-default, 180ms);
     transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--accent, #a83228) 88%, black);
+    background-color: color-mix(in srgb, var(--accent) 88%, black);
   }
   .btn-secondary {
     @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold
@@ -253,14 +216,14 @@
            disabled:cursor-not-allowed disabled:opacity-60;
     border-radius: var(--radius-lg, 4px);
     background-color: transparent;
-    color: var(--text-primary, #1c1b18);
-    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    color: var(--text-primary);
+    border: var(--border-width, 1px) solid var(--border-subtle);
     transition-duration: var(--duration-default, 180ms);
     transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .btn-secondary:hover:not(:disabled) {
-    background-color: var(--interactive, #e2dccf);
-    border-color: color-mix(in srgb, var(--border-subtle, #c8c1b4) 60%, var(--text-primary, #1c1b18));
+    background-color: var(--interactive);
+    border-color: color-mix(in srgb, var(--border-subtle) 60%, var(--text-primary));
   }
   /* Composition modifier: rounded pill variant kept for occasional CTAs
      where the foundation voice benefits from a softer shape. */
@@ -288,13 +251,13 @@
            transition-colors
            motion-reduce:transition-none;
     border-radius: var(--radius-xl, 8px);
-    background-color: var(--surface-1, #faf8f2);
-    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    background-color: var(--surface-1);
+    border: var(--border-width, 1px) solid var(--border-subtle);
     transition-duration: var(--duration-default, 180ms);
     transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .card:hover {
-    border-color: color-mix(in srgb, var(--accent, #a83228) 45%, var(--border-subtle, #c8c1b4));
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
     box-shadow:
       var(--shadow-sm, 0 1px 0 rgba(28,27,24,0.08)),
       var(--shadow-md, 0 8px 24px rgba(28,27,24,0.08));
@@ -303,8 +266,8 @@
   /* Section-level container (filter panel, grouped controls) — same paper
      surface as `.card` so they read as one coherent system. */
   .surface {
-    background-color: var(--surface-1, #faf8f2);
-    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    background-color: var(--surface-1);
+    border: var(--border-width, 1px) solid var(--border-subtle);
     border-radius: var(--radius-xl, 8px);
   }
 
@@ -331,10 +294,10 @@
     letter-spacing: var(--tracking-display, -0.035em);
   }
   .prose-content a       {
-    color: var(--ps-link, #a83228);
-    text-decoration-color: color-mix(in srgb, var(--ps-link, #a83228) 40%, transparent);
+    color: var(--ps-link);
+    text-decoration-color: color-mix(in srgb, var(--ps-link) 40%, transparent);
   }
-  .prose-content a:hover { color: var(--ps-primary-dark, #8c251c); text-decoration-color: currentColor; }
+  .prose-content a:hover { color: var(--ps-primary-dark); text-decoration-color: currentColor; }
 
   /* ── Form controls ──
      Swiss inputs: paper surface, hairline border, small corners, accent
@@ -345,16 +308,16 @@
            motion-reduce:transition-none
            disabled:cursor-not-allowed disabled:opacity-60;
     border-radius: var(--radius-lg, 4px);
-    background-color: var(--surface-1, #faf8f2);
-    border: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
-    color: var(--text-primary, #1c1b18);
+    background-color: var(--surface-1);
+    border: var(--border-width, 1px) solid var(--border-subtle);
+    color: var(--text-primary);
     transition-duration: var(--duration-default, 180ms);
     transition-timing-function: var(--ease-default, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .input:focus {
     outline: none;
-    border-color: var(--accent, #a83228);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #a83228) 20%, transparent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
   }
 
   /* ── Scrollbar utilities ──
@@ -373,19 +336,19 @@
     @apply font-medium
            transition-colors
            motion-reduce:transition-none;
-    color: var(--ps-link, #a83228);
+    color: var(--ps-link);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--ps-link, #a83228) 40%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--ps-link) 40%, transparent);
     text-underline-offset: 3px;
     transition-duration: var(--duration-default, 180ms);
   }
-  .link-accent:hover { color: var(--ps-primary-dark, #8c251c); text-decoration-color: currentColor; }
+  .link-accent:hover { color: var(--ps-primary-dark); text-decoration-color: currentColor; }
 
   /* ── Navbar ──
      Hairline bottom rule anchors the nav to the editorial grid. */
   .nav-header {
-    background-color: color-mix(in srgb, var(--surface-0, #f3f0e8) 92%, transparent);
-    border-bottom: var(--border-width, 1px) solid var(--border-subtle, #c8c1b4);
+    background-color: color-mix(in srgb, var(--surface-0) 92%, transparent);
+    border-bottom: var(--border-width, 1px) solid var(--border-subtle);
   }
   /*
    * Current-page nav indicator. Uses a thick bottom rule in signal red
@@ -393,21 +356,19 @@
    * light and dark surfaces and reads as an editorial underline.
    */
   .nav-active {
-    color: var(--text-primary, #1c1b18);
-    box-shadow: inset 0 -2px 0 0 var(--accent, #a83228);
+    color: var(--text-primary);
+    box-shadow: inset 0 -2px 0 0 var(--accent);
   }
 
   /* ── Footer link hover (CSS-only, no JS) ──
-     NOTE: Footer sits on #211715 (deep ink). Signal-red `--accent`
-     renders at ~5.9:1 against it, passing AA. Audits that assume a
-     white background will flag this — the real contrast is fine. */
+     The footer is dark in every theme, so it uses the lightened accent. */
   .footer-link:hover {
-    color: var(--accent, #a83228) !important;
+    color: var(--accent-on-dark) !important;
   }
 
   /* ── Document list row hover ── */
   .doc-list-row:hover {
-    background-color: var(--surface-1, #faf8f2);
+    background-color: var(--surface-1);
   }
 }
 

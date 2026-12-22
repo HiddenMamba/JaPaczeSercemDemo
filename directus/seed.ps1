@@ -56,13 +56,6 @@ Write-Host ""
 Write-Host "=== Page Style ==="
 Set-Singleton -Ctx $ctx -Collection "page_style" -Payload @{
   base_font_size          = 16
-  primary_color           = $null
-  secondary_color         = $null
-  accent_color            = $null
-  background_color        = $null
-  text_color              = $null
-  nav_background_color    = $null
-  footer_background_color = $null
 }
 
 # ── Site Settings ────────────────────────────────────────────────────────────
@@ -73,7 +66,6 @@ Set-Singleton -Ctx $ctx -Collection "site_settings" -Payload @{
   tagline                     = "Daj kotu dom na zawsze"
   banner_enabled              = $true
   banner_text                 = "Adoptuj kota i daj mu dom na zawsze! Skontaktuj sie z nami juz dzis."
-  banner_color                = "orange"
   founded_year                = 2020
   cats_adopted_before_website = 47
   contact_form_enabled        = $true

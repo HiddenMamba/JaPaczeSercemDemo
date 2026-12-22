@@ -5,34 +5,8 @@
   --text-on-dark: #f5f5f5;
   color-scheme: light;
 
-  /*
-   * ── CMS override layer ──
-   * `--ps-*` custom properties are written at runtime from the Directus
-   * `page_style` singleton (see layout.tsx inline <style>). We define
-   * compile-time defaults here so the semantic tokens below can fall back
-   * to them. When Directus injects an override, the semantic layer picks
-   * it up automatically through CSS variable cascade.
-   */
-  --ps-bg:         #f3f0e8;
-  --ps-surface:    #faf8f2;
-  --ps-surface-alt:#fffdf8;
-  --ps-text:       #1c1b18;
-  --ps-text-muted: #68635b;
-  --ps-primary:    #a83228;
-  --ps-accent:     #a83228;
-  --ps-border:     #c8c1b4;
-
-  /* Semantic token layer — references CMS override layer with hex fallbacks. */
-  --surface-0:        var(--ps-bg, #f3f0e8);
-  --surface-1:        var(--ps-surface, #faf8f2);
-  --surface-elevated: var(--ps-surface-alt, #fffdf8);
-  --interactive: #e2dccf;
-  --text-primary: var(--ps-text, #1c1b18);
-  --text-muted:   var(--ps-text-muted, #68635b);
-  --border-subtle: var(--ps-border, #c8c1b4);
-  --accent:              var(--ps-primary, #a83228);
-  --accent-foreground: #fffaf2;
-  --focus:               var(--ps-primary, #a83228);
+  /* Surfaces, text, borders and accent come from the active theme
+     (`theme-tokens.css`). Status colours stay fixed across themes. */
   --success: #18794e;
   --warning: #9a6700;
   --danger: #a83228;

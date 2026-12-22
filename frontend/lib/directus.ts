@@ -7,6 +7,7 @@ import {
 } from "@directus/sdk";
 import type { CatCategory } from "./cat-category";
 import type { CatSort } from "./cat-sort";
+import { DEFAULT_THEME_ID, buildThemeVars, resolveThemeId } from "./themes";
 import type {
   Cat,
   CatResolved,
@@ -605,7 +606,6 @@ export interface SiteSettings {
   logo: DirectusFile | null;
   banner_enabled: boolean;
   banner_text: string | null;
-  banner_color: string;
   banner_image: { id: string; width?: number; height?: number } | null;
   not_found_image: DirectusFile | null;
   founded_year: number | null;
@@ -622,7 +622,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     logo: null,
     banner_enabled: false,
     banner_text: null,
-    banner_color: "orange",
     banner_image: null,
     not_found_image: null,
     founded_year: null,
@@ -636,7 +635,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const s = await directus.request(readSingleton("site_settings" as any, {
       fields: [
-        "site_name", "tagline", "banner_enabled", "banner_text", "banner_color",
+        "site_name", "tagline", "banner_enabled", "banner_text",
         "founded_year", "cats_adopted_before_website",
         "contact_form_enabled", "contact_email_visible", "contact_email",
         "logo.id", "logo.width", "logo.height", "logo.filename_download",
@@ -654,7 +653,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
            : null,
       banner_enabled: s.banner_enabled === true || s.banner_enabled === "true",
       banner_text: s.banner_text ?? null,
-      banner_color: s.banner_color ?? "orange",
       banner_image: s.banner_image && typeof s.banner_image === "object" && s.banner_image.id
         ? s.banner_image
         : s.banner_image && typeof s.banner_image === "string"
@@ -682,15 +680,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 export { type PageStyle };
 
 export const PAGE_STYLE_DEFAULTS: PageStyle = {
-  primary_color: null,
-  secondary_color: null,
-  accent_color: null,
-  background_color: null,
-  text_color: null,
-  nav_background_color: null,
-  footer_background_color: null,
-  surface_color: null,
-  surface_alt_color: null,
+  theme: DEFAULT_THEME_ID,
   base_font_size: null,
 };
 
@@ -699,27 +689,14 @@ export async function getPageStyle(): Promise<PageStyle> {
     // page_style is a singleton — use readSingleton, not readItems
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const s = await directus.request(readSingleton("page_style" as any, {
-      fields: [
-        "primary_color", "secondary_color", "accent_color",
-        "background_color", "text_color",
-        "nav_background_color", "footer_background_color",
-        "surface_color", "surface_alt_color",
-        "base_font_size",
-      ],
+      fields: ["theme", "base_font_size"],
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     })) as any;
     if (!s) return PAGE_STYLE_DEFAULTS;
+    const fontSize = Number(s.base_font_size);
     return {
-      primary_color: s.primary_color ?? null,
-      secondary_color: s.secondary_color ?? null,
-      accent_color: s.accent_color ?? null,
-      background_color: s.background_color ?? null,
-      text_color: s.text_color ?? null,
-      nav_background_color: s.nav_background_color ?? null,
-      footer_background_color: s.footer_background_color ?? null,
-      surface_color: s.surface_color ?? null,
-      surface_alt_color: s.surface_alt_color ?? null,
-      base_font_size: Number.isFinite(Number(s.base_font_size)) ? Number(s.base_font_size) : null,
+      theme: resolveThemeId(s.theme),
+      base_font_size: Number.isFinite(fontSize) && fontSize > 0 ? fontSize : null,
     };
   } catch (e) {
     console.error("getPageStyle error:", e);
@@ -727,55 +704,12 @@ export async function getPageStyle(): Promise<PageStyle> {
   }
 }
 
-/**
- * Build inline CSS custom properties string from PageStyle.
- * Only emits variables for non-null values – CSS fallbacks handle the rest.
- */
-/**
- * Darken a hex color by the given percentage (0–100).
- * Used to auto-generate --ps-primary-dark from --ps-primary.
- */
-/**
- * Adjust a hex color brightness.
- * Positive percent = darken, negative percent = lighten toward white.
- */
-function darkenHex(hex: string, percent: number): string {
-  const h = hex.replace("#", "");
-  if (h.length !== 6) return hex;
-  const base = [
-    parseInt(h.slice(0, 2), 16),
-    parseInt(h.slice(2, 4), 16),
-    parseInt(h.slice(4, 6), 16),
-  ];
-  const adjusted = base.map((c) =>
-    percent >= 0
-      ? Math.max(0, Math.round(c * (1 - percent / 100)))
-      : Math.min(255, Math.round(c + (255 - c) * (-percent / 100)))
-  );
-  return `#${adjusted.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
-}
-
+/** CSS custom properties for the active page style, injected by the layout. */
 export function buildStyleVars(style: PageStyle): Record<string, string> {
-  const vars: Record<string, string> = {};
-  if (style.primary_color) {
-    vars["--ps-primary"]      = style.primary_color;
-    vars["--ps-primary-dark"] = style.accent_color ?? darkenHex(style.primary_color, 15);
-    vars["--ps-primary-soft"] = darkenHex(style.primary_color, -80); // very light tint
-    vars["--ps-primary-muted"]= darkenHex(style.primary_color, -60); // light tint
-    vars["--ps-primary-text"] = darkenHex(style.primary_color, 35);  // dark text
-  }
-  if (style.secondary_color)      vars["--ps-secondary"]      = style.secondary_color;
-  if (style.accent_color)         vars["--ps-accent"]         = style.accent_color;
-  if (style.background_color)     vars["--ps-bg"]             = style.background_color;
-  if (style.text_color)           vars["--ps-text"]           = style.text_color;
-  if (style.nav_background_color) vars["--ps-nav-bg"]         = style.nav_background_color;
-  if (style.footer_background_color) vars["--ps-footer-bg"]   = style.footer_background_color;
-  if (style.surface_color)        vars["--ps-surface"]        = style.surface_color;
-  if (style.surface_alt_color)    vars["--ps-surface-alt"]    = style.surface_alt_color;
-  if (style.base_font_size)       vars["--ps-base-font-size"] = `${style.base_font_size}px`;
+  const vars = buildThemeVars(style.theme);
+  if (style.base_font_size) vars["--ps-base-font-size"] = `${style.base_font_size}px`;
   return vars;
 }
-
 
 // ─── Age calculation ──────────────────────────────────────────────────────────
 

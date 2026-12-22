@@ -217,7 +217,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
             type="button"
             onClick={copyToClipboard}
             aria-label={copied ? "Wiadomość skopiowana do schowka" : "Kopiuj wiadomość do schowka"}
-            className="btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {copied ? "Skopiowano" : "Kopiuj wiadomość"}
           </button>
@@ -297,7 +297,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
             </label>
 
             {q.field_type === "text" && (
-              <input aria-label={q.label}
+              <input
                 id={fieldId}
                 type="text"
                 placeholder={q.placeholder ?? ""}
@@ -310,7 +310,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
             )}
 
             {q.field_type === "textarea" && (
-              <textarea aria-label={q.label}
+              <textarea
                 id={fieldId}
                 rows={4}
                 placeholder={q.placeholder ?? ""}
@@ -388,7 +388,7 @@ export function AdoptionForm({ questions, catName, locale, socialLinks = [] }: P
       <div className="pt-4 border-t border-[var(--border-subtle)]">
         <button
           type="submit"
-          className="btn-primary w-full justify-center py-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn-primary w-full justify-center py-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           Wygeneruj wiadomość →
         </button>

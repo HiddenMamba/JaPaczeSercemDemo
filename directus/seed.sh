@@ -105,14 +105,7 @@ patch_singleton() {
 echo ""
 echo "=== Page Style ==="
 patch_singleton page_style '{
-  "base_font_size": 16,
-  "primary_color": null,
-  "secondary_color": null,
-  "accent_color": null,
-  "background_color": null,
-  "text_color": null,
-  "nav_background_color": null,
-  "footer_background_color": null
+  "base_font_size": 16
 }'
 
 # ── Site Settings ─────────────────────────────────────────────────────────────
@@ -123,7 +116,6 @@ patch_singleton site_settings '{
   "tagline": "Daj kotu dom na zawsze",
   "banner_enabled": true,
   "banner_text": "Adoptuj kota i daj mu dom na zawsze! Skontaktuj sie z nami juz dzis.",
-  "banner_color": "orange",
   "founded_year": 2020,
   "cats_adopted_before_website": 47,
   "contact_form_enabled": true,
@@ -430,7 +422,6 @@ patch_field site_settings site_name "Nazwa strony"
 patch_field site_settings tagline "Slogan"
 patch_field site_settings banner_enabled "Banner wlaczony"
 patch_field site_settings banner_text "Tekst bannera"
-patch_field site_settings banner_color "Kolor bannera"
 patch_field site_settings not_found_image "Obrazek strony 404"
 patch_field site_settings founded_year "Rok zalozenia"
 patch_field site_settings cats_adopted_before_website "Koty adoptowane przed strona"

@@ -154,7 +154,7 @@ export function CatSlideout({ cat, open, onClose }: Props) {
                 {isAdoptable(cat.status) && (
                   <Link
                     href={`/adoptuj?cat=${cat.slug}`}
-                    className="btn-primary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 hover:bg-[var(--interactive)] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn-primary flex-1 justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     onClick={onClose}
                   >
                     Chcę adoptować
